@@ -47,7 +47,7 @@
   #list li:nth-child(3n)::before { background: #b5684c; }
   #list a { position: relative; display: block; width: 100%; min-height: 128px; padding: 34px 24px 22px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; color: var(--fur); text-decoration: none; }
   #list a::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
-  #list strong { display: block; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
+  #list strong { display: block; text-wrap: balance; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
   #list span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; word-wrap: break-word; }
   #list a:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
   #list li:hover::before, #list li:focus-within::before { transform: translateY(-9px); }
@@ -153,6 +153,9 @@ var CUSTOM = {
     var heading = h ? clean(h.textContent) : '';
     var title = [clean(doc.title), meta(doc, 'og:title'), heading].filter(useful)[0] || '';
     var note = meta(doc, 'description') || meta(doc, 'og:description');
+    // 沒寫說明、但標題像「主標：副標」時，拆成兩行
+    var cut = note ? null : /^(.{4,}?)\s*[：｜|]\s*(.{4,})$/.exec(title);
+    if (cut) { title = cut[1]; note = cut[2]; }
     if (!note) {
       var p = doc.querySelectorAll('p, h2');
       for (var i = 0; i < p.length && !note; i++) {
