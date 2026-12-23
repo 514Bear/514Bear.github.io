@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDIGO 2027 AKI/AKD 指引公開審查草案：和 2012 版比，哪些地方不一樣？</title>
+<style>
+
+    :root {
+      color-scheme: light;
+      --ink: #233b37;
+      --text: #303e3b;
+      --accent: #29695e;
+      --muted: #52645e;
+      --line: #dce5df;
+      --tint: #f0f5f1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #f2f4ef; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 18px;
+      line-height: 1.78;
+      overflow-wrap: anywhere;
+    }
+    ::selection { color: #173e35; background: #dcebe1; }
+    main { padding: 52px 28px 72px; }
+    article {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 60px 64px 64px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: 0 12px 44px #233b3708;
+    }
+    .site-header { padding: 28px 28px; background: #29695e; color: #fff; }
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: calc(100% - 130px);
+      max-width: 790px;
+      margin-inline: auto;
+    }
+    .site-header h1 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      color: #fff;
+      font-size: inherit;
+      line-height: normal;
+      letter-spacing: normal;
+      text-wrap: wrap;
+      container-type: inline-size;
+    }
+    .site-header .title-main, .site-header .title-sub { display: block; }
+    .site-header .title-main {
+      font-size: min(30px, calc(100cqi / 19.93));
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .site-header .title-sub { font-size: 22px; font-weight: 500; line-height: 1.5; }
+    .author-link {
+      display: block;
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+    }
+    .author-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .site-header .author-link:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+    h1, h2, h3 { color: var(--ink); font-weight: 700; text-wrap: pretty; }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 3.6vw, 43px);
+      line-height: 1.45;
+      letter-spacing: .015em;
+    }
+    section > h2, section > h3, section > p, hr, section > ol {
+      max-width: 790px;
+      margin-inline: auto;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 28px;
+      padding-left: 18px;
+      border-left: 4px solid var(--accent);
+      font-size: 29px;
+      line-height: 1.55;
+      letter-spacing: .025em;
+    }
+    h3 { margin-top: 34px; margin-bottom: 16px; font-size: 22px; line-height: 1.6; }
+    p { margin-block: 0 24px; }
+    strong { color: var(--ink); font-weight: 700; }
+    .chg, .key { font-weight: 700; text-decoration: none; background: none; font-style: normal; }
+    .chg { color: #9A3412; }
+    .key { color: var(--ink); }
+    .legend { max-width: 790px; margin: 0 auto 48px; color: var(--muted); font-size: 16px; }
+    .intro > p:last-child {
+      padding: 22px 24px;
+      border: 1px solid #e7ddbe;
+      border-left: 4px solid #ac8b41;
+      border-radius: 3px;
+      background: #faf8f0;
+    }
+    hr { height: 1px; margin-block: 48px; border: 0; background: var(--line); }
+    .table-title {
+      max-width: none;
+      margin-top: 34px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .table-frame {
+      margin: 0 0 34px;
+      border: 1px solid #cbdad1;
+      border-radius: 5px;
+    }
+    table { width: 100%; border-spacing: 0; border-collapse: separate; table-layout: fixed; font-size: 17px; line-height: 1.75; }
+    th, td { padding: 17px 19px; vertical-align: top; overflow-wrap: anywhere; text-align: left; }
+    thead th { color: #fff; background: var(--accent); font-weight: 600; }
+    thead th:first-child { width: 17%; border-top-left-radius: 3px; }
+    thead th:nth-child(2) { width: 34%; }
+    thead th:last-child { width: 49%; border-top-right-radius: 3px; }
+    tbody th { color: var(--ink); font-weight: 600; background: #f5f8f5; }
+    tbody tr:nth-child(even) td { background: #f8faf8; }
+    tbody tr + tr > * { border-top: 1px solid var(--line); }
+    tr > * + * { border-left: 1px solid var(--line); }
+    .staging thead th:first-child { width: 24%; }
+    .staging thead th:nth-child(2) { width: 14%; }
+    .staging thead th:last-child { width: 62%; }
+    .references { color: var(--muted); font-size: 17px; }
+    ol { margin-block: 0; padding-left: 1.65em; }
+    li { padding-left: .35em; margin-bottom: 18px; }
+    a { color: #225f59; text-decoration-thickness: 1px; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:hover { color: #123f37; text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #ac8b41; outline-offset: 4px; border-radius: 1px; }
+    @media (max-width: 900px) {
+      .site-header { padding: 28px 18px; }
+      .site-header-inner { width: calc(100% - 62px); }
+      main { padding: 28px 18px 40px; }
+      article { padding: 38px 30px 40px; }
+      th, td { padding: 14px; }
+    }
+    @media (max-width: 640px) {
+      html { background: #fff; }
+      body { font-size: 17px; line-height: 1.78; }
+      main { padding: 0; }
+      article { width: 100%; padding: 30px 20px 36px; border: 0; border-radius: 0; box-shadow: none; }
+      .site-header { padding: 28px 20px; }
+      .site-header-inner { width: 100%; }
+      .legend { margin-bottom: 34px; }
+      h1 { font-size: clamp(27px, 6.6vw, 34px); line-height: 1.48; }
+      h2 { font-size: 25px; margin-bottom: 22px; padding-left: 13px; }
+      h3 { font-size: 21px; margin-top: 28px; }
+      p { margin-bottom: 21px; }
+      .intro > p:last-child { padding: 17px 18px; }
+      hr { margin-block: 34px; }
+      .table-title { margin-top: 28px; }
+      .table-frame { border: 0; margin-bottom: 28px; }
+      table, tbody, tbody tr, tbody th, tbody td { display: block; width: 100%; min-width: 0; }
+      table { font-size: 17px; }
+      thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+      tbody tr { margin-bottom: 18px; border: 1px solid #cbdad1; border-radius: 4px; }
+      tbody th, tbody td { padding: 14px 17px; border: 0; }
+      tbody th { background: var(--accent); color: #fff; border-radius: 3px 3px 0 0; }
+      tbody tr + tr > * { border-top: 0; }
+      tbody td + td { border-top: 1px solid var(--line); }
+      tbody tr:nth-child(even) td { background: #fff; }
+      tbody td:last-child { background: var(--tint); border-radius: 0 0 3px 3px; }
+      tbody td::before { content: attr(data-label); display: block; color: var(--accent); font-weight: 700; margin-bottom: 7px; }
+      ol { padding-left: 1.4em; }
+    }
+    @media (max-width: 600px) {
+      .site-header { padding-block: 20px; }
+      .site-header-inner { gap: 14px; }
+      .site-header .author-link { flex-basis: 56px; width: 56px; height: 56px; }
+      .site-header .title-main { font-size: 20px; white-space: normal; }
+      .site-header .title-sub { font-size: 16px; }
+    }
+    @media print {
+      .chg { color: #9A3412; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      @page { margin: 18mm 15mm; }
+      html, body { background: #fff; }
+      body { font-size: 12pt; line-height: 1.7; color: #111; }
+      main { padding: 0; }
+      article { max-width: none; padding: 0; border: 0; box-shadow: none; }
+      .site-header { padding: 0; margin-bottom: 24pt; background: #fff; color: #111; break-inside: avoid; }
+      .site-header-inner { width: 100%; max-width: none; }
+      .site-header h1 { color: #111; }
+      .legend { margin-bottom: 24pt; }
+      h1 { font-size: 25pt; }
+      h2 { font-size: 19pt; }
+      h3 { font-size: 15pt; }
+      h1, h2, h3, .table-title { break-after: avoid; }
+      table { font-size: 11pt; }
+      tr { break-inside: avoid; }
+      thead { display: table-header-group; }
+      a { color: inherit; }
+      .references { font-size: 11pt; }
+    }
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="site-header-inner">
+<a class="author-link" href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer">
+<img src="data:image/jpeg;base64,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" alt="前往作者FB" width="76" height="76">
+</a>
+<h1><span class="title-main">KDIGO 2027 AKI/AKD 指引公開審查草案：</span><span class="title-sub">和 2012 版比，哪些地方不一樣？</span></h1>
+</div>
+</header>
+<main>
+<article>
+<p class="legend"><strong class="chg">深磚紅色粗體字</strong>，是 2027 草案和 2012 版不同或新增的地方。</p>
+<section class="intro" aria-labelledby="section-1">
+<h2 id="section-1">前言</h2>
+<p>全球腎臟病改善預後委員會（Kidney Disease: Improving Global Outcomes, KDIGO）於 2012 年發表急性腎損傷（acute kidney injury, AKI）臨床執業指引（2012 版，<em>Kidney Int Suppl</em> 2012;2:1–138），為 AKI 診治的國際指引。2026 年 3 月，KDIGO 釋出《KDIGO 2027 Clinical Practice Guideline for Acute Kidney Injury (AKI) and Acute Kidney Disease (AKD)》的公開審查草案（Public Review Draft），涵蓋 AKI 與急性腎臟病（acute kidney disease, AKD）之建議條文與實務要點（Summary of Recommendation Statements and Practice Points）。</p>
+<p>本文針對成人病人族群（不含兒科與新生兒），依據 KDIGO 2012 版指引與 2027 公開審查草案之摘要條文，逐項對照兩版在「定義與分期」、「評估與處置」、「透析（renal replacement therapy, RRT）」及「出院後追蹤」四個面向的異同，並標註各條文之頁碼出處與證據等級。須特別聲明，本文所引用之 2027 版內容係屬公開審查草案（Public Review Draft，2026 年 3 月），並非最終定稿，正式版本發表時相關條文與內容仍可能修改。</p>
+</section>
+<hr>
+<section aria-labelledby="section-2">
+<h2 id="section-2">一、定義與分期</h2>
+<p>相較於 2012 版以血清肌酸酐（serum creatinine, SCr）與尿量兩項功能性指標診斷、並以單一 Stage 1–3 分期，2027 草案在功能性標準、結構性標準、尿量計算方式、分期標記架構，以及 baseline 認定、病程分類、AKD 定義與腎功能恢復等面向皆有新增或調整。</p>
+<h3>AKI 診斷標準與尿量計算</h3>
+<p>在 2012 版中，AKI 的診斷定義僅包含三項標準：第一，48 小時內 SCr 上升 ≥0.3 mg/dl（≥26.5 µmol/l）；第二，SCr 升高至 ≥1.5 倍 baseline，已知或推測發生於先前 7 天內；第三，尿量 &lt;0.5 ml/kg/h 持續 6 小時（2012 版 p.8，Rec 2.1.1）。2012 版<strong class="key">並未納入結構性標準</strong>，亦未在尿量標準中指定應採用何種體重計算（2012 版 p.8）。</p>
+<p>2027 草案將 AKI 診斷標準區分為功能性與結構性兩類。在功能性標準中，除了既有項目外，新增「<strong class="chg">serum cystatin C 升高 ≥1.5 倍 baseline</strong>，已知或推測發生於先前 7 天內」（2027 草案 p.1，Table 1）；Recommendation 1.1.1 亦指出，在 SCr 較不準確的臨床情境下，建議使用 serum cystatin C 辨識 AKI（2B）（2027 草案 p.1，Rec 1.1.1）。尿量標準則調整為「平均尿量 &lt;0.5 ml/kg/h（以 ideal body weight 計算）持續 ≥6 小時」（2027 草案 p.1，Table 1）。此外，2027 草案<strong class="chg">新增結構性標準</strong>，定義為「腎損傷 biomarker 升高（限用於經臨床驗證、經法規核准的適應症），已知或推測發生於先前 7 天內」（2027 草案 p.1，Table 1）。</p>
+<h3>AKI 分期架構</h3>
+<p>2012 版採用單一的 Stage 1–3 分期系統，其 <strong class="key">SCr 與尿量切點與 2027 草案大致相同</strong>（尿量時間 2012 版寫 ≥，2027 草案寫 &gt;）（2012 版 p.8，Rec 2.1.2、Table 2）。2027 草案則改採<strong class="chg">三個軸分開標記</strong>：SCr 分為 C0–C3、尿量分為 U0–U3、damage biomarker 分為 B0（陰性）與 B1（陽性），臨床上可依現有的測量項目個別或合併標記，且表中 C0 與 U0 亦可搭配 B1（2027 草案 p.3，Table 6）。三軸切點列於表一。</p>
+<p class="table-title" id="table-1-title"><strong>表一、2027 草案 AKI 三軸分期切點（2027 草案 p.3，Table 6；SCr 與尿量切點與 2012 版 p.8 Table 2 大致相同，尿量時間 2012 版寫 ≥、2027 草案寫 &gt;）</strong></p>
+<div class="table-frame">
+<table class="staging" aria-labelledby="table-1-title">
+<thead>
+<tr>
+<th scope="col">分期軸</th>
+<th scope="col">分級</th>
+<th scope="col">切點定義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">SCr（C 軸）</th>
+<td data-label="分級">C0</td>
+<td data-label="切點定義">（原表未列切點）；表中與 B1 並列</td>
+</tr>
+<tr>
+<th scope="row">SCr（C 軸）</th>
+<td data-label="分級">C1</td>
+<td data-label="切點定義">SCr 上升 ≥0.3 mg/dl，或 1.5–1.9 倍 baseline</td>
+</tr>
+<tr>
+<th scope="row">SCr（C 軸）</th>
+<td data-label="分級">C2</td>
+<td data-label="切點定義">SCr 上升 2–2.9 倍 baseline</td>
+</tr>
+<tr>
+<th scope="row">SCr（C 軸）</th>
+<td data-label="分級">C3</td>
+<td data-label="切點定義">SCr 上升 ≥3.0 倍 baseline，或 SCr 升至 ≥4.0 mg/dl（≥353.6 µmol/l），或開始 RRT</td>
+</tr>
+<tr>
+<th scope="row">尿量（U 軸）</th>
+<td data-label="分級">U0</td>
+<td data-label="切點定義">（原表未列切點）；表中與 B1 並列</td>
+</tr>
+<tr>
+<th scope="row">尿量（U 軸）</th>
+<td data-label="分級">U1</td>
+<td data-label="切點定義">尿量 &lt;0.5 ml/kg/h 持續 6–12 小時</td>
+</tr>
+<tr>
+<th scope="row">尿量（U 軸）</th>
+<td data-label="分級">U2</td>
+<td data-label="切點定義">尿量 &lt;0.5 ml/kg/h 持續 &gt;12 小時</td>
+</tr>
+<tr>
+<th scope="row">尿量（U 軸）</th>
+<td data-label="分級">U3</td>
+<td data-label="切點定義">尿量 &lt;0.3 ml/kg/h 持續 &gt;24 小時，或無尿 &gt;12 小時</td>
+</tr>
+<tr>
+<th scope="row">Damage biomarker（B 軸）</th>
+<td data-label="分級">B0/B1</td>
+<td data-label="切點定義">B0：陰性；B1：陽性</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Baseline 認定、病程分類、AKD 與恢復定義</h3>
+<p>在 baseline 認定、病程分類、AKD 與恢復定義方面，2027 草案亦有多項調整與新增規則。首先，在 baseline 認定方面，2012 版在建議條文中沒有對應規定，僅於正文 Chapter 2.4 建議在缺乏可靠 baseline SCr 且無 CKD 證據時，以 MDRD 公式假設 baseline eGFR 75 ml/min per 1.73 m² 反推（2012 版 p.29，Table 9）。2027 草案則規定所有疑似或確診 AKI 的病人都應確定 baseline SCr（PP 1.1.2），成人改採<strong class="chg">階層式方法選擇 baseline SCr 或 cystatin C</strong>（PP 1.1.3、Figure 1），而具代表性的門診 SCr 可取住院（或急性事件）<strong class="chg">前 8–365 天內</strong>的平均值、中位數或最近一次數值（2027 草案 p.1–2）。</p>
+<p>其次，在病程時間分類上，草案新增 transient AKI 與 persistent AKI 的區分：SCr 或 cystatin C 上升、或尿量減少持續 <strong class="chg">≤48 小時者為 transient AKI</strong>；持續 <strong class="chg">&gt;48 小時且最多 7 天者為 persistent AKI</strong>（2027 草案 p.3，PP 1.2.2、Table 7）。</p>
+<p>關於 AKD，2012 版僅在正文 Chapter 2.5 Table 11 列出操作型定義，<strong class="key">並未納入建議條文</strong>，其內容為符合 AKI、或 GFR &lt;60 ml/min per 1.73 m² &lt;3 個月、或 <strong class="key">GFR 下降 ≥35%</strong> 或 SCr 上升 &gt;50% &lt;3 個月、或腎損傷 &lt;3 個月（2012 版 p.33，Table 11）。</p>
+<p>2027 草案則<strong class="chg">將 AKD 正式寫入實務要點（PP 1.3.1）</strong>，定義為持續 ≤3 個月且符合任一功能性或結構性標準：功能性標準包括符合 AKI 功能性標準、GFR &lt;60 ml/min per 1.73 m²、<strong class="chg">GFR 從 baseline 下降 ≥35 ml/min per 1.73 m²</strong>、或 SCr 上升 &gt;50%；結構性標準包括符合 AKI 結構性標準，或具腎損傷標記（最常見為 albuminuria、hematuria、leukocyturia）（2027 草案 p.3–4，PP 1.3.1、Table 9）。兩版 GFR 下降的寫法不同：2012 版為 ≥35%，2027 草案為 ≥35 ml/min per 1.73 m²。同時，PP 1.3.2 指出 AKD without AKI 應與 AKI 之後發生的 AKD 區分，因兩者的病因和處置可能不同（2027 草案 p.4，PP 1.3.2）。</p>
+<p>此外，2027 草案<strong class="chg">新增腎功能恢復與復發的定義</strong>。AKI 完全恢復定義為 <strong class="chg">7 天內 SCr 或 cystatin C &lt;1.2 倍 baseline</strong>；AKI 部分恢復為 7 天內 ≥1.2 至 &lt;1.5 倍 baseline。AKD 完全恢復定義為 SCr 或 cystatin C &lt;1.2 倍 baseline，或 3 個月內 eGFR ≥80% baseline；AKD 部分恢復為 ≥1.2 至 &lt;1.5 倍 baseline，或 3 個月內 eGFR &lt;80% 至 &gt;66% baseline。Recurrent AKI 則定義為前一次 AKI 部分或完全恢復後，再度發生新的 AKI（2027 草案 p.4，Table 10、PP 1.5.1）。</p>
+<p class="table-title" id="table-2-title"><strong>表二、定義與分期新舊對照</strong></p>
+<div class="table-frame">
+<table aria-labelledby="table-2-title">
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">2012 版</th>
+<th scope="col">2027 公開審查草案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">AKI 功能性標準</th>
+<td data-label="2012 版">48 小時內 SCr 上升 ≥0.3 mg/dl（≥26.5 µmol/l）；7 天內 SCr ≥1.5 倍 baseline；尿量 &lt;0.5 ml/kg/h 持續 6 小時（p.8，Rec 2.1.1）</td>
+<td data-label="2027 公開審查草案">新增 7 天內 serum cystatin C 升高 ≥1.5 倍 baseline（p.1，Table 1）；SCr 較不準確情境下建議用 serum cystatin C 辨識 AKI（2B）（p.1，Rec 1.1.1）</td>
+</tr>
+<tr>
+<th scope="row">AKI 結構性標準</th>
+<td data-label="2012 版">無（p.8）</td>
+<td data-label="2027 公開審查草案">新增腎損傷 biomarker 升高（限經臨床驗證、經法規核准適應症），已知或推測發生於先前 7 天內（p.1，Table 1）</td>
+</tr>
+<tr>
+<th scope="row">尿量標準</th>
+<td data-label="2012 版">尿量 &lt;0.5 ml/kg/h 持續 6 小時，未指定體重計算方式（p.8）</td>
+<td data-label="2027 公開審查草案">平均尿量 &lt;0.5 ml/kg/h（以 ideal body weight 計算）持續 ≥6 小時（p.1，Table 1）</td>
+</tr>
+<tr>
+<th scope="row">分期系統</th>
+<td data-label="2012 版">單一 Stage 1–3（p.8，Rec 2.1.2、Table 2）</td>
+<td data-label="2027 公開審查草案">三軸分開標記：C0–C3、U0–U3、B0/B1，可個別或合併標記，C0/U0 可搭配 B1（p.3，Table 6）</td>
+</tr>
+<tr>
+<th scope="row">Baseline 認定</th>
+<td data-label="2012 版">建議條文沒有；正文建議缺 baseline 且無 CKD 證據時，以 MDRD 假設 eGFR 75 ml/min per 1.73 m² 反推（p.29，Table 9）</td>
+<td data-label="2027 公開審查草案">改為階層式選法：疑似或確診 AKI 皆須確定 baseline SCr（PP 1.1.2）；成人採階層式方法選 baseline SCr 或 cystatin C（PP 1.1.3、Figure 1）；代表性門診 SCr 取事件前 8–365 天平均值、中位數或最近一次（p.1–2）</td>
+</tr>
+<tr>
+<th scope="row">病程分類</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">新增：transient AKI（≤48 小時）與 persistent AKI（&gt;48 小時且最多 7 天）（p.3，PP 1.2.2、Table 7）</td>
+</tr>
+<tr>
+<th scope="row">AKD 定義</th>
+<td data-label="2012 版">僅於正文 Table 11 列出操作型定義：AKI、或 GFR &lt;60 ml/min per 1.73 m² &lt;3 個月、或 GFR 下降 ≥35% 或 SCr 上升 &gt;50% &lt;3 個月、或腎損傷 &lt;3 個月（p.33，Table 11）</td>
+<td data-label="2027 公開審查草案">納入 PP 1.3.1：持續 ≤3 個月，符合功能性標準（AKI 功能性標準、GFR &lt;60 ml/min per 1.73 m²、GFR 從 baseline 下降 ≥35 ml/min per 1.73 m²、SCr 上升 &gt;50%）或結構性標準（AKI 結構性標準、腎損傷標記如 albuminuria、hematuria、leukocyturia）；PP 1.3.2 區分 AKD without AKI 與 AKI 之後的 AKD（p.3–4，Table 9；PP 1.3.2 見 p.4）</td>
+</tr>
+<tr>
+<th scope="row">恢復與復發</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">新增：AKI 與 AKD 之完全恢復、部分恢復標準，以及 recurrent AKI 定義（p.4，Table 10、PP 1.5.1）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr>
+<section aria-labelledby="section-3">
+<h2 id="section-3">二、評估與處置</h2>
+<p>在臨床評估工具、輸液與血行動力學管理、血糖控制、特定高風險情境、顯影劑相關腎損傷及藥物管理方面，2027 草案除了修正部分既有建議外，亦新增多項條文。</p>
+<h3>輸液、血壓、酸鹼與血糖管理</h3>
+<p>初始擴容輸液方面，2012 版建議在沒有 hemorrhagic shock 時，使用 isotonic crystalloid 優於 colloid（albumin 或 starch）（2B）（2012 版 p.8，Rec 3.1.1）。2027 草案則<strong class="chg">建議初始擴容使用 crystalloid，而非 colloid（albumin、gelatin、starch）（1B）</strong>（2027 草案 p.10，Rec 3.1.1），並新增<strong class="chg">在沒有 traumatic brain injury 的情況下，使用 buffered crystalloid 優於 0.9% saline（1B）</strong>（2027 草案 p.10，Rec 3.1.2）。</p>
+<p>2027 草案於同一章節另外新增三項 2012 版所無的建議（2027 草案 p.10）：第一，<strong class="chg">重症成人以 MAP &gt;65 mm Hg 作為輸液與升壓劑的治療目標</strong>（Rec 3.2.1，2C），針對慢性高血壓等個別病人則可調高或調低目標（PP 3.2.3）；第二，發生嚴重代謝性酸中毒合併 acidemia（pH &lt;7.20）且沒有其他緊急 RRT 適應症時，給予 IV bicarbonate 優於 RRT（Rec 3.1.3，2C）；第三，<strong class="chg">成人接受選擇性腹部大手術時，採 liberal 輸液策略</strong>（目標為術後 24 小時體液正平衡、體重增加 1–2 kg），優於 restrictive（淨零平衡）策略（Rec 3.1.4，1B）。</p>
+<p>重症病人血糖控制方面，2012 版建議以胰島素將血糖控制在 <strong class="key">110–149 mg/dl（6.1–8.3 mmol/l）</strong>（2C）（2012 版 p.9，Rec 3.3.1）。2027 草案則在 PP 3.4.1 指出，重症病人胰島素治療目標 <strong class="chg">140–180 mg/dl（7.8–10 mmol/l）</strong>可以接受，優於更積極的血糖目標（2027 草案 p.11，PP 3.4.1）。</p>
+<h3>新增之評估工具與特定臨床情境處置</h3>
+<p>2027 草案新增多項 AKI 評估工具相關建議與實務要點（2027 草案 p.7–8）。在電子警示方面，<strong class="chg">不建議單獨使用中斷式、以肌酸酐為基礎的 AKI 電子警示，除非搭配系統性的應對策略</strong>（Rec 2.2.1，1B）。</p>
+<p>在風險評估與腎功能估算方面，對於 Stage 1–2 且處於 euvolemic 或 hypervolemic 狀態的成人，建議使用 <strong class="chg">furosemide stress test</strong> 評估進展至 Stage 3（含 RRT）的風險（Rec 2.3.1，2C）；於非穩態時建議計算 kinetic eGFR（Rec 2.3.2，2B）；急性照護中建議使用<strong class="chg">腎小管 stress 或 damage biomarker</strong> 早期辨識中重度 AKI 風險（Rec 2.4.1，成人 2B），舉例包括 urine [TIMP-2]·[IGFBP7] 與 urine NGAL（PP 2.4.2、PP 2.4.3）。</p>
+<p>在病因鑑別方面，<strong class="chg">建議進行 urine microscopy</strong>，特別是病因不明或懷疑腎實質疾病時（Rec 2.5.1，2D），而 <strong class="chg">FeNa 與 FeUrea 僅於特定情境下使用</strong>（PP 2.5.4）。</p>
+<p>針對特定臨床情境，2027 草案亦新增四項處置建議（2027 草案 p.11–12）：第一，<strong class="chg">手術高風險成人建議採用多重元件腎臟保護策略</strong>（Rec 3.2.3，1B）；第二，沒有 advanced CKD 的成人接受心臟手術時，可預防性給予 IV amino acid（Rec 3.5.1，2A）；第三，hepatorenal syndrome 合併 AKI 建議使用 vasoconstrictor（Rec 3.6.1，1C），首選為 terlipressin 或 norepinephrine（PP 3.6.1）；第四，<strong class="chg">tumor lysis syndrome 高風險者建議使用 rasburicase，優於 allopurinol 或 febuxostat，但 G6PD 缺乏者除外</strong>（Rec 3.7.1，1B）。</p>
+<h3>顯影劑相關 AKI 與圍術期／急性病程用藥</h3>
+<p>在顯影劑相關腎損傷方面，2027 草案將名稱由 2012 版的 CI-AKI（contrast-induced AKI）<strong class="chg">改為 CA-AKI（contrast-associated AKI）</strong>。2012 版建議使用 isotonic sodium chloride 或 sodium bicarbonate 進行靜脈擴容，優於不擴容（Rec 4.4.1，1A），並建議口服 NAC 合併 IV isotonic crystalloid（Rec 4.4.3，2D）（2012 版 p.10）。2027 草案則建議，<strong class="chg">高風險且無 fluid overload 的成人接受血管內碘顯影劑時，預防性使用 0.9% saline 擴容</strong>，優於低張液（如 0.45% saline）、sodium bicarbonate 或不給予 IV 輸液（Rec 4.9.2.1，1B）；同時不建議常規停用 RASi（Rec 4.9.3.1，2C）。此外，草案引用 KDIGO 2024 CKD 指引與放射學會共識指出，NAC、ascorbic acid、furosemide、dopamine、fenoldopam 及 calcium channel blocker 的預防效果並不一致，而預防性 hemodialysis 可能有害、不建議使用（2027 草案 p.20–22）。</p>
+<p>在用藥管理上，2027 草案新增兩項建議（2027 草案 p.23）：<strong class="chg">成人接受選擇性心臟手術（2D）或非心臟大手術（2B）時，不常規停用 RASi 以預防 AKI</strong>（Rec 4.10.1）；<strong class="chg">在容易脫水的急性疾病期間，建議暫停特定類別藥物</strong>（sick day，Rec 4.11.1，2D）。</p>
+<p class="table-title" id="table-3-title"><strong>表三、評估與處置主要新舊對照</strong></p>
+<div class="table-frame">
+<table aria-labelledby="table-3-title">
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">2012 版</th>
+<th scope="col">2027 公開審查草案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">初始擴容輸液</th>
+<td data-label="2012 版">無 hemorrhagic shock 時，isotonic crystalloid 優於 colloid（albumin 或 starch）（p.8，Rec 3.1.1，2B）</td>
+<td data-label="2027 公開審查草案">初始擴容用 crystalloid，不用 colloid（albumin、gelatin、starch）（Rec 3.1.1，1B）；無 traumatic brain injury 時，buffered crystalloid 優於 0.9% saline（Rec 3.1.2，1B）（p.10）</td>
+</tr>
+<tr>
+<th scope="row">血壓、酸中毒與腹部手術輸液</th>
+<td data-label="2012 版">沒有 MAP 目標值、以 bicarbonate 治療酸中毒、腹部手術輸液策略的條文；vasomotor shock 且已有 AKI 或有 AKI 風險者，建議升壓劑併用輸液（p.8，Rec 3.1.2，1C）</td>
+<td data-label="2027 公開審查草案">新增：重症成人 MAP &gt;65 mm Hg（Rec 3.2.1，2C；個別病人可調高或調低，PP 3.2.3）；pH &lt;7.20 嚴重代謝性酸中毒合併 acidemia 且無其他緊急 RRT 適應症時，IV bicarbonate 優於 RRT（Rec 3.1.3，2C）；成人選擇性腹部大手術採 liberal 輸液策略（術後 24 小時體液正平衡、體重增加 1–2 kg）優於 restrictive（淨零平衡）（Rec 3.1.4，1B）（p.10）</td>
+</tr>
+<tr>
+<th scope="row">重症血糖目標</th>
+<td data-label="2012 版">110–149 mg/dl（6.1–8.3 mmol/l）（p.9，Rec 3.3.1，2C）</td>
+<td data-label="2027 公開審查草案">140–180 mg/dl（7.8–10 mmol/l）可接受，優於更積極目標（p.11，PP 3.4.1）</td>
+</tr>
+<tr>
+<th scope="row">評估工具</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">新增：不單獨用中斷式 SCr 電子警示除非有系統性應對策略（Rec 2.2.1，1B）；Stage 1–2 euvolemic/hypervolemic 成人做 furosemide stress test（Rec 2.3.1，2C）；非穩態算 kinetic eGFR（Rec 2.3.2，2B）；急性照護用腎小管 stress/damage biomarker（Rec 2.4.1，成人 2B；例：urine [TIMP-2]·[IGFBP7]、urine NGAL，PP 2.4.2–2.4.3）；進行 urine microscopy，特別是病因不明或懷疑腎實質疾病時（Rec 2.5.1，2D）；FeNa、FeUrea 限特定情境（PP 2.5.4）（p.7–8）</td>
+</tr>
+<tr>
+<th scope="row">特定情境處置</th>
+<td data-label="2012 版">沒有這四項條文；圍術期高風險或 septic shock 病人，建議以 protocol 管理血行動力學與氧合，預防 AKI 發生或惡化（p.9，Rec 3.1.3，2C）</td>
+<td data-label="2027 公開審查草案">新增：手術高風險多重元件腎保護策略（Rec 3.2.3，1B）；無 advanced CKD 心臟手術預防性 IV amino acid（Rec 3.5.1，2A）；hepatorenal syndrome 合併 AKI 用 vasoconstrictor（Rec 3.6.1，1C；首選 terlipressin 或 norepinephrine，PP 3.6.1）；高風險 tumor lysis syndrome 用 rasburicase 優於 allopurinol 或 febuxostat，G6PD 缺乏者除外（Rec 3.7.1，1B）（p.11–12）</td>
+</tr>
+<tr>
+<th scope="row">顯影劑相關 AKI</th>
+<td data-label="2012 版">稱 CI-AKI；isotonic sodium chloride 或 sodium bicarbonate 擴容優於不擴容（Rec 4.4.1，1A）；口服 NAC 合併 IV isotonic crystalloid（Rec 4.4.3，2D）（p.10）</td>
+<td data-label="2027 公開審查草案">改稱 CA-AKI；高風險無 fluid overload 成人預防性用 0.9% saline 擴容，優於低張液（如 0.45% saline）、sodium bicarbonate 或不給 IV 輸液（Rec 4.9.2.1，1B）；不常規停 RASi（Rec 4.9.3.1，2C）；引用 KDIGO 2024 CKD 指引與放射學會共識指出 NAC、ascorbic acid、furosemide、dopamine、fenoldopam、calcium channel blocker 效果不一致，預防性 hemodialysis 可能有害不建議（p.20–22）</td>
+</tr>
+<tr>
+<th scope="row">圍術期 RASi 與 sick day</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">新增：成人選擇性心臟手術（2D）或非心臟大手術（2B）不常規停 RASi 預防 AKI（Rec 4.10.1）；易脫水急性疾病期間暫停特定類別藥物（sick day，Rec 4.11.1，2D）（p.23）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr>
+<section aria-labelledby="section-4">
+<h2 id="section-4">三、透析（RRT）</h2>
+<p>在腎臟替代療法方面，2027 草案針對開始時機、模式選擇、透析劑量、抗凝策略與停止時機等五大議題，均提出了相較於 2012 版的調整或補充。</p>
+<h3>開始時機與模式選擇</h3>
+<p>關於開始 RRT 的時機，2012 版規定於出現危及生命的體液、電解質或酸鹼變化時緊急開始（Rec 5.1.1，Not Graded），並指出應考量整體臨床情況與檢驗趨勢，<strong class="key">而非單看 BUN 或肌酸酐切點</strong>（Rec 5.1.2，Not Graded）（2012 版 p.10）。2027 草案則明確建議，<strong class="chg">成人 AKI 採取 deferred（延後）策略，優於 early（pre-emptive）策略</strong>（Rec 5.1.1，1C）；並於實務要點指出，出現藥物無法矯正的體液、電解質、酸鹼或代謝（如尿毒）併發症時，若符合病人意願與照護目標，應開始 RRT（PP 5.1.3）（2027 草案 p.24）。</p>
+<p>在透析模式方面，2012 版建議血行動力學不穩定的病人採用 CRRT，而不使用 standard intermittent RRT（Rec 5.6.2，2B）（2012 版 p.12）。2027 草案調整為<strong class="chg">血行動力學不穩定的重症成人，建議使用 CRRT 或 acute PD，優於傳統 IRRT</strong>（Rec 5.2.1，2C），且 <strong class="chg">PIRRT 可被接受作為初始模式</strong>（PP 5.2.4）（2027 草案 p.24–25）。</p>
+<h3>透析劑量、抗凝與停止時機</h3>
+<p>在劑量建議方面，2012 版建議間歇性或延長性 RRT 給予每週 Kt/V 3.9（Rec 5.8.3，1A），CRRT 則建議給予 effluent 20–25 ml/kg/h（Rec 5.8.4，1A）（2012 版 p.12）。2027 草案<strong class="key">維持相同的目標數值，建議 CRRT effluent 20–25 ml/kg/h 以及 IRRT 或 PIRRT 每週 Kt/V 3.9</strong> 優於更高劑量（Rec 5.3.1，1B），並新增兩項內容：<strong class="chg">在 sepsis 或 septic shock 病人不建議使用 high-volume hemofiltration</strong>（Rec 5.3.2，1B），以及 BMI ≥30 kg/m² 的病人可使用 ideal 或 adjusted body weight 計算 CRRT 劑量（PP 5.3.1）（2027 草案 p.25）。</p>
+<p>在抗凝策略方面，2012 版建議 CRRT 使用 regional citrate 而非 heparin（Rec 5.3.2.2，2B）（2012 版 p.10）。2027 草案在可取得的情況下，<strong class="chg">建議 CRRT 使用 regional citrate 而非 heparin（Rec 5.5.1，1B）</strong>，並補充當 citrate 有禁忌或無法取得時，可使用 <strong class="chg">unfractionated heparin、epoprostenol 或 nafamostat mesylate</strong> 作為替代（PP 5.5.1）（2027 草案 p.26）。</p>
+<p>在停止 RRT 方面，2012 版僅指出當病人不再需要時即停止 RRT（Rec 5.2.1，Not Graded），且不建議使用利尿劑促進腎功能恢復或減少 RRT 的時間與頻率（Rec 5.2.2，2B）（2012 版 p.10）。2027 草案於 PP 5.9.3 新增具體預測指標，照原文翻譯為：「<strong class="chg">未使用利尿劑時尿量 &gt;450 ml/24 小時或使用利尿劑時尿量 &gt;2300 ml/24 小時及 2 小時定時 creatinine clearance ≥23 ml/min</strong>，可用於預測成人成功停止 RRT」（原文：<em>Urine output &gt;450 ml/24 hours without exposure to diuretics or &gt;2300 ml/24 hours with exposure to diuretics and 2-hour timed creatinine clearance ≥23 ml/min can be used to predict successful RRT discontinuation in adults.</em>）（2027 草案 p.28，PP 5.9.3）。關於利尿劑角色，PP 5.9.4 則說明利尿劑可增加尿量，但<strong class="key">未證實能促進 AKI 恢復</strong>（2027 草案 p.28，PP 5.9.4）。</p>
+<p class="table-title" id="table-4-title"><strong>表四、透析（RRT）新舊對照</strong></p>
+<div class="table-frame">
+<table aria-labelledby="table-4-title">
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">2012 版</th>
+<th scope="col">2027 公開審查草案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">開始時機</th>
+<td data-label="2012 版">危及生命之體液、電解質、酸鹼變化時緊急開始（Rec 5.1.1，Not Graded）；考量整體臨床情況與檢驗趨勢，不單看 BUN、肌酸酐切點（Rec 5.1.2，Not Graded）（p.10）</td>
+<td data-label="2027 公開審查草案">採 deferred（延後）策略優於 early（pre-emptive）（Rec 5.1.1，1C）；出現藥物無法矯正的體液、電解質、酸鹼或代謝（如尿毒）併發症時，若符合病人意願與照護目標，應開始 RRT（PP 5.1.3）（p.24）</td>
+</tr>
+<tr>
+<th scope="row">透析模式</th>
+<td data-label="2012 版">血行動力學不穩者用 CRRT，不用 standard intermittent RRT（p.12，Rec 5.6.2，2B）</td>
+<td data-label="2027 公開審查草案">血行動力學不穩重症成人用 CRRT 或 acute PD 優於傳統 IRRT（Rec 5.2.1，2C）；PIRRT 可接受作為初始模式（PP 5.2.4）（p.24–25）</td>
+</tr>
+<tr>
+<th scope="row">透析劑量</th>
+<td data-label="2012 版">每週 Kt/V 3.9（Rec 5.8.3，1A）；CRRT effluent 20–25 ml/kg/h（Rec 5.8.4，1A）（p.12）</td>
+<td data-label="2027 公開審查草案">CRRT effluent 20–25 ml/kg/h、IRRT 或 PIRRT 每週 Kt/V 3.9 優於更高劑量（Rec 5.3.1，1B）；sepsis 或 septic shock 不用 high-volume hemofiltration（Rec 5.3.2，1B）；BMI ≥30 kg/m² 可用 ideal 或 adjusted body weight 算 CRRT 劑量（PP 5.3.1）（p.25）</td>
+</tr>
+<tr>
+<th scope="row">抗凝策略</th>
+<td data-label="2012 版">CRRT 用 regional citrate 而非 heparin（p.10，Rec 5.3.2.2，2B）</td>
+<td data-label="2027 公開審查草案">可取得時 CRRT 用 regional citrate 而非 heparin（Rec 5.5.1，1B）；citrate 禁忌或無法取得時可用 unfractionated heparin、epoprostenol 或 nafamostat mesylate 替代（PP 5.5.1）（p.26）</td>
+</tr>
+<tr>
+<th scope="row">停止 RRT</th>
+<td data-label="2012 版">不再需要時停止（Rec 5.2.1，Not Graded）；不建議用利尿劑促進腎功能恢復或減少 RRT 時間與頻率（Rec 5.2.2，2B）（p.10）</td>
+<td data-label="2027 公開審查草案">PP 5.9.3 列出預測成功停止 RRT 之尿量與 2 小時定時 creatinine clearance 指標（詳見正文原文翻譯）；PP 5.9.4 指出利尿劑可增加尿量，但未證實能促進 AKI 恢復（p.28）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr>
+<section aria-labelledby="section-5">
+<h2 id="section-5">四、出院後追蹤</h2>
+<p>2012 版針對出院後追蹤<strong class="key">僅有一條建議</strong>，即於 <strong class="key">AKI 發生後 3 個月</strong>評估病人是否恢復、新發或惡化為 CKD（Rec 2.3.4，Not Graded）（2012 版 p.8）。</p>
+<p>2027 草案則將 AKI／AKD 後的追蹤照護擴充為多項明確建議與實務要點（2027 草案 p.32–33）。在追蹤與風險分層方面，建議 <strong class="chg">AKI／AKD 後安排協調追蹤</strong>（Rec 6.1.1，1B），並於<strong class="chg">出院時使用經驗證的工具進行 CKD 風險分層</strong>（Rec 6.1.2，2D），且於 3 個月時評估腎功能與腎損傷標記（PP 6.3.1）。</p>
+<p>在用藥管理方面，<strong class="chg">成人若有實證指引的適應症，且無禁忌，建議開始或恢復使用 RASi</strong>（Rec 6.2.1，1B），並<strong class="chg">評估 SGLT2i、GLP-1 RA 及 MRA 的適應症</strong>（PP 6.2.1），同時於出院時及 AKI／AKD 後 3 個月檢視與評估該使用的藥物（PP 6.2.2）。</p>
+<p>此外，對於在門診停止透析的病人，PP 6.4.5 提出應於<strong class="chg">停止透析後 7 天內由腎臟科醫師進行完整評估</strong>，並於 <strong class="chg">90 天後再次評估腎功能</strong>（2027 草案 p.32–33）。</p>
+<p class="table-title" id="table-5-title"><strong>表五、出院後追蹤新舊對照</strong></p>
+<div class="table-frame">
+<table aria-labelledby="table-5-title">
+<thead>
+<tr>
+<th scope="col">項目</th>
+<th scope="col">2012 版</th>
+<th scope="col">2027 公開審查草案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">追蹤與風險分層</th>
+<td data-label="2012 版">AKI 後 3 個月評估是否恢復、新發或惡化 CKD（p.8，Rec 2.3.4，Not Graded）</td>
+<td data-label="2027 公開審查草案">AKI／AKD 後協調追蹤（Rec 6.1.1，1B）；出院時用驗證過的工具做 CKD 風險分層（Rec 6.1.2，2D）；3 個月時評估腎功能與腎損傷標記（PP 6.3.1）（p.32–33）</td>
+</tr>
+<tr>
+<th scope="row">用藥評估與恢復</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">成人若有實證指引的適應症，且無禁忌，建議開始或恢復使用 RASi（Rec 6.2.1，1B）；評估 SGLT2i、GLP-1 RA、MRA 適應症（PP 6.2.1）；出院時與 AKI／AKD 後 3 個月評估該用的藥物（PP 6.2.2）（p.32–33）</td>
+</tr>
+<tr>
+<th scope="row">門診停透追蹤</th>
+<td data-label="2012 版">無</td>
+<td data-label="2027 公開審查草案">門診透析停止後 7 天內由腎臟科醫師完整評估，90 天再評估腎功能（PP 6.4.5）（p.32–33）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr>
+<section aria-labelledby="section-6">
+<h2 id="section-6">結語</h2>
+<p>綜觀 KDIGO 2027 AKI/AKD 指引公開審查草案與 2012 版指引之對照，2027 草案在定義與分期面<strong class="chg">納入 cystatin C、腎損傷 biomarker、三軸分期</strong>、baseline 選擇規則、病程與恢復分類，並將 AKD 正式寫入實務要點；在評估與處置面更新了輸液、血糖與 CA-AKI 預防建議，並新增多項評估工具、特定臨床情境與圍術期／急性病程用藥建議；在透析面<strong class="chg">明訂延後啟始策略</strong>、將 acute PD 與 PIRRT 納入考量、補充高 BMI 劑量計算與停止 RRT 預測指標；在出院後追蹤面則增列協調追蹤、風險分層、出院後用藥（RASi、SGLT2i、GLP-1 RA、MRA）的評估與門診停透追蹤時程。</p>
+<p>臨床醫師參考上述內容時，仍須留意本文件為 2026 年 3 月釋出之公開審查草案，<strong class="key">最終建議條文與證據等級應以 KDIGO 正式發表之版本為準</strong>。</p>
+</section>
+<hr>
+<section class="references" aria-labelledby="section-7">
+<h2 id="section-7">參考資料</h2>
+<ol>
+<li>KDIGO 2027 Clinical Practice Guideline for Acute Kidney Injury (AKI) and Acute Kidney Disease (AKD), Public Review Draft, March 2026. Summary of Recommendation Statements and Practice Points.<a href="https://kdigo.org/guidelines/acute-kidney-injury/">公開審查草案的網址</a></li>
+<li>Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO Clinical Practice Guideline for Acute Kidney Injury. <em>Kidney Int Suppl</em> 2012;2:1–138（其中 Summary of Recommendation Statements 載於 <em>Kidney Int Suppl</em> 2012;2:8–12，doi:10.1038/kisup.2012.7）. 全文：<a href="https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf">https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf</a></li>
+</ol>
+</section>
+</article>
+</main>
+</body>
+</html>
