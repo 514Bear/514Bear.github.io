@@ -40,11 +40,12 @@
   .intro { margin: 30px auto 0; padding: 0 24px; max-width: 30em; font-size: 18px; text-align: center; text-wrap: balance; }
 
   /* 白袍口袋：每個網頁是一張插在口袋裡的紙 */
-  #list { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; max-width: 780px; margin: 26px auto 0; padding: 0; list-style: none; }
+  #list { display: flex; flex-direction: column; align-items: center; max-width: 780px; margin: 26px auto 0; }
+  #list ul { display: flex; flex-direction: column; width: 100%; max-width: 360px; margin: 0; padding: 0; list-style: none; }
   #list li { position: relative; z-index: 0; display: flex; width: 100%; max-width: 360px; margin: 8px 0 14px; padding-top: 20px; }
   #list li::before { content: ""; position: absolute; z-index: -1; top: 6px; left: 26px; right: 26px; height: 60px; border-radius: 7px 7px 0 0; background: var(--scrub); transition: transform .2s ease-out; }
-  #list li:nth-child(3n+2)::before { background: var(--blush); }
-  #list li:nth-child(3n)::before { background: #b5684c; }
+  #list li.tone1::before { background: var(--blush); }
+  #list li.tone2::before { background: #b5684c; }
   #list a { position: relative; display: block; width: 100%; min-height: 128px; padding: 34px 24px 22px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; color: var(--fur); text-decoration: none; }
   #list a::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
   #list strong { display: block; text-wrap: balance; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
@@ -71,14 +72,20 @@
     h1 { font-size: 40px; }
     .avatar .out { right: -4px; bottom: 2px; width: 48px; height: 48px; padding: 12px; }
     .intro { font-size: 20px; }
-    #list li { width: 360px; margin-left: 10px; margin-right: 10px; }
   }
   /* 只有一個網頁時，口袋放大一點 */
   @media (min-width: 620px) {
-    #list li:only-child { width: 460px; max-width: 460px; }
-    #list li:only-child a { min-height: 150px; padding: 40px 32px 30px; }
-    #list li:only-child strong { font-size: 27px; }
-    #list li:only-child span { margin-top: 8px; font-size: 17px; }
+    #list.single ul:first-child, #list.single li { max-width: 460px; }
+    #list.single li a { min-height: 150px; padding: 40px 32px 30px; }
+    #list.single li strong { font-size: 27px; }
+    #list.single li span { margin-top: 8px; font-size: 17px; }
+  }
+  /* 夠寬時分兩欄：小口袋在左，影片大口袋在右 */
+  @media (min-width: 800px) {
+    #list { flex-direction: row; justify-content: center; align-items: stretch; }
+    #list ul { margin: 0 10px; }
+    #list.single ul:last-child { display: none; }
+    #list.even li { flex-grow: 1; }
   }
   @media (max-width: 349px) { :root { --lens: 118px; } h1 { font-size: 21px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -104,7 +111,7 @@
 </header>
 
 <main>
-  <ul id="list"></ul>
+  <div id="list"><ul></ul><ul></ul></div>
   <p id="status">正在讀取清單…</p>
 </main>
 
@@ -117,7 +124,10 @@ var CUSTOM = {
 // 自動列出同一個儲存庫裡的所有 .html，新增檔案後不用改這一頁。
 (function () {
   var list = document.getElementById('list');
+  var columns = list.getElementsByTagName('ul');
   var status = document.getElementById('status');
+  var wide = window.matchMedia('(min-width: 800px)');
+  var items = [];
   var host = location.hostname;
   document.title = document.querySelector('h1').textContent;
   var CACHE = 'page-list-2:' + location.pathname;
@@ -166,23 +176,57 @@ var CUSTOM = {
     return { title: title, note: note.length > 46 ? note.slice(0, 45) + '…' : note };
   }
 
+  function add(li, tall) { items.push({ li: li, tall: tall }); columns[0].appendChild(li); }
+
+  // 排版：小口袋放左欄、影片放右欄；哪一欄太長，就把最後一個移到另一欄
+  function arrange() {
+    var small = items.filter(function (x) { return !x.tall; });
+    var tall = items.filter(function (x) { return x.tall; });
+    var left = small.concat(wide.matches ? [] : tall);
+    var right = wide.matches ? tall : [];
+    var sum = function (a) { return a.reduce(function (n, x) { return n + x.h; }, 0); };
+    list.className = items.length === 1 ? 'single' : '';
+    if (items.length === 1) { left = items; right = []; }
+    if (wide.matches && items.length > 1) {
+      items.forEach(function (x) { x.h = x.li.offsetHeight + 22; });
+      var a = left.slice(), b = right.slice(), toRight = [], toLeft = [];
+      while (a.length && sum(b) + sum(toRight) + a[a.length - 1].h < sum(a)) { toRight.unshift(a.pop()); }
+      while (!toRight.length && b.length && sum(a) + sum(toLeft) + b[b.length - 1].h < sum(b)) { toLeft.unshift(b.pop()); }
+      left = a.concat(toLeft);
+      right = b.concat(toRight);
+      // 兩欄差不多高時，讓底部對齊
+      if (Math.abs(sum(left) - sum(right)) < 100) { list.className = 'even'; }
+    }
+    left.forEach(function (x) { columns[0].appendChild(x.li); });
+    right.forEach(function (x) { columns[1].appendChild(x.li); });
+    left.concat(right).forEach(function (x, i) { x.li.className = 'tone' + i % 3; });
+  }
+
   // links.txt 每行一個連結：標題 | 說明 | 網址
   function parseLinks(text) {
     return (text || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(function (line) {
       if (/^\s*(#|$)/.test(line)) { return null; }
       var url = '';
       var words = [];
+      // 影片預設用中段畫面，因為封面常印著講者姓名；行尾加「| 封面」或「| 畫面3」可以改
+      var shot = 'hq2';
       line.split(/[|｜]/).map(clean).forEach(function (part) {
-        if (/^https?:\/\/\S+$/i.test(part)) { url = part; } else if (part) { words.push(part); }
+        if (/^https?:\/\/\S+$/i.test(part)) { url = part; }
+        else if (part === '封面') { shot = 'hqdefault'; }
+        else if (/^畫面[123]$/.test(part)) { shot = 'hq' + part.charAt(2); }
+        else if (part) { words.push(part); }
       });
       if (!url) { return null; }
+      // 去掉從 Facebook 等處複製來的追蹤碼
+      url = url.replace(/([?&])(fbclid|utm_\w+|si)=[^&#]*/gi, '$1').replace(/\?&+/, '?').replace(/&{2,}/g, '&').replace(/[?&]+(#|$)/, '$1');
       var tube = /^https?:\/\/([a-z]+\.)?(youtube\.com|youtu\.be)\//i.test(url);
       var id = tube && /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/.exec(url);
       return {
         url: url,
         id: id ? id[1] : '',
+        shot: shot,
         title: words[0] || (id ? 'YouTube 影片' : tube ? 'YouTube 頻道' : url.split('/')[2]),
-        note: words[1] || (tube ? '在 YouTube 觀看' : '')
+        note: words[1] || (tube ? '在 YouTube 觀看' : '在 ' + url.split('/')[2].replace(/^www\./, '') + ' 閱讀')
       };
     }).filter(Boolean);
   }
@@ -201,17 +245,18 @@ var CUSTOM = {
       var thumb = document.createElement('div');
       thumb.className = 'thumb';
       thumb.innerHTML = '<img alt=""><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#084c6f" stroke="#fff" stroke-width="3"/><path d="M23 18.5v19L39 28z" fill="#fff"/></svg>';
-      thumb.firstChild.src = 'https://i.ytimg.com/vi/' + link.id + '/hqdefault.jpg';
+      thumb.firstChild.src = 'https://i.ytimg.com/vi/' + link.id + '/' + link.shot + '.jpg';
       a.appendChild(thumb);
     }
     a.appendChild(title);
     a.appendChild(note);
     li.appendChild(a);
-    list.appendChild(li);
+    add(li, !!link.id);
   }
 
   function show(pages, links) {
-    list.innerHTML = '';
+    columns[0].innerHTML = columns[1].innerHTML = '';
+    items = [];
     pages.forEach(function (page) {
       var name = page.name;
       var own = CUSTOM[name] || [];
@@ -225,13 +270,14 @@ var CUSTOM = {
       a.appendChild(title);
       a.appendChild(note);
       li.appendChild(a);
-      list.appendChild(li);
+      add(li, false);
       if (own[0] && own[1]) { return; }
       function fill(html) {
         if (!html) { return; }
         var found = read(html, name);
         if (!own[0] && found.title) { title.textContent = found.title; }
         if (!own[1]) { note.textContent = found.note; }
+        arrange();
       }
       get(a.href, function (html) {
         // 剛上傳、網址還沒生效時，改讀儲存庫裡的原始檔
@@ -239,8 +285,12 @@ var CUSTOM = {
       });
     });
     links.forEach(addLink);
+    arrange();
     status.textContent = pages.length + links.length ? '' : '口袋還是空的，放進新網頁就會出現。';
   }
+
+  wide.addListener(arrange);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(arrange); }
 
   if (!/\.github\.io$/i.test(host)) {
     status.textContent = '放上 GitHub Pages 之後，這裡會自動列出所有網頁。';
