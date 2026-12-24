@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 ADA 糖尿病照護標準修訂重點：血糖控制、用藥與共病更新</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #26383b;
+  --muted: #526368;
+  --brand: #15565a;
+  --rule: #d9e2e1;
+  --page: #f5f7f6;
+  --change: #9A3412;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background: var(--page);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  font-size: 18px; line-height: 1.75; overflow-wrap: anywhere;
+}
+.frame { width: min(100%, 1056px); margin-inline: auto; padding-inline: 32px; }
+.masthead { width: 100%; background: var(--brand); color: #fff; }
+.masthead-inner { display: flex; align-items: center; gap: 20px; padding-block: 28px; }
+.avatar-link { display: block; flex: 0 0 76px; width: 76px; height: 76px; border-radius: 50%; }
+.avatar-link img { display: block; width: 76px; height: 76px; object-fit: cover; border: 2px solid #fff; border-radius: 50%; }
+h1 { flex: 1 1 0; min-width: 0; margin: 0; color: #fff; }
+.title-main { display: block; width: max-content; white-space: nowrap; font-size: 30px; font-weight: 700; line-height: 1.35; }
+.title-sub { display: block; margin-top: 4px; font-size: 22px; font-weight: 500; line-height: 1.5; }
+.legend { margin: 0; padding-block: 17px 19px; color: var(--muted); font-size: 17px; line-height: 1.7; border-bottom: 1px solid var(--rule); }
+main { background: #fff; padding-top: 30px; padding-bottom: 56px; }
+p { margin: 0 0 1.25em; }
+h2 { margin: 2em 0 .8em; padding-top: .65em; border-top: 2px solid var(--rule); font-size: 27px; font-weight: 700; line-height: 1.5; letter-spacing: .01em; }
+h3 { margin: 1.7em 0 .65em; font-size: 22px; font-weight: 700; line-height: 1.5; }
+strong { font-weight: 700; }
+li > strong:first-child:not([class]) { color: var(--brand); }
+strong.key { color: var(--ink); }
+strong.chg { color: var(--change); }
+a { color: var(--brand); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.avatar-link:focus-visible { outline-color: #fff; border-radius: 50%; }
+hr { height: 1px; border: 0; background: var(--rule); margin: 2.3em 0 1.8em; }
+hr + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+ul { margin: .5em 0 1.5em; padding-left: 1.4em; }
+li { padding-left: .12em; margin-bottom: .9em; }
+li::marker { color: var(--muted); }
+.table-wrap { margin: .9em 0 1.8em; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: inherit; line-height: inherit; }
+th, td { padding: 15px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+thead { background: #edf3f2; }
+thead th { font-weight: 700; }
+thead th:first-child { width: 24%; }
+tbody th { font-weight: 400; background: #f8faf9; }
+tbody tr:last-child > * { border-bottom: 0; }
+.references { font-size: 17px; line-height: 1.75; }
+.references li { margin-bottom: 1em; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .frame { padding-inline: 20px; }
+  .masthead-inner { gap: 14px; padding-block: 20px; }
+  .avatar-link { flex-basis: 56px; width: 56px; height: 56px; }
+  .avatar-link img { width: 56px; height: 56px; }
+  .title-main { width: auto; white-space: normal; font-size: 20px; }
+  .title-sub { font-size: 16px; }
+  .legend { padding-block: 15px 17px; }
+  main { padding-top: 25px; padding-bottom: 36px; }
+  h2 { font-size: 23px; margin-top: 1.7em; }
+  h3 { font-size: 20px; }
+  ul { padding-left: 1.25em; }
+  .table-wrap { border-radius: 6px; }
+  table, thead, tbody { display: block; }
+  thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+  thead th, thead th:first-child { display: block; width: auto; padding: 12px 14px; border: 0; }
+  tbody tr { display: block; padding: 15px 14px; border-top: 1px solid var(--rule); }
+  tbody th, tbody td { display: block; width: 100%; padding: 0; border: 0; background: transparent; }
+  tbody th { margin-bottom: 8px; font-weight: 400; }
+}
+@media print {
+  body { background: #fff; }
+  .masthead { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .frame { width: 100%; padding-inline: 0; }
+  .masthead-inner { padding-inline: 20px; }
+  main { padding-bottom: 0; }
+  h2, h3 { break-after: avoid; }
+  tr, li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <a class="avatar-link" href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="76" height="76" alt="前往作者FB"></a>
+    <h1><span class="title-main">2027 ADA 糖尿病照護標準修訂重點：</span><span class="title-sub">血糖控制、用藥與共病更新</span></h1>
+  </div>
+</header>
+<div class="frame"><p class="legend">磚紅色粗體是 2027 版改變的地方，深色粗體是關鍵數字和提醒。</p></div>
+<main class="frame">
+<article>
+<p>美國糖尿病學會（ADA）2027 年版糖尿病照護標準（Standards of Care in Diabetes—2027）已正式刊登，這次修訂從血糖監測、用藥時機、體重與飲食，一路更新到心、腎、肝、眼、足與高齡照護。前半整理 5 個跟日常最有關的重點，方便糖友和家屬回診提問；後半給醫療同行快速核對各領域改動。</p>
+<p>先說明幾件事：這是美國的照護標準，本文整理自官方「修訂摘要」（Summary of Revisions），部分條目的適用族群和條件另外對照各章原文，仍非指引全文，臨床細節應以各章原文為準；相關藥物與器材在台灣的適應症及健保給付，一律以台灣規定為準。</p>
+<p>本次聚焦成人門診照護，沒有涵蓋兒童青少年、懷孕、住院照護、診斷分類、政策倡議與心理社會照護。</p>
+<h2>給糖友與家屬：回診時可以跟醫師聊的 5 件事</h2>
+<p>先聊飲食與體重。新版建議少吃紅肉、含糖飲料、甜食、精製穀物、加工與超加工食品，含糖飲料改成水、低熱量或無熱量飲料。如果醫師建議您減重，<strong class="key">先以減掉原體重的 5–7% 起頭就好</strong>；能持續減去超過 10%，不只可能讓第 2 型糖尿病緩解，長期心血管結果也可能更好。市面號稱瘦身的營養補充品不建議用來減重，這筆錢可以省下來。想試生酮飲食前，先問醫師自己有沒有糖尿病酮酸中毒（DKA）風險；有風險的人不建議走生酮，還得請教酮體檢測工具怎麼準備、出現哪些警訊得就醫。</p>
+<p><strong class="chg">連續血糖監測（CGM）的建議對象更廣了</strong>：只要正在接受糖尿病治療，不管有沒有打胰島素，從發病起或之後任何時間都能討論使用，依需求挑選器材；連合併慢性腎臟病、甚至洗腎的糖友，新版也納入 CGM 與自動胰島素輸注系統（CGM 加上會自動調整劑量的胰島素幫浦）的建議。下次不妨問醫師，自己適不適合裝 CGM。</p>
+<p>如果您是第 2 型糖尿病，現在醫師挑藥不只看血糖，還會評估心臟、腎臟的風險和肝臟共病，具心腎好處的藥物（像從尿液排糖的 SGLT2 inhibitor，或腸泌素類的 GLP-1 RA 治療）出場更早。血壓方面，不分第幾型，<strong class="chg">及早併用兩種降壓藥的門檻降到 140/90 mmHg 以上——這是開始用兩種藥的門檻，不是血壓目標</strong>，別以為開兩種藥就是病情惡化。<strong class="key">若合併慢性腎臟病，血壓目標低於 130/80 mmHg，能安全達到時更鼓勵收縮壓低於 120 mmHg</strong>。回診可以問：「我的心腎狀況需要調藥嗎？血壓目標定在哪裡？」</p>
+<p>高齡糖友別為了控糖越吃越少。新版將高齡糖尿病人的建議蛋白質攝取量，<strong class="chg">從每天每公斤體重 0.8 克提高到 0.8–1.2 克</strong>；但<strong class="key">若有慢性腎臟病，別自己套用這組數字</strong>，先問醫師或營養師每天該吃多少。</p>
+<p>最後是眼睛與雙腳。<strong class="key">沒懷孕、做過眼底檢查而且沒有視網膜病變、血糖也在目標內的人，每 2 年查一次眼底可能就適當</strong>，實際頻率由醫師評估；還沒查過的，先做第一次。雙腳依潰瘍風險分級追蹤，若腳上出現破皮潰爛的傷口、深部感染、壞疽或嚴重缺血，別在家自己抹藥，要緊急找跨專業團隊處理。把想問的記下來帶進診間聊就好，<strong class="key">千萬不要自己停藥、換藥或加藥</strong>——醫師最怕的不是您問題太多，而是您先幫自己調完藥才來門診「開獎」。</p>
+<hr>
+<h2>給醫療同行：2027 年版各領域修訂重點</h2>
+<p>以下依修訂摘要整理成人照護核心更動，每條標註建議編號與期刊頁碼；摘要沒有給編號的，標章節或表號。修訂摘要未列證據等級，本文亦不另行補列。</p>
+<h3>一、血糖監測與目標</h3>
+<ul>
+<li><strong>A1C 替代指標擴增</strong>：需要 A1C 的替代指標時，可用 glycated albumin、fructosamine 或 CGM 指標；舊版僅列出 fructosamine 與 CGM（Rec 6.1，S8）。</li>
+<li><strong>CGM 代用 A1C（新增）</strong>：A1C 無法取得或不可靠時，CGM 計算出的 GMI 搭配 TIR 與平均血糖共同判讀，可作為 A1C 的代用指標（Rec 6.3，S8）。</li>
+<li><strong>納入 TITR</strong>：Table 6.2 加入 TITR（time in tight range）目標；但內文指出，雖然 TITR 在 TIR 之外的預後價值證據漸增，<strong class="key">目前仍不建議當作主要血糖目標</strong>，修訂摘要亦未列出具體目標數字（Table 6.2，S8）。</li>
+<li><strong>CGM 建議對象擴大</strong>：<strong class="chg">使用胰島素的糖尿病人，以及接受任何糖尿病治療者</strong>，建議從糖尿病發病時起及之後任何時間使用 CGM，器材依個人情況、偏好與需求選擇（第 7 章，S9）。</li>
+<li><strong>CKD 與透析族群（新增）</strong>：CKD 病人（包括透析病人）使用 CGM 和／或自動胰島素輸注系統（AID）可能受益（Rec 7.12，S8）；第 11 章支持讓他們能取得這些工具（Rec 11.8，S10）。</li>
+<li><strong>Glucagon 給藥時機更明確</strong>：嚴重低血糖時，若病人無法或不願意口服碳水化合物，或意識下降、喪失意識，或失去保護呼吸道或吞嚥的反射，應給予 glucagon（Rec 6.17，S8）。</li>
+</ul>
+<h3>二、用藥</h3>
+<ul>
+<li><strong>第 1 型糖尿病成人</strong>：將 AID 列為優先的胰島素給藥方式，系統選擇須個別化（Rec 9.1，S9）。</li>
+<li><strong>第 2 型糖尿病用藥決策</strong>：納入心血管與腎臟的絕對風險及肝臟共病，並<strong class="chg">更早使用 SGLT2 inhibitor 與以 GLP-1 RA 為基礎的治療</strong>（Rec 9.5–9.8，S9）。</li>
+<li><strong>暫時起始胰島素</strong>：第 2 型糖尿病成人有高血糖症狀或血糖明顯偏高時，可暫時起始胰島素（Rec 9.20，S9）。</li>
+<li><strong>AID 適用對象</strong>：AID 是優先的胰島素給藥方式，<strong class="chg">對象包括第 1 型糖尿病、需要多次注射胰島素的第 2 型糖尿病成人，以及其他胰島素缺乏的糖尿病</strong>；只用基礎胰島素、血糖未達標的第 2 型糖尿病成人，經選擇後可考慮（Rec 9.27a、9.27b，S9；第 7 章 Rec 7.28a）。</li>
+<li><strong>移植後長期治療</strong>：移植後糖尿病，或移植前即有第 2 型糖尿病者，移植後的長期血糖治療，可考慮以 GLP-1 RA 為基礎的治療與 SGLT2 inhibitor（Rec 9.38b，S9）。</li>
+<li><strong>第 9 章新增內容</strong>：涵蓋每週一次基礎胰島素、皮質醇過多相關的高血糖，以及開始以 GLP-1 RA 為基礎的治療時，胰島素劑量如何調降的指引；<strong class="key">修訂摘要未載明減量幅度</strong>（第 9 章，S9）。</li>
+</ul>
+<h3>三、體重與飲食</h3>
+<ul>
+<li><strong>減重目標與進階效益</strong>：<strong class="key">初始減重目標為基礎體重的 5–7%</strong>（Rec 8.5，S9）；<strong class="key">持續減重 &gt;10% 通常好處更大</strong>，包括改變疾病進程、第 2 型糖尿病可能緩解，並且可能改善長期心血管結果與死亡率（Rec 5.11，S7）。</li>
+<li><strong>優先減重藥物定位</strong>：糖尿病合併過重或肥胖者，若要用減重藥物，以 GLP-1 RA 為基礎的治療應為優先選擇，理由為對心、腎、代謝（CKM）的好處，而不只是「與體重無關的好處」（Rec 8.18，S9）。</li>
+<li><strong>第 1 型糖尿病合併肥胖的治療</strong>：<strong class="key">BMI ≥30 kg/m² 者建議使用以 GLP-1 RA 為基礎的治療，27–30 kg/m² 者應考慮</strong>；這一條原本針對亞裔美國人的 BMI 切點已移除（Rec 8.29，S9；第 8 章）。</li>
+<li><strong>營養補充品</strong>：不建議使用營養補充品來減重（Rec 8.13，S9）。</li>
+<li><strong>飲食型態與飲品</strong>：飲食型態應盡量少吃紅肉、含糖飲料、甜食、精製穀物、加工與超加工食品，含糖飲料改為水、低熱量或無熱量飲料（Rec 5.13，S7；Rec 5.20，S7–S8）。</li>
+<li><strong>DKA 風險與生酮飲食</strong>：有 DKA 風險者，應衛教 DKA 的風險與徵兆、提供酮體檢測工具，並勸阻採用生酮飲食（Rec 5.24，S8）。</li>
+</ul>
+<h3>四、心血管</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">面向</th><th scope="col">2027 修訂重點</th></tr></thead><tbody>
+<tr><th scope="row">血壓量測</th><td>每次常規門診都量血壓（Rec 10.1，S9）。</td></tr>
+<tr><th scope="row">雙藥降壓門檻</th><td>及早同時起始兩種降壓藥的門檻，<strong class="chg">由 ≥150/90 mmHg 降為 ≥140/90 mmHg</strong>；<strong class="key">此為起始兩種藥物的門檻，不是血壓目標</strong>（Rec 10.7，S9）。</td></tr>
+<tr><th scope="row">頑固性高血壓</th><td>使用三類藥物（含 thiazide 類利尿劑）後血壓仍高於目標時，可考慮 mineralocorticoid receptor antagonist（Rec 10.12，S9）。</td></tr>
+<tr><th scope="row">血脂追蹤與風險標記</th><td><strong class="key">每 6–12 個月監測血脂</strong>；考慮以 apolipoprotein B 引導降脂治療加強（開始或調整劑量後的追蹤與適用條件細節見第 10 章）；<strong class="key">lipoprotein(a) 至少測一次</strong>，用於 ASCVD 風險評估（Rec 10.16–10.18，S9）。</td></tr>
+<tr><th scope="row">初級預防降脂</th><td>statin 建議改依年齡、糖尿病特有的風險加重因子與 PREVENT 風險分數；納入 LDL-C、non-HDL-C 與 apolipoprotein B 治療目標（修訂摘要未列目標數字，細節見第 10 章）；未達標或 statin 不耐時，擴大使用 ezetimibe 或 PCSK9 單株抗體（Rec 10.19–10.21，S9–S10）。</td></tr>
+<tr><th scope="row">次級預防降脂</th><td><strong class="chg">拿掉 LDL-C 必須下降多少百分比的要求</strong>（<strong class="key">LDL-C 目標值仍在</strong>，細節見第 10 章；Rec 10.26，S10）。</td></tr>
+<tr><th scope="row">其他降脂合併療法</th><td>在 statin 之外再加 fibrate、niacin 或膳食 n-3 脂肪酸補充品，不會進一步降低心血管風險（Rec 10.31，S10）。</td></tr>
+<tr><th scope="row">冠狀動脈鈣化分數</th><td><strong class="key">鈣化分數為 0 不應當作延後降 LDL-C 治療的理由</strong>；分數升高，或在非心臟 CT 意外發現中到重度鈣化，可支持更積極降脂與更低的 LDL-C 目標（適用對象與細節見第 10 章；第 10 章新建議，S10）。</td></tr>
+<tr><th scope="row">心衰竭篩檢</th><td>先看 PREVENT-HF 風險分數；<strong class="key">≥5% 的經選擇糖尿病成人，可考慮測 BNP、NT-proBNP 或 high-sensitivity cardiac troponin</strong>（第 10 章，S10）。</td></tr>
+<tr><th scope="row">心血管保護用藥</th><td>第 2 型糖尿病合併 ASCVD、多重 ASCVD 風險因子或 CKD 者，支持使用具心血管效益的 SGLT2 inhibitor 與以 GLP-1 RA 為基礎的治療（Rec 10.42，S10）。</td></tr>
+</tbody></table></div>
+<h3>五、腎臟</h3>
+<ul>
+<li><strong>CKD 初級預防（新增）</strong>：<strong class="chg">第 2 型糖尿病且有 ASCVD 或有 ASCVD 風險者，支持考慮使用 SGLT2 inhibitor 作為 CKD 的初級預防</strong>（Rec 11.5，S10）。</li>
+<li><strong>CKD 血壓目標</strong>：第 11 章的<strong class="key">血壓目標為 &lt;130/80 mmHg；在能安全達到時，鼓勵收縮壓 &lt;120 mmHg</strong>（Rec 11.9，S10）。</li>
+<li><strong>RAS 阻斷劑續用</strong>：<strong class="key">沒有體液不足時，eGFR 下降 ≤30% 應繼續使用 RAS 阻斷劑</strong>（Rec 11.10c，S10）。</li>
+<li><strong>內文證據更新（非新建議）</strong>：內文新增 FINE-ONE 試驗證據（finerenone 用於第 1 型糖尿病合併 CKD），以及支持合併使用腎臟保護治療的新證據；修訂摘要未列出試驗數字（第 11 章，S10）。</li>
+</ul>
+<h3>六、肝臟、眼睛與足部、高齡</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">領域</th><th scope="col">2027 修訂重點</th></tr></thead><tbody>
+<tr><th scope="row">肝纖維化分層</th><td><strong class="key">第 2 型糖尿病合併肥胖且 FIB-4 ≥1.0 的成人</strong>，建議考慮進一步風險分層，以 transient elastography 測肝臟硬度；無此設備時使用 enhanced liver fibrosis test（Rec 4.23，S7）。</td></tr>
+<tr><th scope="row">MASH／肝纖維化高風險者的血糖治療</th><td>切片證實 MASH 或肝纖維化高風險、經選擇的第 2 型糖尿病成人，治療高血糖可考慮 pioglitazone 合併 GLP-1 RA 和／或 SGLT2 inhibitor（Rec 4.27b，S7；Rec 9.13b，S9）。</td></tr>
+<tr><th scope="row">MASH 藥物治療（新增）</th><td>第 2 型糖尿病合併 MASH 且非侵入性檢查評估為中度至進展性肝纖維化（F2–F3）者，可考慮 resmetirom（Rec 4.28，S7）。</td></tr>
+<tr><th scope="row">肝硬化與 statin</th><td>代償性肝硬化（來自代謝功能障礙相關脂肪性肝病）的第 2 型糖尿病成人，statin 是安全的，應依臨床適應症開始或繼續；<strong class="key">失代償性肝硬化應停用</strong>（Rec 4.32b，S7）。</td></tr>
+<tr><th scope="row">眼底篩檢</th><td><strong class="key">沒有懷孕、至少一次年度眼底檢查沒有視網膜病變證據、血糖指標在目標範圍內者，每 2 年篩檢一次眼底可能適當</strong>（Rec 12.5b，S10）。</td></tr>
+<tr><th scope="row">足部照護重整</th><td>以驗證過的工具做潰瘍風險分層，並依風險決定篩檢間隔；潰瘍中高風險者新增可考慮居家或遠距足溫監測；出現活動性潰瘍、深部感染、壞疽或慢性肢體威脅性缺血要緊急跨專業轉診（第 12 章，S10）。</td></tr>
+<tr><th scope="row">高齡蛋白質攝取</th><td>高齡糖尿病人的建議蛋白質攝取量，<strong class="chg">從每天 0.8 g/kg 體重提高為 0.8–1.2 g/kg 體重</strong>；修訂摘要未另行說明 CKD 病人如何調整，<strong class="key">合併腎臟病者請先由醫師或營養師個別評估</strong>（Rec 13.11a，S10）。</td></tr>
+</tbody></table></div>
+<h2>結語</h2>
+<p>2027 年版 ADA 指引的修訂方向相當明確：血糖科技的建議對象更廣，用藥與體重管理緊扣心、腎、肝共病風險，高齡蛋白質建議量提高，足部篩檢改依風險分級。這份整理主要來自官方修訂摘要並對照部分章節原文，臨床上落實到個別病人時，仍應對照各章全文，並以台灣的藥物適應症與健保給付規範為準。</p>
+<h2>參考出處</h2>
+<ul class="references">
+<li>American Diabetes Association Professional Practice Committee for Diabetes. Summary of Revisions: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S6–S11. <a href="https://doi.org/10.2337/dc27-SREV">doi:10.2337/dc27-SREV</a></li>
+<li>7. Diabetes Technology: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S172–S190. <a href="https://doi.org/10.2337/dc27-S007">doi:10.2337/dc27-S007</a></li>
+<li>8. Obesity and Weight Management for the Treatment of Diabetes: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S191–S208. <a href="https://doi.org/10.2337/dc27-S008">doi:10.2337/dc27-S008</a></li>
+<li>9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S209–S246. <a href="https://doi.org/10.2337/dc27-S009">doi:10.2337/dc27-S009</a></li>
+<li>10. Cardiovascular Disease and Risk Management: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S247–S278. <a href="https://doi.org/10.2337/dc27-S010">doi:10.2337/dc27-S010</a></li>
+<li>12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2027. <em>Diabetes Care</em> 2027;50(Suppl. 1):S296–S310. <a href="https://doi.org/10.2337/dc27-S012">doi:10.2337/dc27-S012</a></li>
+</ul>
+</article>
+</main>
+<script>
+(() => {
+  const heading = document.querySelector('h1');
+  const firstLine = document.querySelector('.title-main');
+  const fitTitle = () => {
+    firstLine.style.fontSize = '';
+    if (window.innerWidth <= 600) return;
+    const width = firstLine.getBoundingClientRect().width;
+    const available = heading.clientWidth;
+    if (width > available) firstLine.style.fontSize = `${30 * available / width}px`;
+  };
+  fitTitle();
+  window.addEventListener('resize', fitTitle, { passive: true });
+  if (document.fonts) document.fonts.ready.then(fitTitle);
+})();
+</script>
+</body>
+</html>
