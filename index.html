@@ -116,6 +116,9 @@
 </main>
 
 <script>
+// 檔案放在哪個 GitHub 儲存庫（搬到 pages.dev 等其他網址時，靠這行找到清單）
+var REPO = '514Bear/514Bear.github.io';
+
 // 想自己指定口袋上的字，在這裡加一行（不加也可以，會自動從網頁內容抓）：
 // '檔名.html': ['標題', '一句說明'],
 var CUSTOM = {
@@ -128,14 +131,17 @@ var CUSTOM = {
   var status = document.getElementById('status');
   var wide = window.matchMedia('(min-width: 800px)');
   var items = [];
-  var host = location.hostname;
   document.title = document.querySelector('h1').textContent;
   var CACHE = 'page-list-2:' + location.pathname;
 
   function get(url, done) {
     var x = new XMLHttpRequest();
     x.open('GET', url);
-    x.onload = function () { done(x.status === 200 ? x.responseText : null); };
+    x.onload = function () {
+      // 有些主機找不到檔案時會回傳首頁，要當成「沒有」
+      var home = url.indexOf('https://api.') !== 0 && x.responseText.indexOf("CACHE = 'page-list") > -1;
+      done(x.status === 200 && !home ? x.responseText : null);
+    };
     x.onerror = function () { done(null); };
     x.send();
   }
@@ -292,16 +298,12 @@ var CUSTOM = {
   wide.addListener(arrange);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(arrange); }
 
-  if (!/\.github\.io$/i.test(host)) {
-    status.textContent = '放上 GitHub Pages 之後，這裡會自動列出所有網頁。';
+  if (!/^https?:$/.test(location.protocol)) {
+    status.textContent = '放上網路之後，這裡會自動列出所有網頁。';
     return;
   }
 
-  var owner = host.split('.')[0];
-  var folder = location.pathname.split('/')[1];
-  var repo = folder && !/\.html?$/i.test(folder) ? folder : host;
-
-  get('https://api.github.com/repos/' + owner + '/' + repo + '/contents/', function (text) {
+  get('https://api.github.com/repos/' + REPO + '/contents/', function (text) {
     var names = null;
     var rawLinks = '';
     if (text) {
