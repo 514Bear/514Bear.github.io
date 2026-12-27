@@ -211,6 +211,7 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 /* ===== 計算核心：每個計算機一個物件，不碰畫面，方便單獨驗算 ===== */
 const ln=Math.log,ex=Math.exp,mn=Math.min,mx=Math.max;
 const has=(...a)=>a.every(x=>x!==undefined&&x!==null&&x!==''&&!Number.isNaN(x));
+const r9=x=>Math.round(x*1e9)/1e9;
 const fx=(n,d=1)=>{if(!Number.isFinite(n))return'—';const s=n.toFixed(d);return Number(s)===0?(0).toFixed(d):s};
 const R=(l,v,u='',t='',s='')=>({l,v,u,t,s});
 /* --- 共用公式 --- */
@@ -413,7 +414,7 @@ f:'七項各 1 分。0–4 低、5 中、6–7 高。',r:['Bendapudi PK, Lancet 
 /* ---------- AKI 與 CRRT ---------- */
 C.push({id:'aki',cat:'aki',n:'KDIGO AKI 分期',d:'Cr、尿量與透析需求取最高分期',kw:'acute kidney injury stage 急性腎損傷',
 i:['scr0','scr',opt('s48',n('48 小時內最低 Cr','mg/dL',.3,20,1.4)),{k:'uo',...s('尿量',[['0','正常或不明'],['1','<0.5 mL/kg/h 達 6–12 小時'],['2','<0.5 達 12 小時以上'],['3','<0.3 達 24 小時，或無尿 12 小時']],'1',{def:'0',w:1})},{k:'rrt',...s('已開始透析',YN,'n',{def:'n',w:1})}],
-c(v){const q=v.scr/v.scr0,d=has(v.s48)?v.scr-v.s48:undefined,rise=d!==undefined&&d>=.3-1e-9,aki=q>=1.5||rise,sc=v.rrt==='y'||q>=3||(aki&&v.scr>=4)?3:q>=2?2:aki?1:0,su=+v.uo||0,t=mx(sc,su);
+c(v){const q=r9(v.scr/v.scr0),d=has(v.s48)?r9(v.scr-v.s48):undefined,rise=d!==undefined&&d>=.3,aki=q>=1.5||rise,sc=v.rrt==='y'||q>=3||(aki&&v.scr>=4)?3:q>=2?2:aki?1:0,su=+v.uo||0,t=mx(sc,su);
 return{big:[{l:'KDIGO AKI',v:t?'第 '+t+' 期':'未達 AKI',txt:1,n:t?(sc>=su&&su?'Cr 與尿量都達標':sc>=su?'依 Cr 標準':'依尿量標準'):''}],rows:[R('Cr 倍數',fx(q,2),'× 基準'),...(d!==undefined?[R('48 小時內上升',fx(d,2),'mg/dL',rise?'warn':'')]:[]),R('依 Cr 分期',sc||'未達'),R('依尿量分期',su||'未達')],msgs:[['info','Cr 倍數要在 7 天內發生才算 AKI；7 到 90 天屬 AKD。'],...(t>=2?[['warn','檢查容積、停腎毒性藥物、調整藥物劑量、排除阻塞；穩定時可考慮 furosemide stress test。']]:[])]}},
 f:'1 期：1.5–1.9 倍或 48 小時內 +0.3；2 期：2.0–2.9 倍；3 期：≥3 倍、Cr ≥4.0（且已符合 AKI）或開始 RRT。',r:['KDIGO AKI Guideline, Kidney Int Suppl 2012;2:1']});
 
@@ -454,6 +455,58 @@ m.push(ff>25?['warn','過濾分率 >25%，容易凝管：提高血流、把後�
 if(b+u>0&&v.ufn/v.wt>1.75)m.push(['warn','淨脫水超過 1.75 mL/kg/h，觀察性研究與較高死亡率相關。']);
 return{big:[{l:'推估送達劑量',v:fx(de,1),u:'mL/kg/h',n:`處方 ${fx(pr,1)} mL/kg/h`}],rows:[R('總廢液量',fx(E,0),'mL/h'),R('前稀釋校正係數',fx(fac,2)),R('血漿流量',fx(qp,0),'mL/h'),R('過濾分率',fx(ff,0),'%',ff>25?'bad':'ok'),R('達到 25 mL/kg/h 所需廢液量',fx(need,0),'mL/h')],msgs:m}},
 f:'廢液量 = 前稀釋 + 後稀釋 + 透析液 + 淨脫水。校正係數 = Qp ÷ (Qp + 前稀釋)。FF = (前稀釋 + 後稀釋 + 淨脫水) ÷ (Qp + 前稀釋)。Qp = Qb × 60 × (1 − Hct)。',r:['KDIGO AKI Guideline 2012','Kidney360 2021;2:371（前稀釋校正範例）','Murugan R, JAMA Netw Open 2019;2:e195418（淨脫水速率）']});
+
+/* ---------- 腎臟科常會診的風險與鬱血評估 ---------- */
+const h1=x=>String(Math.round(x*2)/2);
+C.push({id:'mehran',cat:'aki',n:'Mehran 2 造影後 AKI 風險',d:'心導管（PCI）前後的風險，2021 新版',kw:'contrast nephropathy cin ca-aki pci 心導管 造影劑 顯影劑 腎病變',
+i:[{k:'mpr',...s('臨床表現',[['0','無症狀或穩定型'],['2','不穩定型心絞痛'],['4','NSTEMI'],['8','STEMI']],'4',{w:1})},'age','egfr','hb',opt('glu'),{k:'mdm',...s('糖尿病',[['0','沒有'],['1','沒打胰島素'],['2','有打胰島素']],'1',{w:1})},ck('m_ef','LVEF <40%',2),ck('m_hf','就診時有心衰竭',1,1),G('做完 PCI 再填'),opt('mcv',n('造影劑量','mL',0,1000,180)),ck('m_bl','術中或術後出血',4),ck('m_sl','術後血流慢或沒有血流（slow／no flow）',2),ck('m_cx','複雜病灶',1)],
+c(v){const a=+v.mpr+ +v.mdm+(v.egfr<30?4:v.egfr<60?1:0)+(v.hb<11?1:0)+(v.glu>=150?1:0)+(v.age>75?1:0)+(y(v,'m_ef')?2:0)+(y(v,'m_hf')?1:0),post=has(v.mcv)||y(v,'m_bl')||y(v,'m_sl')||y(v,'m_cx'),b=a+(v.mcv>=300?4:v.mcv>=200?2:v.mcv>=100?1:0)+(y(v,'m_bl')?4:0)+(y(v,'m_sl')?2:0)+(y(v,'m_cx')?1:0),t=post?b:a,g=t<=2?0:t<=7?1:t<=11?2:3,m=[];
+if(g>1)m.push(['bad','造影劑能少就少，補等張輸液，停 NSAID；48–72 小時追 Cr。不要因為怕 AKI 延誤該做的 PCI。']);if(!has(v.glu))m.push(['info','血糖沒填，當作 <150 計算。']);m.push(['info','只適用 PCI 的動脈內造影，不能套用到 CT 的靜脈造影，也不適用長期透析病人。']);
+return{big:[{l:post?'Mehran 2（術後總分）':'Mehran 2（術前）',v:String(t),u:'分',n:['低','中','高','極高'][g]+'風險'}],rows:[...(post?[R('術前分數',String(a),'分')]:[]),R('亞洲驗證的 AKI 發生率',['0.3','0.4','5.5','17.7'][g],'%',g>1?'bad':'ok','福建 2,487 人')],msgs:m}},
+f:'0–2 低、3–7 中、8–11 高、≥12 極高。原始研究裡 AKI 發生率從最低組 2% 到最高組 39%。',r:['Mehran R, Lancet 2021;398:1974 doi:10.1016/S0140-6736(21)02326-6','亞洲驗證與分組切點：Guo Y, Clin Appl Thromb Hemost 2022 doi:10.1177/10760296221116353']});
+
+C.push({id:'mcmahon',cat:'aki',n:'McMahon 橫紋肌溶解分數',d:'需要透析或死亡的風險',kw:'rhabdomyolysis rhabdo cpk ck 橫紋肌',
+i:['sex','age','scr','ca','phos','hco3',ck('r_ck','CPK >40,000 U/L',2),ck('r_or','原因不是癲癇、暈厥、運動、statin 或肌炎',3,1)],
+c(v){const t=(v.age>80?3:v.age>70?2.5:v.age>50?1.5:0)+(v.sex==='F'?1:0)+(v.scr>2.2?3:v.scr>=1.4?1.5:0)+(v.ca<7.5?2:0)+(v.phos>5.4?3:v.phos>=4?1.5:0)+(v.hco3<19?2:0)+(y(v,'r_ck')?2:0)+(y(v,'r_or')?3:0),g=t<5?0:t<=10?1:2,m=[[['ok','低風險，可以排除大部分會惡化的病人（陰性預測值約 97%）。'],['warn','中間區：積極等張輸液，每 6–12 小時追 K、Ca、P、Cr 與尿量。'],['bad','高風險：及早安排加護照護，準備腎臟替代療法。']][g]];
+if(v.ca<7.5)m.push(['warn','低血鈣沒有症狀或心電圖變化就先不補，恢復期會反彈成高血鈣。']);m.push(['info','用入院第一組數值。原本就有 CKD 的病人，Cr 和 P 那幾分可能不是這次造成的。']);
+return{big:[{l:'McMahon 分數',v:h1(t),u:'分',n:['低風險（<5）','中間（5–10）','高風險（>10）'][g]}],rows:g===1?[]:[R('需要透析或院內死亡',g?'59–61':'2–3','%',g?'bad':'ok','推導與驗證兩組')],msgs:m}},
+f:'年齡 51–70／71–80／>80：1.5／2.5／3；女性 1；Cr 1.4–2.2／>2.2：1.5／3；Ca <7.5：2；CPK >40,000：2；原因 3；P 4.0–5.4／>5.4：1.5／3；HCO₃ <19：2。適用 CPK >5,000 的住院病人。',r:['McMahon GM, JAMA Intern Med 2013;173:1821 doi:10.1001/jamainternmed.2013.9774']});
+
+C.push({id:'nrpe',cat:'aki',n:'利尿劑反應預測（NRPE）',d:'打完 loop diuretic 1–2 小時的單次尿，估 6 小時排鈉',kw:'natriuretic response prediction equation spot urine sodium diuretic resistance 利尿劑抗性 心衰竭 心腎 lasix furosemide bumetanide 尿鈉',
+i:['egfr','scr','ht','wt',{k:'una',eg:62},{k:'ucr',eg:48}],
+c(v){const o=v.egfr*bsa(v.ht,v.wt)/1.73*v.scr/v.ucr*60*3.25,x=o*v.una/1000,g=x<50?0:x<100?1:x<=150?2:3,m=[[['bad','反應差：下一劑直接加倍，不用等 6 小時看尿量。已到最大劑量就加 thiazide 類或 acetazolamide。'],['warn','反應不足：下一劑加倍，同樣 1–2 小時後再驗一次尿。'],['ok','反應可以，維持這個劑量，每天給 2 次以上。'],['ok','反應很好，維持劑量，注意 K、Mg 與血壓。']][g]];
+if(v.una<50)m.push(['warn','單看尿 Na 也偏低（<50 mmol/L），兩者方向一致。']);m.push(['info','要在靜脈 loop diuretic 後 1–2 小時留尿。Cr 正在變動時 eGFR 不準，結果也會跟著偏。']);
+return{big:[{l:'預估 6 小時排鈉',v:fx(x,0),u:'mmol',n:['差（<50）','不足（50–99）','可接受（100–150）','很好（>150）'][g]}],rows:[R('預估 6 小時尿量',fx(o,0),'mL'),R('約等於排出食鹽',fx(x*.05844,1),'g')],msgs:m}},
+f:'排鈉（mmol）= eGFR × BSA/1.73 ×（血 Cr ÷ 尿 Cr）× 60 × 3.25 × 尿 Na ÷ 1000。BSA 用 DuBois。BMI >40 時原作者改用理想體重算 BSA。',r:['Rao VS, J Am Coll Cardiol 2021;77:695 doi:10.1016/j.jacc.2020.12.022','Testani JM, Circ Heart Fail 2016;9:e002370 doi:10.1161/CIRCHEARTFAILURE.115.002370']});
+
+C.push({id:'vexus',cat:'aki',n:'VExUS 靜脈鬱血超音波分級',d:'IVC 加肝、門、腎靜脈 Doppler',kw:'venous excess ultrasound pocus ivc doppler congestion 鬱血 超音波 心腎',
+i:[{k:'vx_i',...s('IVC 最大直徑',[['0','<2 cm'],['1','≥2 cm']],'1',{w:1})},{k:'vx_h',opt:1,nt:1,...s('肝靜脈',[['0','S ≥ D（正常）'],['1','S < D（輕度）'],['2','S 波逆流（重度）']],'2',{w:1})},{k:'vx_p',opt:1,nt:1,...s('門靜脈脈動比例',[['0','<30%（正常）'],['1','30–49%（輕度）'],['2','≥50%（重度）']],'1',{w:1})},{k:'vx_r',opt:1,nt:1,...s('腎內靜脈',[['0','連續（正常）'],['1','不連續，有 S 和 D（輕度）'],['2','只有 D 波（重度）']],'2',{w:1})}],
+need:v=>v.vx_i==='0'||[v.vx_h,v.vx_p,v.vx_r].every(x=>x!==undefined)?null:'肝、門、腎三條靜脈的波形',
+c(v){const k=[v.vx_h,v.vx_p,v.vx_r].filter(x=>String(x)==='2').length,g=+v.vx_i?k>1?3:k?2:1:0,m=[[['ok','IVC 不脹，靜脈鬱血的機會低。'],['info','IVC 脹但沒有重度波形，配合體重、水腫與肺部超音波判斷。'],['warn','中度鬱血：一條靜脈有重度波形。'],['bad','重度鬱血：AKI 若找不到其他原因，傾向利尿或脫水，不要再補液。']][g],['info','三尖瓣逆流會干擾肝靜脈波形，肝硬化會干擾門靜脈；單次數值不如追蹤變化。']];
+return{big:[{l:'VExUS',v:'Grade '+g,n:['沒有鬱血','輕度鬱血','中度鬱血','重度鬱血'][g]}],rows:[...(g?[R('重度波形',String(k),'條')]:[]),...(g===3?[R('對後續 AKI 的特異度',96,'%'),R('敏感度',27,'%')]:[])],msgs:m}},
+f:'IVC <2 cm：0 級。IVC ≥2 cm：沒有重度波形 1 級，一條重度 2 級，兩條以上重度 3 級（VExUS C 版）。門脈脈動比例 =（最高流速 − 最低流速）÷ 最高流速。原始研究是 145 位心臟手術後病人，3 級的 AKI 風險比 3.69。',r:['Beaubien-Souligny W, Ultrasound J 2020;12:16 doi:10.1186/s13089-020-00163-w']});
+
+C.push({id:'cisaki',cat:'aki',n:'Cisplatin 腎毒性風險',d:'第一次給藥後 14 天內的嚴重 AKI',kw:'cp-aki 順鉑 化療 onconephrology 腫瘤腎臟 gupta',
+i:[{k:'cisd',...n('這次 cisplatin 總劑量','mg',10,400,130,{lowTip:'這裡填總毫克數，不是 mg/m²'})},'age','hb',{k:'wbc',...n('白血球','×10³/µL',.05,500,8.2),eg:8.2},'alb','mg',ck('h_htn','高血壓',1,1),ck('h_dm','糖尿病',1),ck('c_smk','抽菸（現在或曾經）',1,1)],
+c(v){const d=v.cisd,t=(v.age>70?4.5:v.age>60?3.5:v.age>45?2.5:0)+(d>200?9.5:d>150?7.5:d>125?5:d>100?3:d>75?2.5:d>50?2:0)+(v.hb<11?1.5:v.hb<12?1:0)+(v.wbc>12?1.5:0)+(v.alb<3.3?1.5:v.alb<=3.8?1:0)+(v.mg<2?1:0)+(y(v,'h_htn')?1:0)+(y(v,'h_dm')?1:0)+(y(v,'c_smk')?1:0),g=t<6?0:t<10?1:t<16?2:3,m=[];
+if(g>1)m.push(['bad','和腫瘤科討論減量、分次給或換藥；給藥前後補等張輸液與 Mg，停 NSAID，一週內追 Cr、K、Mg。']);if(v.mg<2)m.push(['warn','Mg <2.0：給藥前先補，這是能改善的一項。']);m.push(['info','分數沒有納入 Cr。原本 eGFR 就低的病人，風險會比分數顯示的高。']);
+return{big:[{l:'Cisplatin AKI 分數',v:h1(t),u:'分',n:['低','中','高','極高'][g]+'風險'}],rows:g===0||g===3?[R('Cr 上升到 2 倍以上或需要透析',g?'17–24':'約 1','%',g?'bad':'ok','驗證與推導兩組')]:[],msgs:m}},
+f:'0–5.5 低、6–9.5 中、10–15.5 高、≥16 極高，滿分 22.5。年齡 46–60／61–70／>70：2.5／3.5／4.5；劑量 51–75／76–100／101–125／126–150／151–200／>200 mg：2／2.5／3／5／7.5／9.5；Hb 11–11.9／<11：1／1.5；WBC >12：1.5；albumin 3.3–3.8／<3.3：1／1.5；Mg <2.0：1；高血壓、糖尿病、抽菸各 1。',r:['Gupta S, BMJ 2024;384:e077169 doi:10.1136/bmj-2023-077169','日本 1,684 人外部驗證（極高風險組實際約 10%）PMC12482746']});
+
+C.push({id:'ain',cat:'aki',n:'急性間質性腎炎（AIN）機率',d:'考慮切片前，用四個檢驗值估機率',kw:'acute interstitial nephritis atin moledina 間質性腎炎 切片 biopsy 藥物',
+i:[{k:'scr',eg:3.4},{k:'bun',eg:38},{k:'usg',...n('尿比重','',1,1.05,1.011)},{k:'dip',...s('試紙尿蛋白',[['lo','1+ 以下'],['hi','2+ 以上']],'lo')},{k:'aip',...n('本院切片中 AIN 的比例','%',1,90,23,{def:23,w:1})}],
+c(v){const sg=v.usg>=1000?v.usg/1000:v.usg,z=.8367518*ln(v.scr)-.9181938*ln(v.bun/v.scr)-.0501203*1000*(sg-1)+(v.dip==='lo'?.9360127:0)+ln(v.aip/23)+.770398,p=100/(1+ex(-z)),g=p<5?0:p<30?1:2;
+return{big:[{l:'AIN 機率',v:fx(p,0),u:'%',n:['不太像（<5%）','不能排除（5–29%）','偏高（≥30%）'][g]}],rows:[R('BUN／Cr',fx(v.bun/v.scr,1),'','','越低越像 AIN')],msgs:[[['ok','AIN 的機會低，先找其他原因。'],['warn','不能排除：停掉可疑的藥，Cr 沒有回頭就切片。'],['bad','停掉可疑的藥，沒有禁忌就切片。確定後類固醇越早給越好。']][g],['info','先看有沒有用 PPI、抗生素、NSAID 或免疫檢查點抑制劑。只用在考慮切片的 AKI；ANCA 或 anti-dsDNA 陽性的病人不適用。']]}},
+f:'logit = 0.8368 × ln(Cr) − 0.9182 × ln(BUN/Cr) − 0.0501 × 1000 ×（尿比重 − 1）+ 0.9360（尿蛋白 1+ 以下）+ ln（本院比例 ÷ 23%）+ 0.7704。切點 5%：敏感度 95%；切點 30%：特異度 92%。切點不是原始論文訂的。',r:['Moledina DG, Nephrol Dial Transplant 2022;37:2214 doi:10.1093/ndt/gfab346','Moledina DG（外部驗證）, J Am Soc Nephrol 2025 doi:10.1681/ASN.0000000556']});
+
+C.push({id:'icin',cat:'aki',n:'免疫治療腎炎分級與類固醇',d:'Immune checkpoint inhibitor 相關 AKI',kw:'ici irae checkpoint pembrolizumab nivolumab atezolizumab ipilimumab pd-1 pd-l1 ctla-4 免疫檢查點 腎炎 prednisolone asco',
+i:[{k:'scr0',eg:.9},{k:'scr',eg:2.2},opt('wt'),ck('i_rrt','需要透析，或危及生命',''),ck('i_ppi','同時用 PPI、NSAID 或抗生素','',1)],
+c(v){const r=r9(v.scr/v.scr0),up=r9(v.scr-v.scr0),g=y(v,'i_rrt')?4:r>3||v.scr>4&&r>=1.5?3:r>2?2:r>=1.5||up>=.3?1:0,m=[],w=v.wt,mg=(a,b)=>has(w)?`${fx(w*a,0)}–${fx(w*b,0)}`:`${a}–${b}`,rows=[R('Cr 是基準的',fx(r,1),'倍')];
+if(g)rows.push(R('免疫治療',['','考慮暫停','暫停','永久停用','永久停用'][g],'',g>2?'bad':'warn'));if(g>1)rows.push(R('Prednisolone',g===2?mg(.5,1):mg(1,2),has(w)?'mg/天':'mg/kg/天','',g===2?'0.5–1 mg/kg/天':'1–2 mg/kg/天'));
+if(!g)m.push(['ok','還沒到 1 級，每週追 Cr。']);if(y(v,'i_ppi'))m.push(['warn','先停 PPI、NSAID 與可疑的抗生素，它們是 AIN 的共同推手。']);if(g===1)m.push(['info','先排除脫水、造影劑、阻塞與其他腎毒性藥，每週追 Cr。']);
+if(g===2)m.push(['warn','排除其他原因後給類固醇。一週沒改善或變差，加到 1–2 mg/kg/天，並永久停用。']);if(g>2)m.push(['bad','住院處理，沒有禁忌就切片確認，不要延誤類固醇。']);if(g>1)m.push(['info','退到 1 級以下再用 4–6 週慢慢減。之後能不能再用免疫治療，由腫瘤科和腎臟科一起決定。']);
+return{big:[{l:'腎毒性分級',v:g?'Grade '+g:'未達 1 級'}],rows,msgs:m}},
+f:'1 級：Cr 1.5–2 倍或上升 ≥0.3；2 級：>2–3 倍；3 級：>3 倍，或 >4.0 mg/dL；4 級：需要透析或危及生命。這裡把 >4.0 限定在至少上升 1.5 倍，避免 CKD 病人被高估。',r:['Schneider BJ（ASCO 指引）, J Clin Oncol 2021;39:4073 doi:10.1200/JCO.21.01440']});
 
 /* ---------- 鈉與水 ---------- */
 /* 問答流程：t 是流程圖上的短標題，q 是問句，h 是提示，f 是可填的數值，pick 由數值挑選項，a 是 [選項, 下一步] */
@@ -692,7 +745,7 @@ C.push({id:'cccr',cat:'k',n:'Ca/Cr 清除率比（FHH）',d:'高血鈣加 PTH �
 c(v){const q=v.uca*v.scr/(v.ca*v.ucr);return{big:[{l:'CCCR',v:fx(q,4)}],rows:[],msgs:[q<.01?['warn','<0.01：偏 FHH，先做 CASR 基因再談手術。']:q<=.02?['info','0.01–0.02 是重疊區，兩者都可能。']:['ok','>0.02：偏原發性副甲狀腺亢進。'],['info','用 24 小時尿比較準；維生素 D 缺乏、thiazide、lithium 與 CKD 會讓比值偏低。']]}},f:'（尿Ca × 血Cr）÷（血Ca × 尿Cr）',r:['Christensen SE, Clin Endocrinol 2008;69:713']});
 
 C.push({id:'tmp',cat:'k',n:'TmP/GFR 與磷再吸收率',d:'低血磷是不是腎臟在漏',kw:'phosphate tmp gfr trp fgf23 xlh tenofovir 低血磷',i:[{k:'phos',eg:1.9},'uph',{k:'scr',eg:.8},'ucr'],
-c(v){const t=1-v.uph*v.scr/(v.phos*v.ucr),x=t<=.86?t*v.phos:.3*t/(1-.8*t)*v.phos;return{big:[{l:'TmP/GFR',v:fx(x,1),u:'mg/dL',n:x<2.5?'偏低，腎臟流失磷':'沒有明顯腎流失'}],rows:[R('TRP',fx(100*t,0),'%'),R('FEPO₄',fx(100*(1-t),0),'%')],msgs:[['info','成人參考約 2.5–4.2 mg/dL。偏低想 FGF23 相關（TIO、XLH、靜脈鐵劑）、Fanconi、tenofovir 與副甲狀腺亢進。用空腹單次尿。']]}},f:'TRP = 1 −（尿P×血Cr）÷（血P×尿Cr）。TRP ≤0.86：TmP/GFR = TRP×P；>0.86：0.3×TRP ÷（1−0.8×TRP）× P。',r:['Payne RB, Ann Clin Biochem 1998;35:201']});
+c(v){const t=1-v.uph*v.scr/(v.phos*v.ucr),x=r9(t<=.86?t*v.phos:.3*t/(1-.8*t)*v.phos);return{big:[{l:'TmP/GFR',v:fx(x,1),u:'mg/dL',n:x<2.5?'偏低，腎臟流失磷':'沒有明顯腎流失'}],rows:[R('TRP',fx(100*t,0),'%'),R('FEPO₄',fx(100*(1-t),0),'%')],msgs:[['info','成人參考約 2.5–4.2 mg/dL。偏低想 FGF23 相關（TIO、XLH、靜脈鐵劑）、Fanconi、tenofovir 與副甲狀腺亢進。用空腹單次尿。']]}},f:'TRP = 1 −（尿P×血Cr）÷（血P×尿Cr）。TRP ≤0.86：TmP/GFR = TRP×P；>0.86：0.3×TRP ÷（1−0.8×TRP）× P。',r:['Payne RB, Ann Clin Biochem 1998;35:201']});
 
 /* ---------- 酸鹼 ---------- */
 C.push({id:'abg',cat:'ab',n:'血液氣體完整判讀',d:'主要異常、代償、AG、delta ratio，抓三重異常',kw:'abg acid base winter anion gap 代謝性酸中毒 delta',
@@ -1006,7 +1059,7 @@ return{big:[{l:'Glasgow-Blatchford',v:t+' / 23',n:t<=1?'很低風險，可考慮
 
 C.push({id:'saag',cat:'gi',n:'腹水判讀（SAAG、SBP、放水）',d:'腹水原因、自發性腹膜炎、白蛋白補多少',kw:'ascites 腹水 sbp 自發性腹膜炎 放腹水 paracentesis albumin',
 i:[{k:'alb',l:'血清 albumin'},{k:'aal',...n('腹水 albumin','g/dL',.1,5,1.1)},opt('apr',n('腹水總蛋白','g/dL',.1,8,1.4)),opt('apm',n('腹水 PMN','/mm³',0,50000,120)),opt('alv',n('這次放腹水','L',0,20,6)),opt('wt')],
-c(v){const g=v.alb-v.aal,m=[],r=[];m.push(g>=1.1?['info',!has(v.apr)?'SAAG ≥1.1：門脈高壓。加驗腹水總蛋白分肝硬化或心因性。':v.apr<2.5?'SAAG ≥1.1、蛋白 <2.5：偏肝硬化。':'SAAG ≥1.1、蛋白 ≥2.5：想心衰竭、縮窄性心包膜炎、Budd-Chiari。']:['warn','SAAG <1.1：不是門脈高壓。想腹膜轉移、結核、胰臟性腹水、腎病症候群。']);
+c(v){const g=r9(v.alb-v.aal),m=[],r=[];m.push(g>=1.1?['info',!has(v.apr)?'SAAG ≥1.1：門脈高壓。加驗腹水總蛋白分肝硬化或心因性。':v.apr<2.5?'SAAG ≥1.1、蛋白 <2.5：偏肝硬化。':'SAAG ≥1.1、蛋白 ≥2.5：想心衰竭、縮窄性心包膜炎、Budd-Chiari。']:['warn','SAAG <1.1：不是門脈高壓。想腹膜轉移、結核、胰臟性腹水、腎病症候群。']);
 if(has(v.apm))m.push(v.apm>=250?['bad','PMN ≥250：當自發性腹膜炎處理，立刻給抗生素，並補白蛋白保護腎臟。']:['ok','PMN <250，不支持 SBP。']);
 if(has(v.apm)&&v.apm>=250&&has(v.wt))r.push(R('SBP 白蛋白 第 1 天',fx(1.5*v.wt,0),'g','','1.5 g/kg'),R('SBP 白蛋白 第 3 天',fx(v.wt,0),'g','','1 g/kg'));
 if(has(v.alv))r.push(v.alv>5?R('放腹水白蛋白',fx(6*v.alv,0)+'–'+fx(8*v.alv,0),'g','','每公升 6–8 g'):R('放腹水白蛋白','通常不需要','','','≤5 L；腎功能差或低血壓例外'));
@@ -1047,7 +1100,7 @@ c(v){const b=[],m=[];if(has(v.a1))b.push({l:`HbA1c ${v.a1}% 的平均血糖`,v:f
 m.push(['warn','晚期 CKD、透析、用 ESA 或鐵劑、近期輸血、溶血時 HbA1c 會偏低；缺鐵時偏高。這些病人改看 CGM 或 glycated albumin（蛋白尿大量時後者也不準）。'],['info','KDIGO 對未透析 CKD 的個別化目標在 <6.5% 到 <8.0% 之間，依低血糖風險決定。']);return{big:b,rows:[],msgs:m}},f:'平均血糖 = 28.7 × HbA1c − 46.7',r:['Nathan DM（ADAG）, Diabetes Care 2008;31:1473','KDIGO 2022 Diabetes in CKD Guideline']});
 
 C.push({id:'pheny',cat:'en',n:'Phenytoin 濃度校正',d:'低白蛋白與腎衰竭時的真正濃度',kw:'dilantin 癲癇 sheiner tozer 藥物濃度 tdm',i:[{k:'pht',...n('Phenytoin 總濃度','µg/mL',.5,60,7.5)},'alb',{k:'phr',...s('腎功能',[['0.2','CrCl ≥10'],['0.1','CrCl <10 或透析']],'0.1',{w:1})}],
-c(v){const x=v.pht/(+v.phr*v.alb+.1);return{big:[{l:'校正後濃度',v:fx(x,1),u:'µg/mL',n:x<10?'低於治療範圍 10–20':x<=20?'在治療範圍 10–20':'超過治療範圍 10–20'}],rows:[],msgs:[x>20?['bad','看有沒有眼震、步態不穩、嗜睡，減量或停一劑。']:['info','有癲癇或中毒症狀時以臨床為準。'],['info','能測游離濃度（目標 1–2 µg/mL）最準。合用 valproate 時這個公式不能用。']]}},f:'校正 = 測得濃度 ÷（0.2 × albumin + 0.1）；CrCl <10 或透析時 0.2 改 0.1。',r:['Sheiner–Tozer 公式，收錄於 Winter 的 Basic Clinical Pharmacokinetics']});
+c(v){const x=r9(v.pht/(+v.phr*v.alb+.1));return{big:[{l:'校正後濃度',v:fx(x,1),u:'µg/mL',n:x<10?'低於治療範圍 10–20':x<=20?'在治療範圍 10–20':'超過治療範圍 10–20'}],rows:[],msgs:[x>20?['bad','看有沒有眼震、步態不穩、嗜睡，減量或停一劑。']:['info','有癲癇或中毒症狀時以臨床為準。'],['info','能測游離濃度（目標 1–2 µg/mL）最準。合用 valproate 時這個公式不能用。']]}},f:'校正 = 測得濃度 ÷（0.2 × albumin + 0.1）；CrCl <10 或透析時 0.2 改 0.1。',r:['Sheiner–Tozer 公式，收錄於 Winter 的 Basic Clinical Pharmacokinetics']});
 
 C.push({id:'body',cat:'en',n:'BMI、理想體重與調整體重',d:'台灣 BMI 切點，附用藥該用哪個體重',kw:'ibw adjbw bsa 肥胖 體重 bmi',i:['sex','ht','wt'],
 c(v){const b=v.wt/(v.ht/100)**2,i=(v.sex==='F'?45.5:50)+.9055*(v.ht-152.4),a=i+.4*(v.wt-i),k=b<18.5?'過輕':b<24?'健康體重':b<27?'過重':b<30?'輕度肥胖':b<35?'中度肥胖':'重度肥胖';return{big:[{l:'BMI',v:fx(b,1),u:'kg/m²',n:k}],rows:[R('理想體重 IBW（Devine）',fx(i,1),'kg'),R('調整體重 AdjBW',v.wt>i?fx(a,1):'不需要',v.wt>i?'kg':''),R('實際／理想',fx(100*v.wt/i,0),'%'),R('BSA（DuBois）',fx(bsa(v.ht,v.wt),2),'m²')],msgs:[['info','超過理想體重 120–130% 時，aminoglycoside 與 Cockcroft-Gault 通常用調整體重；水腫或透析病人用乾體重。'],...(v.ht<152.4?[['warn','身高低於 152.4 cm，Devine 公式是往下外推，誤差較大。']]:[])]}},f:'IBW：男 50、女 45.5 + 2.3 kg × 超過 5 呎的每吋。AdjBW = IBW + 0.4 ×（實際 − IBW）。台灣切點：24 過重、27 肥胖。',r:['衛生福利部國民健康署成人 BMI 標準','Devine BJ, Drug Intell Clin Pharm 1974;8:650']});
