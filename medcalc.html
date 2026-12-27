@@ -89,7 +89,7 @@ a.fbh-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 </div></header>
 
 <style>
-#list{padding-block:22px 40px}#list .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:0}#list .links a{justify-content:center;font-size:16px;min-height:50px}
+#list{padding-block:22px 40px}#list .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:0}#list .links.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#list .links a{justify-content:center;text-align:center;text-wrap:balance;font-size:16px;min-height:50px}#list .links.g3 a{padding-inline:4px;font-size:clamp(14px,4.1vw,16px)}
 #list section{margin-bottom:28px;scroll-margin-top:12px}
 #list h2{font-weight:900;font-size:21px;line-height:1.2;margin-bottom:8px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 28px;list-style:none;margin:0;padding:0;border-top:2px solid var(--pas)}
@@ -251,6 +251,7 @@ uv:n('24 小時尿量','mL',50,9000,1500),up24:n('尿蛋白濃度','mg/dL',2,300
 tbwf:s('體內總水比例',[['auto','自動'],['0.6','0.6'],['0.5','0.5'],['0.45','0.45']],'auto',{def:'auto',w:1}),
 gfrf:s('自動帶到其他頁的 eGFR 用',[['21','CKD-EPI 2021'],['09','CKD-EPI 2009']],'21',{def:'21',w:1}),
 scr0:n('基準 Cr','mg/dL',.3,20,1),
+ph:n('pH','',6.6,7.9,7.28),pco2:n('PaCO₂','mmHg',8,130,28),lac:n('Lactate','mmol/L',.2,40,6),bhb:n('β-hydroxybutyrate','mmol/L',0,25,5),urph:n('尿 pH','',4.5,9,6.4),
 cop:n('Copeptin（未刺激）','pmol/L',.5,300,30),fua:n('FEUA','%',.5,70,14),
 pth:n('Intact PTH','pg/mL',1,5000,85),d25:n('25(OH)D','ng/mL',2,300,14),
 hr:n('心跳','次/分',25,230,96),sbp:n('收縮壓','mmHg',50,260,118),dbp:n('舒張壓','mmHg',20,160,68),rr:n('呼吸','次/分',5,60,24),spo2:n('SpO₂','%',50,100,93),temp:n('體溫','°C',32,42.5,38.4),
@@ -412,10 +413,56 @@ c(v){let t=0;for(let j=1;j<8;j++)if(v['pl'+j]==='y')t++;const k=t<5?0:t<6?1:2;re
 f:'七項各 1 分。0–4 低、5 中、6–7 高。',r:['Bendapudi PK, Lancet Haematol 2017;4:e157 doi:10.1016/S2352-3026(17)30026-1']});
 
 /* ---------- AKI 與 CRRT ---------- */
+const fena=v=>has(v.na,v.scr,v.una,v.ucr)?r9(100*v.una*v.scr/(v.na*v.ucr)):undefined,feur=v=>has(v.bun,v.scr,v.uun,v.ucr)?r9(100*v.uun*v.scr/(v.bun*v.ucr)):undefined;
+C.push({id:'dxaki',cat:'aki',n:'AKI 病因診斷流程',short:'AKI 原因',d:'一題一題問，最後列出可能診斷與下一步',kw:'acute kidney injury cause etiology flow chart algorithm 流程圖 鑑別診斷 急性腎損傷 病因 prerenal atn ain rpgn obstruction hrs 腎前性 尿沉渣',i:[],start:'em',
+tree:{
+em:{t:'立即危險',q:'現在有馬上要處理的狀況嗎？',h:'K ≥6.5 或 ECG 變化、利尿劑沒反應的肺水腫、pH ≤7.15、尿毒性心包膜炎或意識改變、可透析的毒物。',f:['k','ph'],pick:v=>v.k>=6.5||v.ph<=7.15?0:-1,a:[['有','real','先穩定心臟與呼吸，同時準備緊急透析。只有 BUN 或 Cr 高，不算緊急透析的理由。'],['沒有','real']]},
+real:{t:'Cr 上升的時間',q:'Cr 是什麼時候開始上升的？',h:'找最近一年的 Cr 當基準。',f:['scr0','scr'],say:v=>{if(!has(v.scr0,v.scr))return'';const x=r9(v.scr/v.scr0);return`現在是基準的 ${fx(x,2)} 倍${x>=1.5?'，7 天內發生就符合 AKI':r9(v.scr-v.scr0)>=.3?'，48 小時內上升這麼多就符合 AKI':''}`},a:[['7 天內','obs'],['幾週內慢慢上升（AKD）','obs','幾週內慢慢上升，要多想 RPGN、AIN、骨髓瘤、阻塞、膽固醇栓塞，切片門檻放低。','提醒'],['沒有舊資料','obs','先當 AKI 處理。兩側腎臟變小、貧血、PTH 高，支持原本就有 CKD。','提醒'],['Cr 升但 BUN 沒動，剛用新藥','E_psa'],['一直都這麼高','E_ckd']]},
+obs:{t:'阻塞',q:'有尿路阻塞嗎？',h:'先掃膀胱和兩側腎臟。攝護腺肥大、骨盆腔腫瘤、單一腎臟、反覆泌尿道感染、突然無尿的人一定要做。',a:[['餘尿很多，或有水腎','E_obs'],['超音波正常','flag'],['還沒做','flag','今天就做床邊超音波，阻塞是最容易挽回的原因。','提醒']]},
+flag:{t:'當天要處理的紅旗',q:'有下面這些紅旗嗎？',h:'這幾種病晚幾天處理，結果就差很多。',a:[['血小板低合併溶血，或血壓極高','E_tma'],['咳血或肺出血','E_prs'],['高血鈣、貧血、骨痛，或 UPCR 高但試紙蛋白陰性','E_mye'],['剛做過心導管或主動脈手術、腳趾發紫，或突然腰痛加心房顫動','E_vas'],['都沒有','drug']]},
+drug:{t:'用藥',q:'最近兩週用過會傷腎的藥嗎？',h:'止痛藥、顯影劑、抗生素、化療、免疫治療、中草藥、減重產品都要問。',a:[['降壓或影響腎血流：NSAID、RASi、SGLT2i、利尿劑、CNI','ua','先停 NSAID，暫停 RASi、SGLT2i 與利尿劑（鬱血除外），CNI 驗濃度。腎功能穩定後，把 RASi 與 SGLT2i 加回來。','共同原因'],['直接傷腎小管：vancomycin、aminoglycoside、colistin、amphotericin B、cisplatin、顯影劑','ua','能換就換，vancomycin 與 aminoglycoside 驗濃度。','共同原因'],['容易引起 AIN：PPI、抗生素、免疫檢查點抑制劑','ua','停掉可疑的藥。沒有發燒、皮疹或嗜酸性球，不能排除 AIN。','共同原因'],['不只一類','ua','每一類都可能有份：列出開始日期，能停的先停，剩下的照當下腎功能調劑量。','共同原因'],['沒有','ua']]},
+ua:{t:'尿液檢查與尿沉渣',q:'尿液檢查和尿沉渣看到什麼？',h:'用新鮮尿，自己看一次最好。膽紅素很高時管型會被染色，不一定是 ATN。',a:[['變形紅血球、紅血球管型，或血尿加蛋白尿','gn'],['泥褐色顆粒管型，或腎小管上皮細胞','atn'],['試紙潛血陽性，但紅血球很少','pig'],['白血球或白血球管型','wbc'],['結晶','cry'],['幾乎沒東西','vol'],['還沒做','vol','先留尿，再補液或給利尿劑。有沒有腎絲球腎炎，就看這一項。','提醒']]},
+gn:{t:'感染線索',q:'最近有感染的線索嗎？',h:'皮膚、牙齒、肺部感染，心雜音，人工瓣膜，或留置導管。',a:[['有','E_ign'],['沒有','E_gn']]},
+atn:{t:'腎小管受傷的原因',q:'哪個原因最像？',h:'常常不只一個。',ref:'pig',a:[['敗血症、低血壓或大手術','E_ati'],['藥物、顯影劑或中草藥','E_tox'],['壓傷、抽搐、久躺或深色尿','pig']]},
+pig:{t:'肌肉或紅血球破壞',q:'破掉的是肌肉還是紅血球？',h:'試紙分不出肌紅素、血紅素和紅血球。',a:[['CK 很高（多半 >5,000 U/L）','E_rha'],['CK 不高，LDH 高、haptoglobin 低','E_hem']]},
+wbc:{t:'感染證據',q:'有泌尿道感染的證據嗎？',h:'發燒、腰痛、菌尿。',a:[['有','E_pn'],['沒有','E_ain']]},
+cry:{t:'哪一種結晶',q:'是哪一種結晶？',h:'尿酸在酸性尿裡很常見，要配合血中尿酸與病史。',a:[['尿酸，且化療後或腫瘤很大','E_tls'],['草酸鈣','E_oxa'],['藥物結晶，或認不出來','E_cdr']]},
+vol:{t:'容積與血行動力',q:'哪一種狀況最像？',h:'看姿勢性低血壓、頸靜脈、體重變化、輸出入量，加上床邊超音波。',go:['vexus'],a:[['肝硬化合併腹水','cir'],['鬱血：頸靜脈怒張、水腫、心衰竭','E_crs'],['容積不足：嘔吐、腹瀉、出血、吃不下','fld'],['敗血症、低血壓或大手術後','fld'],['看起來都正常','E_nor']]},
+fld:{t:'補液後的反應',q:'補足容積、血壓穩定後，Cr 有回頭嗎？',h:'還沒補的話先看 FENa，切點 1%，少尿又沒有 CKD 時最準。有用利尿劑的情況下改用 FEurea，切點 35%：多填 BUN 和尿 urea N，就會以 FEurea 判斷。',f:['scr','ucr','na','una','bun','uun'],say:v=>{const a=fena(v),b=feur(v);return[a===undefined?'':`FENa ${fx(a,2)}%`,b===undefined?'':`FEurea ${fx(b,1)}%`].filter(Boolean).join('，')+(b!==undefined&&b<35?'。用利尿劑時 FEurea <35% 還不能完全排除 ATN。':'')},pick:v=>{const a=fena(v),b=feur(v);return b!==undefined?(b<35?2:3):a!==undefined?(a<1?2:3):-1},a:[['補了，1–3 天內回頭','E_pre'],['補了，沒有回頭','E_ati'],['還沒補：FENa <1%（有用利尿劑：FEurea <35%）','E_pre'],['還沒補：FENa ≥1%（有用利尿劑：FEurea ≥35%）','E_ati']]},
+cir:{t:'肝硬化：補液 24 小時後',q:'補足容積 24 小時後，Cr 或尿量有改善嗎？',h:'看起來缺水才補：晶體 250–500 mL，或 20–25% albumin 1–1.5 g/kg。不缺水就不要補；2024 共識已不要求先給滿 48 小時 albumin。同時停利尿劑、抽腹水排除 SBP。',a:[['有改善','E_cvo'],['沒有改善，或本來就不缺水','E_hrs']]}
+},
+end:{
+E_psa:{dx:[['Cr 分泌被藥物擋住，GFR 沒變','Trimethoprim、cimetidine、cobicistat、dolutegravir、PARP 抑制劑、CDK4/6 抑制劑、部分標靶藥。']],nx:['驗 cystatin C，沒有跟著上升就支持這個診斷。','Cr 一直往上爬，或尿液檢查異常，就當真的 AKI 查。','Trimethoprim 也會讓 K 上升，一起追。'],go:['egfr']},
+E_ckd:{dx:[['原本就有 CKD',''],['CKD 上面又加了一次 AKI','比平常高 1.5 倍，或 48 小時內上升 0.3 mg/dL 就算。']],nx:['找 3 個月以上的 Cr 與蛋白尿，做分期與風險。','符合 AKI 就回頭從阻塞那一題往下走。'],go:['ckd','kfre','slope']},
+E_obs:{dx:[['阻塞性腎病變','攝護腺、骨盆腔或後腹腔腫瘤、結石、血塊、神經性膀胱。'],['沒有水腎的阻塞','很早期、脫水，或輸尿管被腫瘤、纖維化包住時，超音波會看不到。']],nx:['膀胱脹先放導尿管；上段阻塞找泌尿科放雙 J 或經皮引流。','阻塞加發燒是急症，先引流。','解除後尿量會暴增：追 Na、K 與容積，不要追著尿量全補。'],go:['dxhighk','kegfr']},
+E_tma:{dx:[['血栓性微血管病變（TMA）','TTP、補體型 HUS、產志賀毒素大腸桿菌、藥物（gemcitabine、抗 VEGF、CNI）。'],['惡性高血壓','眼底出血或視乳突水腫，血液變化可以和 TMA 一樣。'],['硬皮症腎危象','皮膚變緊、最近加類固醇。用 ACEi，Cr 上升也不要停。'],['DIC、HELLP、嚴重 B12 缺乏','']],nx:['馬上看抹片有沒有破裂紅血球，驗 LDH、haptoglobin、PT／aPTT、C3／C4、B12。','先抽 ADAMTS13 再換血漿；很像 TTP 就不要等報告。','ADAMTS13 >10% 又不是大腸桿菌造成的，想補體型，討論 C5 抑制劑。'],go:['plasmic','tpe']},
+E_prs:{dx:[['ANCA 血管炎','年紀較大，鼻竇、肺或皮膚也有病灶。'],['Anti-GBM 病','進展最快，按天計算。'],['SLE',''],['不是血管炎的咳血','肺水腫、肺炎、肺栓塞。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4，請檢驗科趕件。','臨床很像就先給脈衝類固醇，不等切片；anti-GBM 同時血漿置換加 cyclophosphamide。','ANCA 病人肺出血合併缺氧、需要透析，或 Cr >3.4，可考慮血漿置換（KDIGO 2024）。'],go:['tpe','pexivas','cyc']},
+E_mye:{dx:[['骨髓瘤腎病變（輕鏈圓柱腎病變）','試紙主要驗 albumin，驗不到輕鏈。'],['高血鈣造成的 AKI','脫水加上腎血管收縮。'],['腫瘤的其他原因','阻塞、腫瘤溶解、化療藥。']],nx:['今天就送血清 free light chain、SPEP 與免疫固定電泳。','補液、停 NSAID、處理高血鈣。','聯絡血液科，越早把輕鏈降下來，腎臟越有機會恢復。'],go:['dxhighca','pcr']},
+E_vas:{dx:[['膽固醇栓塞','血管內操作後幾天到幾週，階梯式惡化；網狀斑、嗜酸性球高、補體低。'],['腎梗塞','心房顫動、突然腰痛、LDH 很高。'],['顯影劑相關 AKI','多半 48–72 小時內上升，一兩週內恢復。'],['腎動脈狹窄或主動脈剝離','突然無尿、血壓高，或用 RASi 後惡化。'],['腎靜脈栓塞','腎病症候群加腰痛、血尿。']],nx:['先做腎臟都卜勒。懷疑剝離或梗塞，該做 CTA 就做，不要因為 Cr 高延誤。','腎梗塞：找心臟來源，評估抗凝。','膽固醇栓塞：避免再做血管內操作，用 statin，以支持治療為主。'],go:['mehran','dip']},
+E_ign:{dx:[['感染相關腎絲球腎炎','長輩與糖尿病人常是金黃色葡萄球菌，感染還在就發病。'],['感染性心內膜炎','C3 低，ANCA 也可能陽性，別當成血管炎。'],['冷凝球蛋白血症','C 型肝炎、紫斑、C4 很低。']],nx:['血液培養、心臟超音波、C3／C4、ANCA、B 型與 C 型肝炎。','先治感染；感染沒控制前，不要給大劑量類固醇。'],go:['abx']},
+E_gn:{dx:[['急速進行性腎絲球腎炎（RPGN）','血尿加蛋白尿加 Cr 上升，先當這個處理：ANCA、anti-GBM、狼瘡腎炎。'],['IgA 腎病變或 IgA 血管炎','感冒當下就血尿；肉眼血尿本身也會造成 AKI。'],['抗凝血藥相關腎病變','Warfarin 或 DOAC 過量，加上血尿。'],['AIN、TMA 或腎梗塞','也會有血尿。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4、B 型與 C 型肝炎、SPEP、血液培養。','Cr 還在上升就儘快切片；臨床很像時先給脈衝類固醇。','給免疫抑制前先排除感染。'],go:['pexivas','cyc','steroid']},
+E_ati:{dx:[['急性腎小管損傷（ATI／ATN）','敗血症、低血壓、缺血，常和腎毒性藥物疊在一起。'],['容積或血壓還沒補足','仍有出血或低血壓時先排除。'],['皮質壞死','休克或產科大出血後，無尿好幾天。']],nx:['重症病人 MAP 維持 65 以上，輸液用平衡晶體；補夠就停，過多的水會拖累恢復。','停腎毒性藥，抗生素照當下腎功能調劑量。','第 1–2 期又不缺水時，可做 furosemide stress test 估會不會惡化。','兩三週沒恢復，或出現血尿、蛋白尿，考慮切片。'],go:['fst','kegfr','abx','crrt']},
+E_tox:{dx:[['腎毒性腎小管損傷','Aminoglycoside、colistin、amphotericin B 多在用藥幾天後；vancomycin 看濃度。'],['顯影劑相關 AKI','先排除其他原因，再歸給顯影劑。'],['Cisplatin','常合併低血鎂。'],['含馬兜鈴酸的中草藥','貧血、尿糖，蛋白尿不多，常留下 CKD。']],nx:['停藥或換藥；非用不可就依濃度調整。','補 Mg 與 K；驗血磷與尿糖，看有沒有 Fanconi。'],go:['abx','cisaki','mehran','fe']},
+E_rha:{dx:[['橫紋肌溶解','壓傷、抽搐、中暑、久躺、statin、低血鉀或低血磷。'],['腔室症候群','肢體腫脹、劇痛、摸起來很硬。']],nx:['早期大量等張輸液，目標尿量約 200 mL/h；尿不出來或鬱血就停。','每 6–12 小時追 K、P、Ca、CK。低血鈣沒有症狀不補，恢復期會反彈成高血鈣。','肢體很緊就找骨科或外科量腔室壓力。'],go:['mcmahon','dxhighk']},
+E_hem:{dx:[['血管內溶血','輸血反應、G6PD 缺乏、人工瓣膜、PNH。'],['TMA','血小板也低時，回到紅旗那一題。']],nx:['看抹片，驗 Coombs、間接 bilirubin、G6PD（急性期可能假性正常）。','停可疑的藥與輸血，補液維持尿量。'],go:['plasmic','blood']},
+E_pn:{dx:[['嚴重腎盂腎炎','單腎或兩側感染時才容易 AKI。'],['合併阻塞或膿瘍','']],nx:['留尿液與血液培養後給抗生素；72 小時還在燒就做影像檢查。','阻塞加感染先引流。','敗血症合併 ATI 更常見，兩邊都要看。'],go:['abx','sofa']},
+E_ain:{dx:[['急性間質性腎炎（AIN）','PPI、抗生素、NSAID、免疫檢查點抑制劑；多半沒有發燒、皮疹。'],['全身性疾病','Sjögren、IgG4、sarcoidosis、TINU。'],['腎結核','無菌性膿尿要想到。']],nx:['停掉可疑的藥。尿嗜酸性球不準，不用靠它排除。','幾天內 Cr 沒有回頭就切片。','確定後類固醇越早給越好。'],go:['ain','icin','steroid']},
+E_tls:{dx:[['腫瘤溶解症候群','K、P、尿酸高，Ca 低；多在化療後三天內，腫瘤很大時會自發。']],nx:['大量補液，用 rasburicase（先排除 G6PD 缺乏）。','不要常規鹼化尿液，磷酸鈣會沉積。','K 或 P 壓不住、少尿，就早點透析。'],go:['dxhighk','crrt']},
+E_oxa:{dx:[['乙二醇中毒','高 AG 酸中毒加上 osmolal gap。'],['腸源性高草酸尿','胃繞道、短腸、慢性胰臟炎、orlistat。'],['吃進大量草酸','楊桃、大量維生素 C。']],nx:['馬上驗血液氣體、AG 與 osmolal gap。','問減重手術、保健食品和楊桃；CKD 病人吃楊桃還會打嗝、意識混亂、抽搐，要透析。'],go:['dxacid','osm']},
+E_cdr:{dx:[['藥物結晶','靜脈 acyclovir、methotrexate、sulfadiazine、atazanavir、ciprofloxacin、高劑量 amoxicillin。'],['其他結晶','磷酸鈣、輕鏈結晶。']],nx:['停藥、補液；acyclovir 要慢慢滴，並依腎功能減量。','Methotrexate：補液、鹼化尿液、leucovorin，追濃度。','用偏光顯微鏡看形狀。'],go:['abx']},
+E_crs:{dx:[['心腎症候群（靜脈鬱血）','腎靜脈壓力高，GFR 就掉，補液會更差。'],['心輸出量不足','四肢冰冷、脈壓小、lactate 高。'],['腹腔壓力過高','大量腹水、腹部手術或大量輸液後；膀胱壓 >20 mmHg 合併新的器官衰竭。']],nx:['靜脈 loop diuretic，1–2 小時後留尿看排鈉，不夠就加倍。','鬱血有在退時，Cr 小幅上升可以接受，不要因此停利尿劑。','利尿劑沒反應，考慮加 thiazide 類、acetazolamide 或超過濾。'],go:['nrpe','vexus','fst']},
+E_pre:{dx:[['容積不足（腎前性）','腸胃道流失、出血、利尿劑、吃不下。'],['降壓藥加上急性生病','RASi、SGLT2i、利尿劑沒有暫停。'],['早期 ATI、顯影劑、橫紋肌溶解','FENa 也可能 <1%。']],nx:['用平衡晶體，邊補邊看血壓、尿量和肺部，不缺就停。','暫停利尿劑、RASi、SGLT2i、metformin、NSAID，寫明哪天加回來。','三天內 Cr 沒有回頭，就重新找原因。'],go:['fe','dip']},
+E_cvo:{dx:[['容積不足（肝硬化）','利尿劑、lactulose 腹瀉、消化道出血、放腹水沒補 albumin。'],['感染','自發性腹膜炎、肺炎，要主動找。']],nx:['停利尿劑，把 lactulose 調到一天軟便 2–3 次。','繼續每天追 Cr，再上升就回到上一題。'],go:['saag','meld']},
+E_hrs:{dx:[['肝腎症候群（HRS-AKI）','肝硬化加腹水，補足容積 24 小時沒改善，又沒有更好的解釋。'],['急性腎小管損傷','顆粒管型；尿 NGAL 高於 220–250 µg/g。FENa <0.2% 偏 HRS，<1% 在肝硬化沒有意義。'],['IgA 或感染相關腎炎','有血尿時。']],nx:['馬上開始 terlipressin：連續輸注每天 2 mg 起，24 小時 Cr 沒降 25% 就加量，最多每天 12 mg；併用 albumin 每天 20–40 g。','不能用就進 ICU 用 norepinephrine。','缺氧、容積過多、有冠心病或周邊缺血時避開 terlipressin；每天看肺部，水太多就停 albumin。','最大劑量 48–72 小時沒效就停，及早評估肝臟移植。'],go:['meld','saag','child']},
+E_nor:{dx:[['藥物改變腎絲球血流','NSAID、RASi、CNI、SGLT2i。'],['AIN','尿沉渣也可能很乾淨。'],['早期 ATI','管型還沒出現。'],['輕鏈圓柱腎病變','試紙蛋白陰性，UPCR 卻高。'],['腎血管問題','雙側腎動脈狹窄、膽固醇栓塞。']],nx:['停可疑的藥，隔天重看一次尿沉渣。','補送 UPCR（和試紙對照）、free light chain、腎動脈都卜勒。','找不到原因、Cr 還在上升，就切片。'],go:['ain','dip','kegfr']}
+},
+f:'順序：立即危險 → 上升時間 → 阻塞 → 紅旗 → 用藥 → 尿沉渣 → 容積與補液反應。FENa =（尿 Na × 血 Cr）÷（血 Na × 尿 Cr）× 100；FEurea 把 Na 換成 urea N，有用利尿劑的情況下使用。AKI 常常兩三個原因疊在一起，「共同原因」會一路帶到最後。KDIGO 2027 公開審查草案建議做尿液鏡檢，FENa 與 FEurea 只用在特定情況；草案還沒定稿。',
+r:['KDIGO AKI Guideline, Kidney Int Suppl 2012;2:1；2027 公開審查草案（2026 年 3 月）','Perazella MA（尿沉渣）, Clin J Am Soc Nephrol 2008;3:1615 doi:10.2215/CJN.02860608','Abdelhafez M（FENa 統合分析）, Clin J Am Soc Nephrol 2022;17:785 doi:10.2215/CJN.14561121','Abdelhafez M（FEurea 統合分析）, Am J Med Sci 2024;368:224 doi:10.1016/j.amjms.2024.04.021','Licurse A（腎臟超音波）, Arch Intern Med 2010;170:1900 doi:10.1001/archinternmed.2010.419','Nadim MK（ADQI／ICA 肝硬化 AKI）, J Hepatol 2024;81:163 doi:10.1016/j.jhep.2024.03.031','KDIGO ANCA Guideline, Kidney Int 2024;105(3S):S71 doi:10.1016/j.kint.2023.10.008','Bosch X（橫紋肌溶解）, N Engl J Med 2009;361:62 doi:10.1056/NEJMra0801327','Rangaswami J（心腎症候群）, Circulation 2019;139:e840 doi:10.1161/CIR.0000000000000664']});
+
 C.push({id:'aki',cat:'aki',n:'KDIGO AKI 分期',d:'Cr、尿量與透析需求取最高分期',kw:'acute kidney injury stage 急性腎損傷',
 i:['scr0','scr',opt('s48',n('48 小時內最低 Cr','mg/dL',.3,20,1.4)),{k:'uo',...s('尿量',[['0','正常或不明'],['1','<0.5 mL/kg/h 達 6–12 小時'],['2','<0.5 達 12 小時以上'],['3','<0.3 達 24 小時，或無尿 12 小時']],'1',{def:'0',w:1})},{k:'rrt',...s('已開始透析',YN,'n',{def:'n',w:1})}],
 c(v){const q=r9(v.scr/v.scr0),d=has(v.s48)?r9(v.scr-v.s48):undefined,rise=d!==undefined&&d>=.3,aki=q>=1.5||rise,sc=v.rrt==='y'||q>=3||(aki&&v.scr>=4)?3:q>=2?2:aki?1:0,su=+v.uo||0,t=mx(sc,su);
-return{big:[{l:'KDIGO AKI',v:t?'第 '+t+' 期':'未達 AKI',txt:1,n:t?(sc>=su&&su?'Cr 與尿量都達標':sc>=su?'依 Cr 標準':'依尿量標準'):''}],rows:[R('Cr 倍數',fx(q,2),'× 基準'),...(d!==undefined?[R('48 小時內上升',fx(d,2),'mg/dL',rise?'warn':'')]:[]),R('依 Cr 分期',sc||'未達'),R('依尿量分期',su||'未達')],msgs:[['info','Cr 倍數要在 7 天內發生才算 AKI；7 到 90 天屬 AKD。'],...(t>=2?[['warn','檢查容積、停腎毒性藥物、調整藥物劑量、排除阻塞；穩定時可考慮 furosemide stress test。']]:[])]}},
+return{big:[{l:'KDIGO AKI',v:t?'第 '+t+' 期':'未達 AKI',txt:1,n:t?(sc>=su&&su?'Cr 與尿量都達標':sc>=su?'依 Cr 標準':'依尿量標準'):''}],rows:[R('Cr 倍數',fx(q,2),'× 基準'),...(d!==undefined?[R('48 小時內上升',fx(d,2),'mg/dL',rise?'warn':'')]:[]),R('依 Cr 分期',sc||'未達'),R('依尿量分期',su||'未達')],msgs:[['info','Cr 倍數要在 7 天內發生才算 AKI；7 到 90 天屬 AKD。'],...(t>=2?[['warn','檢查容積、停腎毒性藥物、調整藥物劑量、排除阻塞；穩定時可考慮 furosemide stress test。']]:[])],html:t?'<div class="links"><a href="#dxaki">接著找 AKI 的原因</a></div>':''}},
 f:'1 期：1.5–1.9 倍或 48 小時內 +0.3；2 期：2.0–2.9 倍；3 期：≥3 倍、Cr ≥4.0（且已符合 AKI）或開始 RRT。',r:['KDIGO AKI Guideline, Kidney Int Suppl 2012;2:1']});
 
 C.push({id:'fe',cat:'aki',n:'排泄分率全套',d:'FENa、FEurea、FEUA、FEK、FEPO₄、FEMg、FECa，有填就算',kw:'fena feurea fractional excretion prerenal atn 尿酸 siadh 鎂 磷',
@@ -423,7 +470,7 @@ i:['scr','ucr',G('血清（選填）'),opt('na'),opt('bun'),opt('ua'),opt('k'),o
 need:v=>[['na','una'],['bun','uun'],['ua','uua'],['k','uk'],['phos','uph'],['mg','umg'],['ca','uca']].some(([a,b])=>has(v[a],v[b]))?null:'至少一組血清與尿的配對',
 c(v){const g=(u,p,z=1)=>100*u*v.scr/(z*p*v.ucr),r=[],m=[];let x;
 if(has(v.na,v.una)){x=g(v.una,v.na);r.push(R('FENa',fx(x,2),'%','','<1 腎前性；>2 偏 ATN'));m.push(['info','FENa 在利尿劑、CKD、顯影劑、橫紋肌溶解與敗血症早期會誤導。'])}
-if(has(v.bun,v.uun)){x=g(v.uun,v.bun);r.push(R('FEurea',fx(x,1),'%','','<35 腎前性；>50 偏 ATN，利尿劑下較可用'))}
+if(has(v.bun,v.uun)){x=g(v.uun,v.bun);r.push(R('FEurea',fx(x,1),'%','','有用利尿劑的情況下使用；<35 腎前性，>50 偏 ATN'))}
 if(has(v.ua,v.uua)){x=g(v.uua,v.ua);r.push(R('FEUA',fx(x,1),'%','','低血鈉時 >12 支持 SIADH，<8 偏容積不足'))}
 if(has(v.k,v.uk)){x=g(v.uk,v.k);r.push(R('FEK',fx(x,1),'%','','腎功能越差越高，低血鉀搭配尿 K/Cr 看'))}
 if(has(v.phos,v.uph)){x=g(v.uph,v.phos);r.push(R('FEPO₄',fx(x,1),'%','','低血磷時 >5 代表腎流失'))}
@@ -748,6 +795,81 @@ C.push({id:'tmp',cat:'k',n:'TmP/GFR 與磷再吸收率',d:'低血磷是不是腎
 c(v){const t=1-v.uph*v.scr/(v.phos*v.ucr),x=r9(t<=.86?t*v.phos:.3*t/(1-.8*t)*v.phos);return{big:[{l:'TmP/GFR',v:fx(x,1),u:'mg/dL',n:x<2.5?'偏低，腎臟流失磷':'沒有明顯腎流失'}],rows:[R('TRP',fx(100*t,0),'%'),R('FEPO₄',fx(100*(1-t),0),'%')],msgs:[['info','成人參考約 2.5–4.2 mg/dL。偏低想 FGF23 相關（TIO、XLH、靜脈鐵劑）、Fanconi、tenofovir 與副甲狀腺亢進。用空腹單次尿。']]}},f:'TRP = 1 −（尿P×血Cr）÷（血P×尿Cr）。TRP ≤0.86：TmP/GFR = TRP×P；>0.86：0.3×TRP ÷（1−0.8×TRP）× P。',r:['Payne RB, Ann Clin Biochem 1998;35:201']});
 
 /* ---------- 酸鹼 ---------- */
+const agU=a=>r9(12-2.5*(4-a)),uagC=v=>has(v.una,v.uk,v.ucl)?r9(v.una+v.uk-v.ucl):undefined,uogC=v=>has(v.uosm,v.una,v.uk,v.uun)?r9(v.uosm-2*(v.una+v.uk)-v.uun/2.8):undefined,ogC=v=>has(v.sosm,v.na,v.glu,v.bun)?r9(v.sosm-2*v.na-v.glu/18-v.bun/2.8):undefined;
+C.push({id:'dxacid',cat:'ab',n:'代謝性酸中毒診斷流程',short:'代謝性酸中毒',d:'一題一題問，最後列出可能診斷與下一步',kw:'metabolic acidosis flow chart algorithm 流程圖 鑑別診斷 anion gap hagma nagma rta 腎小管酸中毒 lactic ketoacidosis 乳酸 酮酸 甲醇',i:[],start:'ph',
+tree:{
+ph:{t:'血液 pH',q:'血液氣體的 pH 多少？',h:'靜脈血也可以，pH 大約低 0.03。填三個數字會算出該有的 PaCO₂。',f:['ph','pco2','hco3'],say:v=>{if(!has(v.hco3))return'';if(v.hco3>=22)return'HCO₃⁻ 沒有低於 22，不像單純的代謝性酸中毒。';if(v.ph>7.45)return'';const e=r9(1.5*v.hco3+8),z=`該有的 PaCO₂ ${fx(e-2,0)}–${fx(e+2,0)} mmHg`;return!has(v.pco2)?z:v.pco2>r9(e+2)?z+'，實際偏高：合併呼吸性酸中毒，小心喘不動了。':v.pco2<r9(e-2)?z+'，實際偏低：合併呼吸性鹼中毒。':z+'，代償剛好。'},pick:v=>has(v.ph)?(v.ph<=7.2?0:v.ph<7.35?1:v.ph<=7.45?2:3):-1,a:[['≤7.20','ag','找病因，同時顧呼吸：插管後呼吸器要維持原本的換氣量，設太慢 pH 會再掉。合併中重度 AKI 時可給 NaHCO₃，能減少透析，但沒有降低死亡率（目標 pH 7.30）。'],['7.21–7.34','ag'],['7.35–7.45，但 HCO₃⁻ 低','ag','pH 正常不代表沒事，多半還有另一個異常：呼吸性鹼中毒（敗血症、肝衰竭、水楊酸）或代謝性鹼中毒（嘔吐）。','提醒'],['>7.45','E_ra'],['沒有血液氣體，只有 HCO₃⁻ 低','ag','補驗血液氣體，HCO₃⁻ 低也可能是呼吸性鹼中毒的代償。','提醒']]},
+ag:{t:'AG（依 albumin 調整正常值）',q:'Albumin 多少？AG 有超過正常上限嗎？',h:'Albumin 4.0 時 AG 正常上限是 12，albumin 每低 1 g/dL，上限就降 2.5：3.0 是 9.5，2.0 是 7。沒看 albumin，會漏掉高 AG 酸中毒。',f:['alb','na','cl','hco3'],say:v=>{const g=has(v.na,v.cl,v.hco3)?r9(v.na-v.cl-v.hco3):undefined,u=has(v.alb)?agU(v.alb):undefined;if(u===undefined)return g===undefined?'':`AG ${fx(g,0)}，還差 albumin 才能判斷。`;const t=`Albumin ${v.alb} 時，AG 正常上限 ${fx(u,1)}`;if(g===undefined)return t+'。';const d=r9(g-u),b=v.hco3+d;return`${t}；這位病人 AG ${fx(g,0)}，${d>0?`高出 ${fx(d,1)}`:'沒有超過'}。`+(d>0&&v.hco3<24?b<20?'HCO₃⁻ 掉得比 AG 上升的多：同時有正常 AG 酸中毒，兩邊都要查。':b>28?'AG 上升得比 HCO₃⁻ 掉的多：同時有代謝性鹼中毒。':'':'')},pick:v=>has(v.alb,v.na,v.cl,v.hco3)?(r9(v.na-v.cl-v.hco3-agU(v.alb))>0?0:1):-1,a:[['高於正常上限','lac'],['沒有超過','gi']]},
+lac:{t:'Lactate',q:'Lactate 多少？',h:'報告是 mg/dL 就除以 9。2–4 通常解釋不了整個 AG，要往下找。靜脈 lactate 正常就能排除。',f:['lac'],pick:v=>has(v.lac)?(v.lac>=4?0:1):-1,a:[['≥4 mmol/L','hyp'],['<4 mmol/L','bhb']]},
+hyp:{t:'組織缺氧',q:'有組織缺氧的原因嗎？',h:'休克、敗血症、腸或肢體缺血、嚴重缺氧或貧血、CO 中毒、剛抽搐過。',a:[['有','E_laca'],['沒有，但正在吃 metformin','E_met'],['都沒有','E_lacb']]},
+bhb:{t:'血酮',q:'血酮（β-hydroxybutyrate）多少？',h:'驗血酮比尿酮準：尿試紙驗不到 β-hydroxybutyrate。沒有血酮可驗時，尿酮 ≥2+ 也算。',f:['bhb','glu'],pick:v=>has(v.bhb)?(v.bhb<3?2:has(v.glu)?(v.glu>=200?0:1):-1):-1,a:[['≥3 mmol/L，血糖 ≥200','E_dka'],['≥3 mmol/L，血糖 <200','euk'],['<3 mmol/L','tox']]},
+euk:{t:'血糖不高的酮酸中毒',q:'哪個背景最像？',h:'這三種常被漏掉，因為血糖不高。',a:[['用 SGLT2i，或有糖尿病','E_eud'],['大量喝酒後嘔吐、沒吃東西','E_aka'],['很久沒吃，或懷孕、哺乳','E_stv']]},
+tox:{t:'中毒線索',q:'有中毒的線索嗎？',h:'意識或視力改變、來路不明的酒、誤食、說不出原因的 AKI。喝過酒，osmolal gap 要再扣酒精。',go:['osm'],f:['sosm','na','glu','bun'],say:v=>{const g=ogC(v);return g===undefined?'':`Osmolal gap ${fx(g,0)}${g>10?'':'：沒有上升，但晚期中毒可能已經代謝完，不能排除。'}`},pick:v=>ogC(v)>10?0:-1,a:[['Osmolal gap >10，或可能喝到甲醇、乙二醇','E_alc'],['可能吃了過量阿斯匹靈或水楊酸','E_sal'],['都沒有','ren']]},
+ren:{t:'腎功能',q:'腎功能如何？',h:'GFR 掉到 15–20 以下，硫酸鹽、磷酸鹽排不出去，AG 才會升高。',f:['egfr'],say:sayG,pick:v=>gf(v)?(gf(v)<20?0:1):-1,a:[['eGFR <20，或少尿','E_ure'],['eGFR ≥20','E_oth']]},
+gi:{t:'腎臟以外的原因',q:'有明顯的外來原因嗎？',h:'正常 AG 的酸中毒，大半從病史和用藥就找得到。',a:[['腹瀉、腸瘻、膽汁或胰液引流','E_gi'],['大量生理食鹽水，或 DKA 恢復期','E_ns'],['尿液改道（迴腸導管、新膀胱）','E_uro'],['Acetazolamide、topiramate','E_cai'],['都沒有','nh']]},
+nh:{t:'尿液排酸',q:'腎臟有沒有在排酸？',h:'UAG 是間接推估，近年資料顯示它和實測的 NH₄⁺ 對不太上，尿 Na <25 或 CKD 時更差。有尿滲透壓就看 UOG；有尿糖要另外扣。',go:['uag'],f:['una','uk','ucl','uosm','uun'],say:v=>[has(uagC(v))?`UAG ${fx(uagC(v),0)}`:'',has(uogC(v))?`UOG ${fx(uogC(v),0)}`:''].filter(Boolean).join('，'),pick:v=>{const o=uogC(v),a=uagC(v);return o!==undefined?(o>400?0:o<150?1:2):a!==undefined?(a>0?1:0):-1},a:[['有：UOG >400，或 UAG 負值','E_occ'],['沒有：UOG <150，或 UAG 正值','kk'],['沒驗，或落在中間','kk']]},
+kk:{t:'血鉀',q:'血鉀如何？',h:'腎臟排酸不足時，血鉀最能分出是哪一型 RTA。',f:['k'],pick:v=>has(v.k)?(v.k>5?0:v.k<3.5?1:2):-1,a:[['偏高（>5.0）','hk'],['偏低（<3.5）','uph'],['正常','E_ckd']]},
+hk:{t:'高血鉀型的線索',q:'哪個線索最像？',h:'高血鉀會壓住銨的生成，鉀降下來酸中毒也會改善。',a:[['RASi、MRA、trimethoprim、heparin、CNI、NSAID','E_hkd'],['低血壓、低血鈉或皮膚變黑','E_add'],['尿路阻塞、SLE、鐮刀型血球，或尿 pH >5.5','E_vol'],['糖尿病、CKD 或高齡','E_t4']]},
+uph:{t:'酸中毒時的尿 pH',q:'酸中毒當下，尿 pH 多少？',h:'用新鮮尿、pH 計最準。產尿素酶細菌感染會讓尿 pH 假性偏高；正在補重碳酸時，近端型的尿 pH 也會高。',f:['urph'],pick:v=>has(v.urph)?(v.urph>5.5?0:1):-1,a:[['>5.5','E_drt'],['≤5.5，或低血磷、血糖正常卻有尿糖','E_prt']]}
+},
+end:{
+E_ra:{dx:[['呼吸性鹼中毒的代償','HCO₃⁻ 低是腎臟在配合低 PaCO₂，不要補重碳酸。']],nx:['找換氣過度的原因：肺栓塞、肺炎、敗血症、肝衰竭、懷孕、疼痛、水楊酸。','AG 也高時，底下還藏著代謝性酸中毒，照樣從 AG 往下查。'],go:['abg','wpe','oxy']},
+E_laca:{dx:[['組織缺氧造成的乳酸中毒（A 型）','休克、敗血症、腸或肢體缺血、嚴重缺氧或貧血。'],['抽搐或劇烈運動後','停下來後一兩個小時就會退。'],['肝衰竭','清除變慢，lactate 更高也降得更慢。']],nx:['恢復灌流：輸液、升壓劑、止血、控制感染，每 2–4 小時追 lactate。','腹痛嚴重但肚子摸起來還好，馬上想腸缺血，做 CTA。','CRRT 只能爭取時間，原因沒解決 lactate 不會降。'],go:['sofa','crrt','hco3']},
+E_met:{dx:[['Metformin 相關乳酸中毒','多半是 AKI 或 CKD 讓藥排不掉。'],['休克或敗血症','常和 metformin 同時存在，不要只怪藥。']],nx:['停 metformin，找 AKI 的原因。','Lactate >20、pH ≤7.0、休克、意識變差，或支持治療沒效：透析，間歇性 HD 優先（EXTRIP）。','透析做到 lactate <3、pH >7.35，停機後再追，會反彈。'],go:['dxaki','crrt']},
+E_lacb:{dx:[['藥物','Linezolid、核苷類抗病毒藥、propofol、β₂ 致效劑、isoniazid。'],['肝衰竭',''],['惡性腫瘤','淋巴瘤、白血病、大量肝轉移。'],['維生素 B1 缺乏','酒癮、長期 TPN、嚴重營養不良。'],['乙二醇中毒','代謝物會被部分機器誤讀成 lactate，兩台機器差很多就要想到。']],nx:['一項一項核對用藥，停掉可疑的。','懷疑缺 B1 就直接給 thiamine 靜脈注射，不用等報告。','算 osmolal gap，看肝功能、LDH 與抹片。'],go:['osm','child']},
+E_dka:{dx:[['糖尿病酮酸中毒（DKA）','血糖 ≥200 或已知糖尿病，加上 β-HB ≥3，且 pH <7.3 或 HCO₃⁻ <18。'],['合併乳酸或尿毒酸中毒','AG 上升比酮體多時要想到。']],nx:['先看 K：<3.5 先補鉀，再給胰島素。','等張輸液加胰島素，並找誘因：感染、心肌梗塞、停胰島素、SGLT2i。','恢復期常轉成正常 AG 酸中毒，不用因此加胰島素。'],go:['dka','nacorr']},
+E_eud:{dx:[['SGLT2i 相關酮酸中毒','血糖不到 200 也會發生；手術、禁食、低醣飲食、胰島素減太多時最常見。'],['糖尿病人進食太少','懷孕、嘔吐或已經自己打過胰島素。']],nx:['停 SGLT2i。胰島素要和葡萄糖水一起給，不能因為血糖不高就不給。','追 β-hydroxybutyrate 和 AG，不要追血糖；藥停了，酮體和尿糖還會拖好幾天。','之後手術前至少停 3 天（ertugliflozin 4 天）。'],go:['dka']},
+E_aka:{dx:[['酒精性酮酸中毒','喝了幾天、吐了、沒吃；血糖正常或偏低，osmolal gap 也可能上升。'],['合併甲醇或乙二醇中毒','酒的來源不清楚就要排除。'],['合併代謝性鹼中毒','嘔吐會把 pH 拉回正常。']],nx:['先給 thiamine，再給葡萄糖加生理食鹽水，多半不需要胰島素。','補 K、P、Mg，注意重新餵食症候群與酒精戒斷。'],go:['osm','abg']},
+E_stv:{dx:[['飢餓性酮酸中毒','一般人很輕，HCO₃⁻ 很少低於 18；懷孕後期和哺乳時可以很重。']],nx:['給葡萄糖，之前先補 thiamine；追 P、K、Mg。','懷孕合併酮酸中毒，馬上找婦產科。'],go:['dka','abg']},
+E_alc:{dx:[['甲醇中毒','視力模糊；假酒、工業酒精。'],['乙二醇中毒','AKI、低血鈣、尿裡有草酸鈣結晶；防凍劑、冷卻液。'],['丙二醇','高劑量 lorazepam 連續輸注。'],['酒精性酮酸中毒或休克','Osmolal gap 也會輕微上升。']],nx:['不等濃度報告：先給 fomepizole，沒有就用酒精，同時聯絡毒藥物諮詢中心與透析室。','甲醇加 folinic acid；乙二醇加 thiamine 與 pyridoxine。','甲醇要透析：昏迷、抽搐、視力受損、pH ≤7.15、AG >24，或腎功能差（EXTRIP）。','乙二醇要透析：昏迷、抽搐、AKI，或 AG >27；23–27 可考慮（EXTRIP）。','來得越晚 gap 越小、AG 越大，gap 正常不能排除。'],go:['osm','crrt','dxaki']},
+E_sal:{dx:[['水楊酸中毒','典型是呼吸性鹼中毒加高 AG 酸中毒，耳鳴、喘、發燒、意識改變。']],nx:['驗水楊酸濃度，每 2–4 小時追到下降。','NaHCO₃ 鹼化尿液（尿 pH 7.5 以上），一定要同時補鉀，否則鹼化不起來。','能不插管就不插；一定要插，換氣量要維持原本那麼大。','意識改變、缺氧、標準治療沒效，或濃度 >100 mg/dL（腎功能差時 >90）：透析；pH ≤7.20 也可考慮（EXTRIP）。'],go:['abg','crrt']},
+E_ure:{dx:[['尿毒性酸中毒','硫酸鹽、磷酸鹽排不出去。'],['合併其他高 AG 原因','AG 超過 20，不要只怪腎臟，再看一次 lactate、酮體和中毒。']],nx:['先找 AKI 可逆的原因。','慢性的口服 NaHCO₃：避免 HCO₃⁻ 低於 18，也不要補到超過正常上限（KDIGO 2024）。','酸中毒壓不住，又合併高血鉀或容積過多，就準備透析。'],go:['dxaki','hco3','protein']},
+E_oth:{dx:[['5-oxoproline 酸中毒','長期吃一般劑量的 acetaminophen，加上營養不良、感染、腎功能差；多見於女性。'],['D-lactic acidosis','短腸症，吃很多醣類後意識混亂；一般的 lactate 驗不到。'],['橫紋肌溶解','大量磷酸鹽釋出。'],['晚期甲醇或乙二醇中毒','Osmolal gap 已經回到正常。'],['假性升高','檢驗誤差、嚴重高血磷、代謝性鹼中毒。']],nx:['重驗電解質，確認 AG 真的高。','停 acetaminophen；懷疑 5-oxoproline 可給 N-acetylcysteine。','驗 CK、P 與尿沉渣，看有沒有草酸鈣結晶；能送就驗尿有機酸。'],go:['osm','mcmahon']},
+E_gi:{dx:[['腸胃道流失重碳酸','腹瀉、小腸或胰液瘻管、膽汁引流、瀉劑。'],['合併乳酸或尿毒酸中毒','脫水嚴重時 AG 會跟著上升。']],nx:['補容積用平衡晶體，生理食鹽水會加重高氯酸中毒。','K 低的人先補鉀再補重碳酸，順序反過來 K 會掉得更低。'],go:['hco3','uag']},
+E_ns:{dx:[['高氯性酸中毒','大量 0.9% NaCl 或其他高氯輸液。'],['DKA 恢復期','酮酸鹽從尿流掉，等於流失重碳酸。']],nx:['改用平衡晶體。','腎功能正常時幾天內會自己恢復，通常不用補 NaHCO₃。'],go:['hco3']},
+E_uro:{dx:[['尿液改道造成的高氯性酸中毒','腸黏膜把尿裡的氯和銨收回來，換出重碳酸。'],['造口狹窄或排空不全','尿停在腸道越久越嚴重。']],nx:['超音波看水腎，檢查造口與餘尿。','長期口服重碳酸或檸檬酸鹽，追 K 與骨密度。'],go:['hco3']},
+E_cai:{dx:[['碳酸酐酶抑制劑','Acetazolamide、topiramate、zonisamide。同時影響近端與遠端，也會結石。']],nx:['輕度、沒症狀可以觀察；有結石、骨鬆或 HCO₃⁻ 持續下降就換藥。','腎功能差時 acetazolamide 會累積，造成嗜睡和嚴重酸中毒。'],go:['uag','hco3']},
+E_occ:{dx:[['沒說出口的腹瀉或瀉劑','腎臟有在排酸，流失在腸道。'],['已經停掉的輸液或藥物','腎臟正在恢復。'],['吸膠（toluene）','馬尿酸鹽帶著銨走，UAG 會是正值，UOG 才看得出來。']],nx:['問瀉劑、造口、腸道與膽道手術史。','UAG 負值但有酮酸或 lactate 時不可靠。'],go:['uag','hco3']},
+E_drt:{dx:[['遠端 RTA（第 1 型）','腎結石、腎鈣化、尿檸檬酸低。'],['腹瀉合併低血鉀','銨生成增加，尿 pH 也可能 >5.5，用 UOG 分。'],['正在補重碳酸的近端 RTA','']],nx:['找原因：Sjögren、SLE、amphotericin B、foscarnet、lithium、髓質海綿腎。','先補鉀再補鹼；口服檸檬酸鉀或 NaHCO₃，成人每天 1–2 mmol/kg。','超音波看腎鈣化，驗尿 Ca、尿檸檬酸、anti-SSA／SSB。','不確定時做 furosemide 加 fludrocortisone 試驗。'],go:['uag','hco3','dxlowk']},
+E_prt:{dx:[['近端 RTA（第 2 型）或 Fanconi 症候群','低血磷、低尿酸、血糖正常卻有尿糖。'],['腹瀉','UOG 會顯示排酸正常。']],nx:['成人先排除骨髓瘤：SPEP、free light chain。','查藥：tenofovir、ifosfamide、valproate、topiramate、含馬兜鈴酸的中草藥。','確診：把 HCO₃⁻ 補高後，FEHCO₃ >15% 或尿 pH >7.5。','需要的鹼很多（每天 10–15 mmol/kg），補了會更缺鉀，要同時補鉀。'],go:['tmp','fe','uag','dxlowk']},
+E_ckd:{dx:[['CKD 造成的正常 AG 酸中毒','銨生成不夠，比尿毒性酸中毒更早出現。'],['早期或不完全的 RTA','血鉀還沒變化。'],['兩種原因剛好抵消','例如腹瀉讓原本高的血鉀看起來正常。']],nx:['eGFR <60 時先想 CKD：避免 HCO₃⁻ 低於 18，治療也不要超過正常上限（KDIGO 2024）。','eGFR 正常卻一直酸中毒：驗尿 pH、UOG、血磷與尿糖，往 RTA 查。'],go:['egfr','hco3','protein','uag']},
+E_hkd:{dx:[['藥物造成的高血鉀型 RTA','RASi、MRA、trimethoprim、amiloride、heparin、CNI、NSAID。'],['底下還有第 4 型 RTA','停藥後仍然高就是。']],nx:['先停 NSAID、trimethoprim、鉀補充與低鈉鹽。','RASi 與 MRA 有心腎保護，先用利尿劑、重碳酸或鉀結合劑，減量或停藥放最後。'],go:['dxhighk','dip','hco3']},
+E_add:{dx:[['原發性腎上腺功能不全','缺 aldosterone，鉀和酸都排不出去。'],['重症或 heparin 造成的低醛固酮','']],nx:['驗 cortisol、ACTH、renin、aldosterone。','血壓不穩不要等報告：hydrocortisone 100 mg IV 加生理食鹽水。'],go:['dxhighk','dxlow']},
+E_vol:{dx:[['集尿管受損的高血鉀型遠端 RTA','阻塞性腎病變、SLE、鐮刀型血球、類澱粉沉積、移植腎。尿 pH >5.5。'],['Trimethoprim 或 amiloride','作用位置一樣，再核對一次用藥。']],nx:['先做腎臟超音波，阻塞最可逆。','控制鉀，補重碳酸；處理底下的病。'],go:['dxhighk','uag','hco3']},
+E_t4:{dx:[['低 renin 低醛固酮（第 4 型 RTA）','糖尿病腎病、間質性腎炎、高齡。酸中毒通常不重，HCO₃⁻ 多在 16–22。'],['CKD 合併高血鉀','兩者常重疊。']],nx:['限鉀、loop diuretic、口服重碳酸、鉀結合劑。','沒有高血壓與水腫時，可考慮低劑量 fludrocortisone。'],go:['dxhighk','uag','hco3']}
+},
+f:'順序：pH → AG 對照依 albumin 調整的正常上限 → 高 AG 看 lactate 4、血酮 3、osmolal gap 10、eGFR 20；正常 AG 看外來原因、尿液排酸、血鉀、尿 pH 5.5。AG = Na − Cl − HCO₃⁻；正常上限 = 12 − 2.5 ×（4 − albumin），各院 12 這個值可能不同。UOG = 尿滲透壓 − 2 ×（Na + K）− UUN/2.8。酸中毒常有兩種以上，找到一個，AG 對不上還是要繼續找。',
+r:['Jung B（法國重症與急診學會指引）, Ann Intensive Care 2019;9:92 doi:10.1186/s13613-019-0563-2','Fenves AZ（高 AG）, Am J Kidney Dis 2021;78:590 doi:10.1053/j.ajkd.2021.02.341','Palmer BF（RTA）, Adv Ther 2021;38:949 doi:10.1007/s12325-020-01587-5','Uribarri J（UAG 的誤解）, J Am Soc Nephrol 2021;32:1025 doi:10.1681/ASN.2020101509','Jung B（BICARICU-2）, JAMA 2025;334:2000 doi:10.1001/jama.2025.20231','Umpierrez GE（DKA 共識）, Diabetes Care 2024;47:1257 doi:10.2337/dci24-0032','Ghannoum M（EXTRIP 乙二醇）, Crit Care 2023;27:56 doi:10.1186/s13054-022-04227-2','Roberts DM（EXTRIP 甲醇）, Crit Care Med 2015;43:461 doi:10.1097/CCM.0000000000000708','Calello DP（EXTRIP metformin）, Crit Care Med 2015;43:1716 doi:10.1097/CCM.0000000000001002','Juurlink DN（EXTRIP 水楊酸）, Ann Emerg Med 2015;66:165 doi:10.1016/j.annemergmed.2015.03.031']});
+
+const LK=C.find(q=>q.id==='dxlowk').end;
+C.push({id:'dxalk',cat:'ab',n:'代謝性鹼中毒診斷流程',short:'代謝性鹼中毒',d:'一題一題問，最後列出可能診斷與下一步',kw:'metabolic alkalosis flow chart algorithm 流程圖 鑑別診斷 尿氯 urine chloride 嘔吐 利尿劑 gitelman bartter milk alkali contraction',i:[],start:'ph',
+tree:{
+ph:{t:'血液 pH',q:'血液氣體的 pH 多少？',h:'有抽搐、心律不整或呼吸變淺，也選第一項。',f:['ph','pco2','hco3'],say:v=>{if(!has(v.hco3))return'';if(v.hco3<=26)return'HCO₃⁻ 沒有高於 26，不像代謝性鹼中毒。';if(v.ph<7.35)return'';const e=r9(40+.7*(v.hco3-24)),lo=mn(r9(e-5),55),hi=mn(r9(e+5),60),z=`該有的 PaCO₂ ${fx(lo,0)}–${fx(hi,0)} mmHg`;return!has(v.pco2)?z:v.pco2>hi?z+'，實際偏高：合併呼吸性酸中毒。':v.pco2<lo?z+'，實際偏低：合併呼吸性鹼中毒，pH 會更高。':z+'，代償剛好。'},pick:v=>has(v.ph)?(v.ph>=7.6?0:v.ph>7.45?1:v.ph>=7.35?2:3):-1,a:[['≥7.60','load','馬上補 K、Mg 與 Cl，接 ECG 監視；有呼吸器就調低換氣量，讓 PaCO₂ 回來。住院病人 pH 超過 7.60 時死亡率接近一半。'],['7.46–7.59','load'],['7.35–7.45，但 HCO₃⁻ 高','load','pH 正常可能是同時有代謝性或呼吸性酸中毒，算一次 AG。','提醒'],['<7.35','E_resp'],['沒有血液氣體，只有 HCO₃⁻ 高','load','補驗血液氣體，HCO₃⁻ 高也可能是慢性 CO₂ 滯留的代償。','提醒']]},
+load:{t:'外來的鹼',q:'最近有外來的鹼，或剛矯正 CO₂ 滯留嗎？',h:'腎功能正常時多餘的鹼排得掉，GFR 低、缺 Cl 或缺 K 才會留下來。',a:[['NaHCO₃、大量輸血、血漿置換、CRRT 檸檬酸抗凝','E_load'],['鈣片或制酸劑，加上高血鈣','E_cas'],['剛用呼吸器矯正慢性 CO₂ 滯留','E_phc'],['都沒有','ucl']]},
+ucl:{t:'尿 Cl',q:'尿 Cl 多少？',h:'看尿 Cl，不看尿 Na：嘔吐時尿 Na 可能不低。文獻也有用 25 和 40 當切點的，落在 20–40 就隔天重驗。',f:['ucl'],pick:v=>has(v.ucl)?(v.ucl<20?0:1):-1,a:[['<20（缺 Cl，補 NaCl 會好）','res'],['≥20（腎臟在漏 Cl）','diu'],['還沒驗','E_ucl']]},
+res:{t:'Cl 從哪裡流失',q:'Cl 是從哪裡流失的？',h:'尿 Cl 低代表腎臟正在努力留住 Cl。',a:[['嘔吐或胃管引流','E_vom'],['利尿劑剛停','E_post'],['腹瀉、瀉劑或迴腸造口','E_dia'],['都說沒有','E_hid']]},
+diu:{t:'利尿劑',q:'正在用利尿劑嗎？',h:'Thiazide、loop。複方降壓藥與減重產品也要問。',a:[['有','E_diu'],['沒有','bp']]},
+bp:{t:'血壓',q:'血壓高嗎？',h:'漏 Cl、漏鉀又高血壓，代表鹽皮質素作用太強。',a:[['高','raas'],['正常或偏低','uca']]},
+raas:{t:'Renin 與 aldosterone',q:'Renin 和 aldosterone 如何？',h:'先把血鉀補到正常再驗。',go:['arr'],a:[['Renin 低、aldosterone 高','E_pa'],['兩個都高','E_ren'],['兩個都低','E_mc'],['還沒驗','E_htn0']]},
+uca:{t:'尿 Ca/Cr',q:'血壓不高，尿鈣如何？',h:'K 低於 2.0 或低血鎂時，腎臟本來就留不住 Cl，先補好再驗。',f:['uca','ucr'],say:v=>has(v.uca,v.ucr)?`尿 Ca/Cr ${fx(v.uca/v.ucr,3)} mg/mg`:'',pick:v=>has(v.uca,v.ucr)?(r9(v.uca/v.ucr)<.07?1:2):-1,a:[['K <2.0，或低血鎂還沒補','E_kdp'],['尿 Ca/Cr <0.07 mg/mg','E_git'],['尿 Ca/Cr ≥0.07 mg/mg','E_bar']]}
+},
+end:{
+E_resp:{dx:[['慢性呼吸性酸中毒的代償','HCO₃⁻ 高是腎臟在配合高 PaCO₂，不是代謝性鹼中毒。'],['合併代謝性鹼中毒','COPD 加利尿劑很常見，HCO₃⁻ 會比代償該有的還高。']],nx:['找 COPD、肥胖低通氣、神經肌肉疾病、鎮靜藥。','治療目標是通氣，不是把 HCO₃⁻ 壓下來。'],go:['abg','oxy']},
+E_load:{dx:[['外來的鹼','NaHCO₃、輸血與血漿裡的檸檬酸、CRRT 檸檬酸抗凝、TPN 醋酸鹽。'],['合併腎功能差或容積不足','不然多餘的鹼排得掉。']],nx:['減少或停掉來源；CRRT 檸檬酸抗凝時，降低血流與檸檬酸量，或加大透析液流速。','補足 Cl、K 與容積。','血漿置換可以改用部分 albumin 當置換液。'],go:['crrt','tpe']},
+E_cas:{dx:[['鈣鹼症候群（milk-alkali）','高血鈣、鹼中毒、腎功能變差一起出現，PTH 低。'],['其他高血鈣','惡性腫瘤、thiazide、維生素 D 過量。']],nx:['停鈣片、維生素 D、制酸劑與 thiazide，用生理食鹽水補容積。','驗 PTH 與 25(OH)D；停藥幾天沒好，走高血鈣流程。'],go:['dxhighca','caalb','dxaki']},
+E_phc:{dx:[['高碳酸血症矯正後的鹼中毒','PaCO₂ 降得太快，腎臟留著的 HCO₃⁻ 還沒排掉。'],['合併缺 Cl 或利尿劑','不補 Cl 就一直退不掉，也會讓脫離呼吸器變難。']],nx:['呼吸器目標放在病人平常的 PaCO₂，不要拉到正常。','補 Cl 與 K；容積夠或過多時可用 acetazolamide。'],go:['abg']},
+E_ucl:{dx:[['嘔吐、胃液引流','最常見之一，問不出來時看口腔、牙齒與手背。'],['利尿劑','正在用或剛停。'],['高血壓合併低血鉀','想原發性醛固酮症。']],nx:['留單次尿驗 Cl、Na、K、Cr，最好在補 NaCl 之前。','同時驗血 K、Mg、Ca，算 AG。'],go:['dxlowk','arr']},
+E_vom:{dx:[['嘔吐或胃液引流','流失胃酸，又缺 Cl、缺容積，鹼就留在體內。'],['胃出口阻塞','吐出沒消化的食物、不帶膽汁。']],nx:['0.9% NaCl 加 KCl，補到尿 Cl 上升就代表夠了。','需要繼續引流時，加 PPI 或 H₂ 阻斷劑減少胃酸流失。'],go:['dxlowk','abg']},
+E_post:{dx:[['利尿劑停藥後','藥效過了，Cl、K 和容積還沒補回來。']],nx:['補 NaCl 與 KCl；鬱血還沒退就不要大量補 NaCl，用 KCl 加 acetazolamide。'],go:['dxlowk']},
+E_dia:{dx:[['瀉劑使用過量','腹瀉多半造成酸中毒，少數是鹼中毒。'],['迴腸造口大量流失',''],['絨毛腺瘤','大量黏液便、低血鉀。'],['先天性失氯性腹瀉','從小水瀉。']],nx:['補 NaCl 與 KCl。','驗糞便 Cl 與瀉劑，安排大腸鏡。'],go:['dxlowk']},
+E_hid:{dx:[['沒說出口的嘔吐','年輕、低血鉀、尿 Cl 很低。'],['隱匿使用利尿劑','停藥那幾天尿 Cl 會低，隔幾天重驗會忽高忽低。'],['囊狀纖維化','大量流汗後發作，反覆肺部感染或胰臟炎。'],['Cl 攝取太少','']],nx:['驗尿利尿劑，隔幾天重驗尿 Cl。','補 NaCl 與 KCl，看好不好得起來。'],go:['dxlowk']},
+E_diu:{dx:[['利尿劑造成的鹼中毒','Loop 加 thiazide 最明顯。'],['底下還有原發性醛固酮症','一般劑量就掉很多鉀，或血壓難控制時要查。']],nx:['先補 KCl 與 Mg，K 沒補足鹼中毒不會好。','容積不足：停利尿劑，補生理食鹽水。','還有鬱血不能停：加 MRA，或 acetazolamide 500 mg IV 每天一次（ADVOR 試驗的劑量），每天追 K 與 HCO₃⁻。','無尿又嚴重鹼中毒：透析，把透析液的重碳酸調低。'],go:['nrpe','dxlowk','arr']},
+E_kdp:{dx:[['嚴重缺鉀或缺鎂','K 很低時腎臟留不住 Cl，也會一直製造重碳酸。'],['底下還有 Gitelman、利尿劑或嘔吐','補好再驗才分得出來。']],nx:['KCl 和 Mg 補到正常，再重驗尿 Cl 與尿 Ca/Cr。'],go:['dxlowk','ttkg']},
+E_pa:LK.E_pa,E_ren:LK.E_ren,E_mc:LK.E_mc,E_htn0:LK.E_htn0,E_git:LK.E_git,E_bar:LK.E_bar
+},
+f:'順序：pH → 外來的鹼 → 尿 Cl 20 → 低的看從哪裡流失，高的看利尿劑、血壓、renin／aldosterone、尿鈣。代償：PaCO₂ = 40 + 0.7 ×（HCO₃⁻ − 24）±5，很少超過 60。尿 Cl 與尿鈣的切點和低血鉀流程一致。',
+r:['Do C, Am J Kidney Dis 2022;80:536 doi:10.1053/j.ajkd.2021.12.016','Emmett M, Clin J Am Soc Nephrol 2020;15:1848 doi:10.2215/CJN.16041219','Berend K, N Engl J Med 2014;371:1434 doi:10.1056/NEJMra1003327','Mullens W（ADVOR）, N Engl J Med 2022;387:1185 doi:10.1056/NEJMoa2203094','Anderson LE（鹼血症死亡率）, South Med J 1987;80:729','Blanchard A（KDIGO Gitelman）, Kidney Int 2017;91:24 doi:10.1016/j.kint.2016.09.046']});
+
 C.push({id:'abg',cat:'ab',n:'血液氣體完整判讀',d:'主要異常、代償、AG、delta ratio，抓三重異常',kw:'abg acid base winter anion gap 代謝性酸中毒 delta',
 i:[{k:'ph',...n('pH','',6.7,7.8,7.28)},{k:'pco2',...n('PaCO₂','mmHg',8,130,28)},{k:'hco3',eg:13},G('算陰離子間隙'),opt('na'),opt('cl'),opt('alb'),{k:'chr',...s('呼吸性異常的病程',[['a','急性'],['c','慢性（3 天以上）']],'a',{def:'a',w:1})}],
 c(v){const P=v.pco2,H=v.hco3,r=[],m=[],L=[],hp=24*P/H,cp=9-Math.log10(hp),lo=v.ph<7.35,hi=v.ph>7.45,cr=v.chr==='c';let ag,ca,pr;
@@ -759,7 +881,7 @@ if(lo){if(H<22&&P>45){pr='代謝性＋呼吸性酸中毒'}else if(H<22){pr='代�
 else if(hi){if(H>26&&P<35){pr='代謝性＋呼吸性鹼中毒'}else if(H>26){pr='代謝性鹼中毒';xk()}else{pr='呼吸性鹼中毒';xr()}}
 else if(H<22&&P<35)pr='混合：代謝性酸中毒＋呼吸性鹼中毒';else if(H>26&&P>45)pr='混合：代謝性鹼中毒＋呼吸性酸中毒';else pr='沒有明顯酸鹼異常';
 if(pr.startsWith('混合'))m.push(['info','pH 正常時也可能是慢性呼吸性異常已充分代償，要對照病史。']);
-if(has(v.na,v.cl)){ag=v.na-v.cl-H;ca=has(v.alb)?ag+2.5*(4-v.alb):ag;r.push(R('陰離子間隙 AG',fx(ag,0),'mmol/L'));if(has(v.alb))r.push(R('白蛋白校正 AG',fx(ca,0),'mmol/L',ca>12?'bad':''));else m.push(['info','填 albumin 才能校正 AG；腎病症候群或重症病人不校正會漏掉高 AG。']);
+if(has(v.na,v.cl)){ag=v.na-v.cl-H;ca=has(v.alb)?ag+2.5*(4-v.alb):ag;r.push(R('陰離子間隙 AG',fx(ag,0),'mmol/L'));if(has(v.alb))r.push(R('AG 正常上限',fx(12-2.5*(4-v.alb),1),'mmol/L','','依 albumin 調整'),R('白蛋白校正 AG',fx(ca,0),'mmol/L',ca>12?'bad':''));else m.push(['warn','還沒填 albumin，先用正常上限 12 判斷。低白蛋白時上限要往下調，不調會漏掉高 AG 酸中毒。']);
 if(ca>12){const pb=H+ca-12;r.push(R('推估原本的 HCO₃⁻',fx(pb,0),'mmol/L','','ΔAG 加回來'));if(H<24)r.push(R('Delta ratio',fx((ca-12)/(24-H),1)));
 const ma=pr.includes('代謝性酸')||pr.includes('代謝性＋呼吸性酸')||L.some(x=>x.includes('代謝性酸'));let hid=false;
 if(!ma&&ca>=16){hid=true;if(pr==='沒有明顯酸鹼異常')pr='高 AG 代謝性酸中毒（pH 被另一個異常拉回正常）';else L.push('藏著高 AG 代謝性酸中毒')}
@@ -768,7 +890,8 @@ if(!ma&&!hid)m.push(['info','AG 只有輕度上升，未達判定隱藏性酸中
 m.push(['warn','高 AG：lactate、酮酸、尿毒、甲醇／乙二醇、salicylate、5-oxoproline。查 osmolal gap 與 lactate。'])}
 else if(pr.includes('代謝性酸中毒')&&H<22)m.push(['info','正常 AG：腹瀉、RTA、大量生理食鹽水。接著看尿陰離子間隙。'])}
 if(pr==='代謝性鹼中毒')m.push(['info','驗尿 Cl：<20 是對 NaCl 有反應型（嘔吐、停利尿劑後）；>20 想正在用利尿劑、PA、Bartter、Gitelman。']);
-return{big:[{l:'主要異常',v:pr,txt:1,n:L.join('；')}],rows:r,msgs:m}},
+const all=pr+L.join(),nx=[/代謝性酸|代謝性＋呼吸性酸/.test(all)&&['dxacid','接著找代謝性酸中毒的原因'],/代謝性鹼|代謝性＋呼吸性鹼/.test(all)&&['dxalk','接著找代謝性鹼中毒的原因']].filter(Boolean);
+return{big:[{l:'主要異常',v:pr,txt:1,n:L.join('；')}],rows:r,msgs:m,html:nx.length?'<div class="links">'+nx.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')+'</div>':''}},
 f:'Winter：PaCO₂ = 1.5×HCO₃⁻ + 8 ±2。代謝性鹼：40 + 0.7×(HCO₃⁻−24) ±5。呼吸性酸：每升 10 mmHg，HCO₃⁻ 升 1（急）或 3.5（慢）。呼吸性鹼：每降 10，HCO₃⁻ 降 2（急）或 4（慢）。AG 正常 12，albumin 每低 1 g/dL 加 2.5。',r:['Berend K, NEJM 2014;371:1434','Figge J, Crit Care Med 1998;26:1807']});
 
 C.push({id:'uag',cat:'ab',n:'尿陰離子間隙與尿滲透壓間隙',d:'正常 AG 酸中毒：腎臟有沒有排出 NH₄⁺',kw:'uag uog rta 腎小管酸中毒 nh4',
@@ -1140,7 +1263,7 @@ const item=q=>`<li><a href="#${q.id}"><b>${esc(q.n)}</b><small>${esc(q.d)}</smal
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
 if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
-h+=`<section><h2>一題一題問的診斷流程</h2><div class="links">${C.filter(q=>q.tree).map(q=>`<a href="#${q.id}">${esc(q.short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>`;
+h+=`<section><h2>一題一題問的診斷流程</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxacid','dxalk','dxaki'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>`;
 h+=CATS.map(([id,nm])=>`<section id="sec-${id}"><h2>${esc(nm)}</h2><ul class="items">${C.filter(q=>q.cat===id).map(item).join('')}</ul><button type="button" class="up" data-up>↑ 回到頁首</button></section>`).join('')}
 $('list').innerHTML=h}
 
