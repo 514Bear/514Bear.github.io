@@ -40,25 +40,36 @@
   .intro { margin: 30px auto 0; padding: 0 24px; max-width: 30em; font-size: 18px; text-align: center; text-wrap: balance; }
 
   /* 白袍口袋：每個網頁是一張插在口袋裡的紙 */
-  #list { display: flex; flex-direction: column; align-items: center; max-width: 780px; margin: 26px auto 0; }
-  #list ul { display: flex; flex-direction: column; width: 100%; max-width: 360px; margin: 0; padding: 0; list-style: none; }
-  #list li { position: relative; z-index: 0; display: flex; width: 100%; max-width: 360px; margin: 8px 0 14px; padding-top: 20px; }
-  #list li::before { content: ""; position: absolute; z-index: -1; top: 6px; left: 26px; right: 26px; height: 60px; border-radius: 7px 7px 0 0; background: var(--scrub); transition: transform .2s ease-out; }
-  #list li.tone1::before { background: var(--blush); }
-  #list li.tone2::before { background: #b5684c; }
-  #list a { position: relative; display: block; width: 100%; min-height: 128px; padding: 34px 24px 22px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; color: var(--fur); text-decoration: none; }
-  #list a::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
-  #list strong { display: block; text-wrap: balance; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
-  #list span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; word-wrap: break-word; }
-  #list a:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
-  #list li:hover::before, #list li:focus-within::before { transform: translateY(-9px); }
-  #list li:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  #board { display: flex; flex-direction: column; max-width: 360px; margin: 34px auto 0; }
+  #board[hidden], #tools[hidden] { display: none; }
+  h2 { margin: 0 4px; color: var(--frame); font-size: 20px; font-weight: 400; line-height: 1.4; }
+  .cols ul { display: flex; flex-direction: column; width: 100%; margin: 0; padding: 0; list-style: none; }
+  .cols li { position: relative; z-index: 0; display: flex; width: 100%; margin: 8px 0 14px; padding-top: 20px; }
+  .cols li::before { content: ""; position: absolute; z-index: -1; top: 6px; left: 26px; right: 26px; height: 60px; border-radius: 7px 7px 0 0; background: var(--scrub); transition: transform .2s ease-out; }
+  .cols li.tone1::before { background: var(--blush); }
+  .cols li.tone2::before { background: #b5684c; }
+  .cols a { position: relative; display: block; width: 100%; min-height: 128px; padding: 34px 24px 22px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; color: var(--fur); text-decoration: none; }
+  .cols a::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
+  .cols strong { display: block; text-wrap: balance; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
+  .cols span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; word-wrap: break-word; }
+  .cols a:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
+  .cols li:hover::before, .cols li:focus-within::before { transform: translateY(-9px); }
+  .cols li:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 
   /* 影片縮圖 */
-  #list .thumb { position: relative; display: block; height: 0; margin: 0 0 14px; padding-top: 56.25%; border-radius: 8px; overflow: hidden; background: #dcebf2; }
-  #list .thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-  #list .thumb svg { position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; }
-  #list li:hover .thumb circle { fill: #c8402b; }
+  .cols .thumb { position: relative; display: block; height: 0; margin: 0 0 14px; padding-top: 56.25%; border-radius: 8px; overflow: hidden; background: #dcebf2; }
+  .cols .thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cols .thumb svg { position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .cols li:hover .thumb circle { fill: #c8402b; }
+
+  /* 常用工具：刷手服口袋，和白袍口袋區隔 */
+  #tools { order: -1; margin-bottom: 26px; }
+  #tools li { margin: 2px 0 8px; padding-top: 16px; }
+  #tools li::before { background: #fff; }
+  #tools a { min-height: 0; padding: 28px 22px 16px; border-color: var(--scrub); border-radius: 5px 5px 26px 26px; background: var(--scrub); color: #fff; }
+  #tools a::before { top: 13px; border-top-color: #7fb9d1; }
+  #tools strong { color: #fff; font-size: 20px; }
+  #tools span { margin-top: 2px; }
 
   /* 清單是空的或讀不到時，顯示一個空口袋 */
   main { padding: 0 20px 64px; }
@@ -73,19 +84,30 @@
     .avatar .out { right: -4px; bottom: 2px; width: 48px; height: 48px; padding: 12px; }
     .intro { font-size: 20px; }
   }
-  /* 只有一個網頁時，口袋放大一點 */
-  @media (min-width: 620px) {
-    #list.single ul:first-child, #list.single li { max-width: 460px; }
-    #list.single li a { min-height: 150px; padding: 40px 32px 30px; }
-    #list.single li strong { font-size: 27px; }
-    #list.single li span { margin-top: 8px; font-size: 17px; }
+  /* 平板：貼文兩欄，工具在上面排成兩欄 */
+  @media (min-width: 700px) {
+    #board { max-width: 740px; }
+    #posts .cols { display: flex; }
+    #posts ul { flex: 1 1 0; width: auto; min-width: 0; }
+    #posts ul:first-child { margin-right: 20px; }
+    #tools ul { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+    #tools li { width: calc(50% - 10px); }
+    .grow li { flex-grow: 1; }
   }
-  /* 夠寬時分兩欄：小口袋在左，影片大口袋在右 */
-  @media (min-width: 800px) {
-    #list { flex-direction: row; justify-content: center; align-items: stretch; }
-    #list ul { margin: 0 10px; }
-    #list.single ul:last-child { display: none; }
-    #list.even li { flex-grow: 1; }
+  /* 電腦：貼文兩欄在左，常用工具在最右欄 */
+  @media (min-width: 1000px) {
+    #board { flex-direction: row; justify-content: center; max-width: 1120px; }
+    #posts { display: flex; flex: 2 1 0; flex-direction: column; min-width: 0; }
+    #posts .cols { flex: 1; }
+    #tools { display: flex; flex: 1 1 0; flex-direction: column; order: 0; min-width: 0; max-width: 360px; margin: 0 0 0 20px; }
+    #tools .cols { display: flex; flex: 1; }
+    #tools ul { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; }
+    #tools li { width: 100%; margin: 8px 0 14px; padding-top: 20px; }
+    #tools a { min-height: 118px; padding: 34px 24px 20px; border-radius: 5px 5px 30px 30px; }
+    #tools a::before { top: 15px; }
+    #tools strong { font-size: 21px; }
+    #tools span { margin-top: 4px; }
+    #board.plain #posts { flex: 0 1 740px; }
   }
   @media (max-width: 349px) { :root { --lens: 118px; } h1 { font-size: 21px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -111,7 +133,16 @@
 </header>
 
 <main>
-  <div id="list"><ul></ul><ul></ul></div>
+  <div id="board" hidden>
+    <section id="posts" aria-labelledby="h-posts">
+      <h2 id="h-posts">貼文與影片</h2>
+      <div class="cols"><ul></ul><ul></ul></div>
+    </section>
+    <section id="tools" aria-labelledby="h-tools">
+      <h2 id="h-tools">常用工具</h2>
+      <div class="cols"><ul></ul></div>
+    </section>
+  </div>
   <p id="status">正在讀取清單…</p>
 </main>
 
@@ -124,12 +155,17 @@ var REPO = '514Bear/514Bear.github.io';
 var CUSTOM = {
 };
 
-// 自動列出同一個儲存庫裡的所有 .html，新增檔案後不用改這一頁。
+// 新增內容不用改這一頁：
+//   左邊兩欄  自動列出儲存庫裡的所有 .html，再加上 links.txt 裡的連結
+//   最右一欄  只放 tools.txt 列出的東西（檔名.html，或「標題 | 說明 | 網址」），列在這裡的就不會再出現在左邊
 (function () {
-  var list = document.getElementById('list');
-  var columns = list.getElementsByTagName('ul');
+  var board = document.getElementById('board');
+  var tools = document.getElementById('tools');
+  var columns = document.querySelectorAll('#posts ul');
+  var toolList = document.querySelector('#tools ul');
   var status = document.getElementById('status');
-  var wide = window.matchMedia('(min-width: 800px)');
+  var wide = window.matchMedia('(min-width: 700px)');
+  var three = window.matchMedia('(min-width: 1000px)');
   var items = [];
   document.title = document.querySelector('h1').textContent;
   var CACHE = 'page-list-2:' + location.pathname;
@@ -182,46 +218,60 @@ var CUSTOM = {
     return { title: title, note: note.length > 46 ? note.slice(0, 45) + '…' : note };
   }
 
-  function add(li, tall) { items.push({ li: li, tall: tall }); columns[0].appendChild(li); }
+  // 放進右欄（tool）或左邊兩欄
+  function add(li, tall, tool) {
+    if (tool) { toolList.appendChild(li); return; }
+    items.push({ li: li, tall: tall });
+    columns[0].appendChild(li);
+  }
 
-  // 排版：小口袋放左欄、影片放右欄；哪一欄太長，就把最後一個移到另一欄
+  // 左邊兩欄的排版：小口袋放第一欄、影片放第二欄；哪一欄太長，就把最後一個移到另一欄
   function arrange() {
     var small = items.filter(function (x) { return !x.tall; });
     var tall = items.filter(function (x) { return x.tall; });
     var left = small.concat(wide.matches ? [] : tall);
     var right = wide.matches ? tall : [];
     var sum = function (a) { return a.reduce(function (n, x) { return n + x.h; }, 0); };
-    list.className = items.length === 1 ? 'single' : '';
-    if (items.length === 1) { left = items; right = []; }
-    if (wide.matches && items.length > 1) {
-      items.forEach(function (x) { x.h = x.li.offsetHeight + 22; });
-      var a = left.slice(), b = right.slice(), toRight = [], toLeft = [];
-      while (a.length && sum(b) + sum(toRight) + a[a.length - 1].h < sum(a)) { toRight.unshift(a.pop()); }
-      while (!toRight.length && b.length && sum(a) + sum(toLeft) + b[b.length - 1].h < sum(b)) { toLeft.unshift(b.pop()); }
-      left = a.concat(toLeft);
-      right = b.concat(toRight);
-      // 兩欄差不多高時，讓底部對齊
-      if (Math.abs(sum(left) - sum(right)) < 100) { list.className = 'even'; }
+    var lists = [columns[0], columns[1], toolList];
+    lists.forEach(function (ul) { ul.className = ''; });
+    items.forEach(function (x) { x.h = x.li.offsetHeight + 22; });
+    if (wide.matches) {
+      var toRight = [], toLeft = [];
+      while (left.length && sum(right) + sum(toRight) + left[left.length - 1].h < sum(left)) { toRight.unshift(left.pop()); }
+      while (!toRight.length && right.length && sum(left) + sum(toLeft) + right[right.length - 1].h < sum(right)) { toLeft.unshift(right.pop()); }
+      left = left.concat(toLeft);
+      right = right.concat(toRight);
     }
     left.forEach(function (x) { columns[0].appendChild(x.li); });
     right.forEach(function (x) { columns[1].appendChild(x.li); });
     left.concat(right).forEach(function (x, i) { x.li.className = 'tone' + i % 3; });
+    // 欄高差不多時，把比較短的欄拉齊，讓底部對齊
+    var heights = [sum(left), sum(right), [].reduce.call(toolList.children, function (n, li) { return n + li.offsetHeight + 22; }, 0)];
+    var used = three.matches ? 3 : wide.matches ? 2 : 0;
+    var top = Math.max.apply(null, heights.slice(0, used).concat(0));
+    for (var i = 0; i < used; i++) {
+      var n = lists[i].children.length;
+      if (n && (top - heights[i]) / n <= 64) { lists[i].className = 'grow'; }
+    }
   }
 
-  // links.txt 每行一個連結：標題 | 說明 | 網址
+  // links.txt、tools.txt 每行一個：標題 | 說明 | 網址。tools.txt 也可以只寫檔名.html
   function parseLinks(text) {
     return (text || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(function (line) {
       if (/^\s*(#|$)/.test(line)) { return null; }
       var url = '';
+      var file = '';
       var words = [];
       // 影片預設用中段畫面，因為封面常印著講者姓名；行尾加「| 封面」或「| 畫面3」可以改
       var shot = 'hq2';
       line.split(/[|｜]/).map(clean).forEach(function (part) {
         if (/^https?:\/\/\S+$/i.test(part)) { url = part; }
+        else if (/^[^\/\s]+\.html?$/i.test(part)) { file = part; }
         else if (part === '封面') { shot = 'hqdefault'; }
         else if (/^畫面[123]$/.test(part)) { shot = 'hq' + part.charAt(2); }
         else if (part) { words.push(part); }
       });
+      if (file && !url) { return { file: file, title: words[0] || '', note: words[1] || '' }; }
       if (!url) { return null; }
       // 去掉從 Facebook 等處複製來的追蹤碼
       url = url.replace(/([?&])(fbclid|utm_\w+|si)=[^&#]*/gi, '$1').replace(/\?&+/, '?').replace(/&{2,}/g, '&').replace(/[?&]+(#|$)/, '$1');
@@ -237,7 +287,7 @@ var CUSTOM = {
     }).filter(Boolean);
   }
 
-  function addLink(link) {
+  function addLink(link, tool) {
     var li = document.createElement('li');
     var a = document.createElement('a');
     var title = document.createElement('strong');
@@ -247,7 +297,7 @@ var CUSTOM = {
     a.rel = 'noopener noreferrer';
     title.textContent = link.title;
     note.textContent = link.note;
-    if (link.id) {
+    if (link.id && !tool) {
       var thumb = document.createElement('div');
       thumb.className = 'thumb';
       thumb.innerHTML = '<img alt=""><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#084c6f" stroke="#fff" stroke-width="3"/><path d="M23 18.5v19L39 28z" fill="#fff"/></svg>';
@@ -257,45 +307,65 @@ var CUSTOM = {
     a.appendChild(title);
     a.appendChild(note);
     li.appendChild(a);
-    add(li, !!link.id);
+    add(li, !!link.id, tool);
   }
 
-  function show(pages, links) {
-    columns[0].innerHTML = columns[1].innerHTML = '';
-    items = [];
-    pages.forEach(function (page) {
-      var name = page.name;
-      var own = CUSTOM[name] || [];
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      var title = document.createElement('strong');
-      var note = document.createElement('span');
-      a.href = encodeURIComponent(name);
-      title.textContent = own[0] || fromFile(name);
-      note.textContent = own[1] || '';
-      a.appendChild(title);
-      a.appendChild(note);
-      li.appendChild(a);
-      add(li, false);
-      if (own[0] && own[1]) { return; }
-      function fill(html) {
-        if (!html) { return; }
-        var found = read(html, name);
-        if (!own[0] && found.title) { title.textContent = found.title; }
-        if (!own[1]) { note.textContent = found.note; }
-        arrange();
-      }
-      get(a.href, function (html) {
-        // 剛上傳、網址還沒生效時，改讀儲存庫裡的原始檔
-        if (html || !page.raw) { fill(html); } else { get(page.raw, fill); }
-      });
+  function addPage(page, own, tool) {
+    var name = page.name;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    var title = document.createElement('strong');
+    var note = document.createElement('span');
+    a.href = encodeURIComponent(name);
+    title.textContent = own[0] || fromFile(name);
+    note.textContent = own[1] || '';
+    a.appendChild(title);
+    a.appendChild(note);
+    li.appendChild(a);
+    add(li, false, tool);
+    if (own[0] && own[1]) { return; }
+    function fill(html) {
+      if (!html) { return; }
+      var found = read(html, name);
+      if (!own[0] && found.title) { title.textContent = found.title; }
+      if (!own[1]) { note.textContent = found.note; }
+      arrange();
+    }
+    get(a.href, function (html) {
+      // 剛上傳、網址還沒生效時，改讀儲存庫裡的原始檔
+      if (html || !page.raw) { fill(html); } else { get(page.raw, fill); }
     });
-    links.forEach(addLink);
+  }
+
+  // pages 是 null 代表讀不到檔案清單
+  function show(pages, links, picks) {
+    var key = function (url) { return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').toLowerCase(); };
+    var taken = {};
+    columns[0].innerHTML = columns[1].innerHTML = toolList.innerHTML = '';
+    items = [];
+    board.hidden = false;
+    picks.forEach(function (pick) {
+      if (pick.file) {
+        var page = (pages || []).filter(function (p) { return p.name === pick.file; })[0];
+        if (pages && !page) { return; }
+        taken[pick.file] = true;
+        addPage(page || { name: pick.file }, [pick.title, pick.note], true);
+      } else {
+        taken[key(pick.url)] = true;
+        addLink(pick, true);
+      }
+    });
+    (pages || []).forEach(function (page) { if (!taken[page.name]) { addPage(page, CUSTOM[page.name] || [], false); } });
+    links.forEach(function (link) { if (link.url && !taken[key(link.url)]) { addLink(link, false); } });
+    tools.hidden = !toolList.children.length;
+    board.className = tools.hidden ? 'plain' : '';
+    board.hidden = !items.length && tools.hidden;
     arrange();
-    status.textContent = pages.length + links.length ? '' : '口袋還是空的，放進新網頁就會出現。';
+    status.textContent = board.hidden ? '口袋還是空的，放進新網頁就會出現。' : '';
   }
 
   wide.addListener(arrange);
+  three.addListener(arrange);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(arrange); }
 
   if (!/^https?:$/.test(location.protocol)) {
@@ -305,25 +375,29 @@ var CUSTOM = {
 
   get('https://api.github.com/repos/' + REPO + '/contents/', function (text) {
     var names = null;
-    var rawLinks = '';
+    var raw = {};
     if (text) {
       var files = JSON.parse(text).filter(function (f) { return f.type === 'file'; });
       names = files.filter(function (f) {
         return /\.html?$/i.test(f.name) && !/^(index|404)\.html?$/i.test(f.name);
       }).map(function (f) { return { name: f.name, raw: f.download_url }; });
-      files.forEach(function (f) { if (f.name === 'links.txt') { rawLinks = f.download_url; } });
+      files.forEach(function (f) { raw[f.name] = f.download_url; });
       try { localStorage.setItem(CACHE, JSON.stringify(names)); } catch (e) {}
     } else {
       try { names = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
     }
-    function finish(linkText) {
-      var links = parseLinks(linkText);
-      if (names || links.length) { show(names || [], links); }
-      else { status.textContent = '現在讀不到清單，請過幾分鐘再試。'; }
+    // 讀 links.txt 或 tools.txt；剛更新、網址還沒生效時改讀原始檔
+    function readList(name, done) {
+      if (text && !raw[name]) { done([]); return; }
+      get(name + '?t=' + Date.now(), function (t) {
+        if (t !== null || !raw[name]) { done(parseLinks(t)); } else { get(raw[name], function (u) { done(parseLinks(u)); }); }
+      });
     }
-    if (text && !rawLinks) { finish(''); return; }
-    get('links.txt?t=' + Date.now(), function (linkText) {
-      if (linkText !== null || !rawLinks) { finish(linkText); } else { get(rawLinks, finish); }
+    readList('links.txt', function (links) {
+      readList('tools.txt', function (picks) {
+        if (names || links.length || picks.length) { show(names, links, picks); }
+        else { status.textContent = '現在讀不到清單，請過幾分鐘再試。'; }
+      });
     });
   });
 })();
