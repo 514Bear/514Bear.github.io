@@ -133,6 +133,7 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--field);border-radius:10px;min-height:46px;padding:4px 10px;font-size:15px;line-height:1.25}
 .seg button[aria-pressed=true]{background:var(--pas);border-color:var(--pas);color:#fff;font-weight:700}
+.seg.num{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.seg.num button{padding:0;font-size:17px}.nt{font-size:14px;line-height:1.45;color:var(--mute);margin:0 0 6px}.nt span{display:inline-block;margin-right:12px}
 .ck button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--field);border-radius:10px;min-height:48px;padding:6px 12px;font-size:15.5px;line-height:1.35}
 .ck span{flex:1}.ck i{font:500 15px Barlow,sans-serif;color:var(--mute);flex:none}.ck button::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--mute);border-radius:5px;background:linear-gradient(#0000,#0000)}
 .ck button[aria-pressed=true]{border-color:var(--pas);background:var(--soft);font-weight:700}.ck button[aria-pressed=true]::before{border-color:var(--pas);background:var(--pas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.500l3.500 3.500L13 4.500' fill='none' stroke='%23fff' stroke-width='2.500'/%3E%3C/svg%3E") center/16px no-repeat}
@@ -256,7 +257,12 @@ cop:n('Copeptin（未刺激）','pmol/L',.5,300,30),fua:n('FEUA','%',.5,70,14),
 pth:n('Intact PTH','pg/mL',1,5000,85),d25:n('25(OH)D','ng/mL',2,300,14),
 hr:n('心跳','次/分',25,230,96),sbp:n('收縮壓','mmHg',50,260,118),dbp:n('舒張壓','mmHg',20,160,68),rr:n('呼吸','次/分',5,60,24),spo2:n('SpO₂','%',50,100,93),temp:n('體溫','°C',32,42.5,38.4),
 pao2:n('PaO₂','mmHg',25,600,72),fio2:n('FiO₂','%',21,100,40),plt:n('血小板','×10⁹/L',2,2000,96),bili:n('Total bilirubin','mg/dL',.1,60,2.4),inr:n('INR','',.7,15,1.6),
-ast:n('AST','U/L',5,10000,58),alt:n('ALT','U/L',5,10000,46),gcs:n('GCS 總分','分',3,15,14)
+ast:n('AST','U/L',5,10000,58),alt:n('ALT','U/L',5,10000,46),gcs:n('GCS 總分','分',3,15,14),
+pph:n('胸水 pH','',6,8,7.15),pldh:n('胸水 LDH','U/L',10,50000,640),pgl:n('胸水 glucose','mg/dL',0,3000,45),ppr:n('胸水蛋白','g/dL',.1,9,4.1),pal:n('胸水 albumin','g/dL',.1,5,2.2),ada:n('胸水 ADA','U/L',0,600,52),
+tp:n('血清總蛋白','g/dL',2,13,6.8),sldh:n('血清 LDH','U/L',40,30000,210),ldhu:n('血清 LDH 正常上限','U/L',100,700,250),
+apm:n('腹水 PMN','/mm³',0,50000,120),apr:n('腹水總蛋白','g/dL',.1,8,1.4),aal:n('腹水 albumin','g/dL',.1,5,1.1),agl:n('腹水 glucose','mg/dL',0,1000,95),aldh:n('腹水 LDH','U/L',5,50000,90),
+pdw:n('透析液 WBC','/µL',0,100000,850),pdn:n('透析液 PMN','%',0,100,82),
+altu:n('ALT 正常上限','U/L',15,80,40),alp:n('ALP','U/L',10,8000,180),alpu:n('ALP 正常上限','U/L',30,400,120),dbil:n('Direct bilirubin','mg/dL',0,60,1.6)
 };
 const opt=(k,o={})=>({k,opt:1,...o}),G=g=>({g});
 
@@ -1197,6 +1203,48 @@ if(d[m]){const o=T(d[m]);return{...o,i:-1,st:o.x?'x':one?'same':'adj'}}
 if(one){const o=T(d.b[0][2]);return{...o,i:-1,st:'same',n:'來源沒有另寫'+(m==='cr'?' CRRT':RT[m])}}
 const l=d.b[d.b.length-1];return{t:m==='cr'||d.adj?`來源沒寫${m==='cr'?' CRRT ':RT[m]}劑量`:`來源沒寫${RT[m]}劑量。未透析 CrCl ${l[1]} 是：${T(l[2]).t.replace(/\n/g,'；')}`,i:-1,st:'na'}}
 const STL={same:'照常',adj:'調整',x:'避免',na:'沒寫'};
+const lightC=v=>{const a=has(v.ppr,v.tp)?r9(v.ppr/v.tp):undefined,b=has(v.pldh,v.sldh)?r9(v.pldh/v.sldh):undefined,c=has(v.pldh,v.ldhu)?r9(v.pldh/v.ldhu):undefined;return{a,b,c,yes:a>.5||b>.6||c>2/3,all:has(a,b,c)}},rval=v=>has(v.alt,v.altu,v.alp,v.alpu)?r9(v.alt/v.altu/(v.alp/v.alpu)):undefined,sec2=v=>[has(v.apr)?v.apr>1:undefined,has(v.agl)?v.agl<50:undefined,has(v.aldh,v.ldhu)?v.aldh>v.ldhu:undefined];
+C.push({id:'dxpleu',cat:'cc',n:'胸水診斷流程',short:'胸水',d:'一題一題問，最後列出可能診斷與下一步',kw:'pleural effusion flow chart algorithm 流程圖 鑑別診斷 肋膜積液 肋膜腔積液 light criteria transudate exudate 濾出液 滲出液 膿胸 empyema 乳糜胸 hydrothorax ada',i:[],start:'tap',
+tree:{
+tap:{t:'要不要抽',q:'這次的胸水是哪一種？',h:'單側、發燒、胸痛、喘得和水量不成比例，都要抽。透析病人單側積液，不要只當水分過多。',a:[['兩側都有，心衰竭或水分過多很明顯，沒發燒也沒胸痛','E_wait'],['其他情況，或已經抽了','gross']]},
+gross:{t:'外觀',q:'抽出來長什麼樣？',h:'一起送 protein、LDH、glucose、細胞分類、培養（打進血瓶）、細胞學，pH 用血液氣體針筒馬上送。同一天抽血驗 protein、LDH、albumin。',a:[['膿，或很臭','E_emp'],['牛奶狀','E_chy'],['看起來就是血','E_hem'],['清澈、淡黃或淡紅','pd']]},
+pd:{t:'腹膜透析',q:'正在做腹膜透析嗎？',h:'透析液可能從橫膈的小洞漏到胸腔，多在右側，剛開始 PD 時最常見。',a:[['是','pdg'],['不是','inf']]},
+pdg:{t:'胸水 glucose',ref:'inf',q:'胸水 glucose 比血糖高多少？',h:'同時抽。透析液糖分高，漏過去胸水就會甜。',f:['pgl','glu'],say:v=>has(v.pgl,v.glu)?`胸水 − 血糖 = ${fx(v.pgl-v.glu,0)} mg/dL`:'',pick:v=>has(v.pgl,v.glu)?(v.pgl-v.glu>50?0:v.pgl>v.glu?1:2):-1,a:[['高 >50 mg/dL','E_pdl'],['比血糖高，但不到 50','E_pdl','差不到 50 還是可能有漏，要用核醫腹膜掃描或 CT peritoneography 確認。','提醒'],['沒有比較高','inf']]},
+inf:{t:'感染',q:'像肺炎或感染嗎？',h:'發燒、咳痰、CRP 高、肺浸潤，或超音波看到隔間。',a:[['像','sbe'],['不像','light']]},
+sbe:{t:'肝硬化',q:'有肝硬化，而且肺部沒有肺炎嗎？',h:'肝硬化的胸水自己會感染，處理和膿胸完全不同。',a:[['是','E_sbe'],['不是','ph']]},
+ph:{t:'胸水 pH',q:'胸水 pH 多少？',h:'混到空氣會偏高，混到 lidocaine 或 heparin 會偏低，放太久也不準。沒驗到就看 glucose。',f:['pph','pgl'],pick:v=>has(v.pph)?(v.pph<=7.2?0:v.pph<7.4?1:2):has(v.pgl)?(v.pgl<60?3:4):-1,a:[['≤7.2','E_cpe'],['7.21–7.39','ldh'],['≥7.4','E_spe'],['沒驗 pH，glucose <60 mg/dL','E_cpe'],['沒驗 pH，glucose ≥60 mg/dL','ldh']]},
+ldh:{t:'中間地帶',q:'LDH >900，或看起來複雜嗎？',h:'一起看：glucose ≤72 mg/dL、一直發燒、水很多、肋膜增厚顯影、超音波有隔間。',f:['pldh','pgl'],pick:v=>v.pldh>900?0:-1,a:[['有','E_cp2'],['沒有','E_spe']]},
+light:{t:'Light\'s criteria',q:'是滲出液嗎？',h:'三項有一項就是：蛋白比 >0.5、LDH 比 >0.6、胸水 LDH 超過血清正常上限的 2/3。',f:['ppr','tp','pldh','sldh','ldhu'],say:v=>{const x=lightC(v);return[has(x.a)&&`蛋白比 ${fx(x.a,2)}`,has(x.b)&&`LDH 比 ${fx(x.b,2)}`,has(x.c)&&`LDH 是上限的 ${fx(x.c,2)} 倍`].filter(Boolean).join('，')},pick:v=>{const x=lightC(v);return x.yes?0:x.all?1:-1},a:[['是，滲出液','diu'],['不是，濾出液','tran'],['還沒驗','E_nt']]},
+diu:{t:'會不會是假的滲出液',ref:'tran',q:'有心衰竭或肝硬化，而且 albumin 差 >1.2 嗎？',h:'用利尿劑會把胸水濃縮，濾出液有 15–30% 被判成滲出液。這時看血清減胸水的 albumin 差。沒有心衰竭或肝硬化就不要用，少數惡性積液也會 >1.2。',f:['alb','pal'],say:v=>has(v.alb,v.pal)?`差 ${fx(v.alb-v.pal,1)} g/dL`:'',pick:v=>has(v.alb,v.pal)&&r9(v.alb-v.pal)<=1.2?1:-1,a:[['有，當成濾出液','tran'],['沒有','cell']]},
+tran:{t:'濾出液的原因',q:'哪一個最像？',h:'NT-proBNP 很低可以排除心衰竭；CKD 和透析病人本來就高，偏高不能當證據。',a:[['心衰竭，或透析病人水分過多','E_hf'],['肝硬化合併腹水','E_hh'],['尿蛋白很多、albumin 很低','E_neph'],['尿路阻塞，或剛做過泌尿道處置','E_uri'],['都不像','E_tun']]},
+cell:{t:'細胞分類',q:'哪一種細胞最多？',h:'只是線索，不能單靠它下診斷。',a:[['淋巴球','lym'],['嗜中性球','E_neu'],['嗜酸性球 ≥10%','E_eos'],['細胞學看到癌細胞','E_mal']]},
+lym:{t:'ADA',q:'胸水 ADA 多少？',h:'切點 40 U/L，診斷結核的敏感度約 93%、特異度約 90%。',f:['ada'],pick:v=>has(v.ada)?(v.ada>=40?0:1):-1,a:[['≥40','E_tb'],['<40','E_lym'],['還沒驗','E_lym','先補驗 ADA 與 TB 培養，結核在台灣還是要排除。','提醒']]}
+},
+end:{
+E_wait:{dx:[['先治療，不急著抽','心衰竭、腎病症候群、肝硬化或水分過多。'],['透析病人乾體重太高','住院的透析病人，胸水有一半左右是心衰竭或水分過多。']],nx:['利尿或調低乾體重，幾天後重照。','沒退、變成單側、發燒或胸痛，就抽。','透析病人順便用超音波看心包膜有沒有積水。'],go:['vexus','ufr','dxdiur']},
+E_emp:{dx:[['膿胸','看到膿就成立，不用等 pH。']],nx:['馬上放引流管，14F 以下的小管就可以；同時開始抗生素。','找胸腔科與胸腔外科。引流不順就做 CT 看隔間，考慮 tPA 加 DNase 或胸腔鏡。','腎功能差的人，抗生素照腎功能調。'],go:['abx','sofa']},
+E_chy:{dx:[['乳糜胸','胸水 TG >110 mg/dL。沒有外傷或手術時，最常見是淋巴瘤等腫瘤。'],['中央靜脈阻塞','透析導管造成上腔靜脈狹窄，淋巴回不去。'],['膿胸','膿看起來也會白，離心後上清液是清的。']],nx:['驗 TG、膽固醇與 chylomicron。','有透析導管或臉、手臂腫，做血管影像；有狹窄就處理。','低脂加中鏈脂肪飲食，找胸腔科；沒有明顯原因就做 CT 找淋巴瘤。'],go:[]},
+E_hem:{dx:[['血胸','胸水 Hct 達到血液的一半以上。'],['惡性積液或肺栓塞','有血色，但 Hct 不高。'],['尿毒性肋膜炎','透析病人可以是血色的滲出液，要先排除其他原因。']],nx:['驗胸水 Hct。','達到一半以上：放引流管，找胸腔外科，查外傷、導管穿刺與抗凝血劑。','Hct 不高：當滲出液查，送細胞學，想到 CT 肺動脈攝影。','透析先改無 heparin。'],go:['wpe']},
+E_pdl:{dx:[['PD 胸水（胸腹腔交通）','約 2% 的 PD 病人會發生，多在右側。'],['水分過多','兩側都有的時候。']],nx:['先停 PD，腹腔放空，暫時改血液透析。','核醫腹膜掃描或 CT peritoneography 找漏的地方。','約六成的人之後能重新做 PD，其中一半只要停一陣子就好；再漏就考慮胸腔鏡修補，成功率約 9 成。'],go:['pdktv','ufr']},
+E_sbe:{dx:[['自發性細菌性膿胸','胸水 PMN >250。較早的標準是培養陽性，或培養陰性但 PMN >500。'],['肺炎旁積液','肺部有浸潤時。']],nx:['第三代 cephalosporin；院內感染、最近用過廣效抗生素或敗血症就放寬。','不要放引流管，會一直流。','同時抽腹水，看有沒有 SBP；2 天後再抽一次，PMN 沒降 25% 就換藥。'],go:['dxasc','abx']},
+E_cpe:{dx:[['複雜性肺炎旁積液','pH ≤7.2，要引流。'],['類風濕或惡性積液','pH 也會很低，先看臨床像不像感染。']],nx:['超音波找安全的位置，放引流管，14F 以下就可以。','馬上開始抗生素，照腎功能調。','引流後沒改善：重做超音波或 CT，考慮 tPA 加 DNase 或胸腔鏡。'],go:['abx','curb']},
+E_cp2:{dx:[['可能是複雜性肺炎旁積液','pH 在中間，LDH >900 就考慮引流。']],nx:['和胸腔科討論放引流管，尤其 glucose ≤72 mg/dL 或有隔間。','先不放的話每天重看，隨時再抽一次。','抗生素照腎功能調。'],go:['abx','curb']},
+E_spe:{dx:[['單純性肺炎旁積液','先用抗生素，不用引流。']],nx:['每天看發燒與水量，沒改善就再抽一次。','一直沒退：想到結核、肺栓塞與腫瘤。'],go:['curb','abx','wpe']},
+E_nt:{dx:[['濾出液','最常見是心衰竭與水分過多。'],['滲出液','最常見是感染與腫瘤。']],nx:['補驗胸水 protein、LDH；抽血驗 protein、LDH、albumin，最好同一天。','驗完回來再算一次。'],go:[]},
+E_hf:{dx:[['心衰竭','多半兩側都有。'],['透析病人水分過多','']],nx:['利尿或調低乾體重，做心臟超音波。','治療後沒退，或變成單側，再抽一次。'],go:['dxdiur','vexus','ufr']},
+E_hh:{dx:[['肝性胸水','腹水從橫膈的小洞跑上來，多在右側，腹水不多也會有。'],['感染、腫瘤或胰臟炎','在左側、沒有腹水，或血清減胸水的 albumin 差 <1.1 時。']],nx:['限鹽加利尿劑，喘就抽。','不要放引流管，也不要做肋膜沾黏。','反覆發作：評估 TIPS 與肝移植。','發燒或突然變差：抽胸水看 PMN。'],go:['dxasc','dxdiur','meld']},
+E_neph:{dx:[['腎病症候群',''],['肺栓塞','腎病症候群容易血栓，突然喘、單側或胸痛要想到。'],['其他低白蛋白','營養不良、肝病、蛋白從腸子流失。']],nx:['驗 UPCR 與 albumin。突然喘就做 CT 肺動脈攝影。','限鹽、利尿，治療底下的腎病。'],go:['pcr','wpe','dxdiur']},
+E_uri:{dx:[['尿胸（urinothorax）','胸水 Cr 比血清 Cr 高，聞起來像尿。蛋白低，但 LDH 常偏高。']],nx:['同時驗胸水與血清 Cr。','做超音波或 CT 找阻塞與漏尿。','要解決尿路問題才會好，只抽胸水沒有用。'],go:['dxaki']},
+E_tun:{dx:[['肺栓塞','多半是滲出液，也可以是濾出液。'],['甲狀腺低下',''],['中央靜脈阻塞','長期放透析導管的人。'],['縮窄性心包膜炎','']],nx:['驗 TSH，做心臟超音波。','突然喘或單側：CT 肺動脈攝影。','放過透析導管：看上腔靜脈。'],go:['wpe']},
+E_tb:{dx:[['結核性肋膜炎','淋巴球多加上 ADA 高。'],['淋巴瘤、類風濕、膿胸','ADA 也會高。']],nx:['送 TB 培養與 PCR，痰也要送；先看有沒有肺結核，決定要不要隔離。','確診最好做肋膜切片，也拿得到藥敏結果。','腎功能差，ethambutol 與 pyrazinamide 要調。'],go:['abx']},
+E_lym:{dx:[['惡性積液','淋巴球多、ADA 低時最要排除。'],['尿毒性肋膜炎','透析病人，排除其他原因後才能下。'],['乳糜胸','驗 TG，不一定是牛奶狀。'],['類風濕、紅斑狼瘡、心臟手術後','']],nx:['細胞學送 25–50 mL。抓到的機會約六成，陰性不能排除，可以再送一次。','沒有答案：胸部 CT，安排胸腔鏡切片。','PD 病人原因不明的滲出液，加強透析的人活得比較久，但只是觀察性資料。'],go:['ktv','pdktv']},
+E_neu:{dx:[['肺炎旁積液或膿胸','回頭看 pH。'],['肺栓塞',''],['胰臟炎',''],['橫膈下膿瘍','']],nx:['重驗 pH 與培養。','沒有肺炎：做 CT 肺動脈攝影。','肚子痛：驗胸水 amylase 與血清 lipase，做腹部 CT。'],go:['wpe','curb']},
+E_eos:{dx:[['惡性積液','佔四分之一左右。'],['空氣或血跑進肋膜腔','氣胸、外傷，或之前抽過胸水。'],['藥物、寄生蟲、肺炎後',''],['找不到原因','也佔四分之一左右。']],nx:['問之前有沒有抽過、最近加了什麼藥。','還是要送細胞學，不能因為嗜酸性球多就放過。'],go:[]},
+E_mal:{dx:[['惡性積液','肺癌、乳癌與淋巴瘤最多。']],nx:['留夠檢體做分子檢測，找腫瘤科與胸腔科。','會喘就抽，看肺能不能脹開，再選肋膜沾黏或長期引流管。'],go:[]}
+},
+f:'順序：要不要抽 → 外觀 → PD 病人看 glucose → 有感染先看 pH → Light\'s criteria → 利尿劑造成的假滲出液 → 濾出液找原因，滲出液看細胞與 ADA。Glucose 60 mg/dL = 3.3 mmol/L，72 mg/dL = 4.0 mmol/L。',
+r:['Roberts ME（BTS 指引）, Thorax 2023;78:1143 doi:10.1136/thorax-2023-220304','Light RW, Ann Intern Med 1972;77:507 doi:10.7326/0003-4819-77-4-507','Beaudoin S, CMAJ 2018;190:E291 doi:10.1503/cmaj.170420','Jany B, Dtsch Arztebl Int 2019;116:377 doi:10.3238/arztebl.2019.0377','Roth BJ（albumin 差）, Chest 1990;98:546 doi:10.1378/chest.98.3.546','Aggarwal AN（ADA）, PLoS One 2019;14:e0213728 doi:10.1371/journal.pone.0213728','Bakirci T（血液透析）, Transplant Proc 2007;39:889 doi:10.1016/j.transproceed.2007.02.020','Jarratt MJ（血液透析）, Chest 1995;108:470 doi:10.1378/chest.108.2.470','Kwan BC（腹膜透析）, Perit Dial Int 2010;30:534 doi:10.3747/pdi.2009.00135','Chow KM（PD 胸水）, Semin Dial 2003;16:389 doi:10.1046/j.1525-139x.2003.16080.x','Bohra N（PD 胸水 glucose）, Case Rep Nephrol 2020;2020:8811288 doi:10.1155/2020/8811288','Biggins SW（AASLD）, Hepatology 2021;74:1014 doi:10.1002/hep.31884','Xiol X, Hepatology 1990;11:365 doi:10.1002/hep.1840110306','Toubes ME（urinothorax）, J Thorac Dis 2017;9:1209 doi:10.21037/jtd.2017.04.22','Romero S（乳糜胸）, Curr Opin Pulm Med 2000;6:287 doi:10.1097/00063198-200007000-00006','Oba Y（嗜酸性球）, Respiration 2012;83:198 doi:10.1159/000327200']});
+
 C.push({id:'abx',cat:'cc',n:'抗感染藥腎功能劑量',d:`${ABX.length} 個常用藥，依 CrCl 或透析方式直接列出劑量`,kw:'抗生素 antibiotic antimicrobial renal dosing 腎功能劑量 調藥 ccr 透析劑量 抗黴菌 抗病毒 腹膜炎 腹腔內 '+ABX.map(x=>x.n+' '+x.k).join(' ').toLowerCase(),
 i:[{k:'krt',...s('腎替代治療',[['no','沒有'],['hd','血液透析'],['pd','腹膜透析'],['cr','CRRT']],'no',{def:'no',w:1})},{k:'sex',opt:1,nt:1},{k:'age',opt:1,nt:1},{k:'wt',opt:1,nt:1},{k:'scr',opt:1,nt:1},opt('ht'),opt('crcl',n('已知 CrCl，直接用','mL/min',1,200))],
 need:v=>(v.krt||'no')!=='no'||has(v.crcl)||has(v.sex,v.age,v.wt,v.scr)?null:'性別、年齡、體重、Cr，或直接填 CrCl',
@@ -1254,6 +1302,75 @@ C.push({id:'gcsx',cat:'cc',n:'昏迷指數 GCS',d:'點選 E、V、M',kw:'glasgow
 c(v){const T=v.gv==='T',t=+v.ge+(T?1:+v.gv)+ +v.gm;return{big:[{l:'GCS',v:T?`E${v.ge}VTM${v.gm}`:t+' 分',n:T?'插管，語言無法評估':`E${v.ge}V${v.gv}M${v.gm}`}],rows:[],msgs:[t<=8?['bad','≤8 分：評估呼吸道保護能力。']:t<=12?['warn','9–12 分：中度意識障礙。']:['ok','13 分以上。'],['info','先排除低血糖、低血鈉、尿毒、CO₂ 滯留、藥物（gabapentin、cefepime 在腎功能差時常見）。']]}},f:'E 1–4、V 1–5、M 1–6，總分 3–15。',r:['Teasdale G, Lancet 1974;2:81']});
 
 /* ---------- 肝膽腸胃 ---------- */
+C.push({id:'dxasc',cat:'gi',n:'腹水診斷流程',short:'腹水',d:'一題一題問，最後列出可能診斷與下一步',kw:'ascites flow chart algorithm 流程圖 鑑別診斷 saag sbp 自發性腹膜炎 pd peritonitis 腹膜透析 腹膜炎 透析液混濁 cloudy effluent 結核性腹膜炎 乳糜腹水 nephrogenic ascites',i:[],start:'pd',
+tree:{
+pd:{t:'腹膜透析',q:'是腹膜透析病人，透析液變濁或肚子痛嗎？',h:'PD 病人的切點不一樣。混濁先當腹膜炎，不要等報告。',a:[['是','pdc'],['不是','pmn']]},
+pdc:{t:'透析液細胞數',q:'透析液的白血球多少？',h:'留置至少 2 小時再留。先留培養打進血瓶，再給抗生素。APD 留置時間短，看 PMN 比例就好。',f:['pdw','pdn'],pick:v=>has(v.pdn)?(v.pdn<=50?2:has(v.pdw)?(v.pdw>100?0:1):-1):-1,a:[['>100/µL，PMN >50%','pds'],['≤100/µL，但 PMN >50%','pds','APD 或留置時間不夠時會這樣，照樣當腹膜炎治療。','提醒'],['PMN ≤50%','E_pdn']]},
+pds:{t:'外科問題',q:'像腸子破掉或缺血嗎？',h:'劇痛、血壓低、透析液有糞便或膽汁、一次長出好幾種菌。',a:[['像','E_pds'],['不像','E_pdp']]},
+pmn:{t:'有沒有感染',q:'腹水 PMN 多少？',h:'肝硬化有腹水的人，住院就要抽，沒有症狀也要。很血的腹水，每 250 顆紅血球扣 1 顆 PMN。',f:['apm'],pick:v=>has(v.apm)?(v.apm>=250?0:-1):-1,a:[['≥250/mm³','sec'],['<250，但培養長菌','E_bac'],['<250，培養沒長菌或還沒出來','saag'],['還沒抽','E_nt']]},
+sec:{t:'SBP 還是次發性',q:'像腸子破掉或有膿瘍嗎？',h:'腹水三項符合兩項就要懷疑：蛋白 >1 g/dL、glucose <50 mg/dL、LDH 高於血清正常上限。敏感度只有 67%，臨床像就直接做 CT。',f:['apr','agl','aldh','ldhu'],say:v=>{const x=sec2(v),k=x.filter(q=>q!==undefined).length;return k?`${k} 項裡符合 ${x.filter(q=>q).length} 項`:''},pick:v=>{const x=sec2(v),y=x.filter(q=>q).length;return y>1?0:x.filter(q=>q===false).length>1?1:-1},a:[['像','E_sec'],['不像','E_sbp']]},
+saag:{t:'SAAG',q:'SAAG 多少？',h:'血清 albumin 減腹水 albumin，同一天抽。',f:['alb','aal'],say:v=>has(v.alb,v.aal)?`SAAG ${fx(v.alb-v.aal,1)} g/dL`:'',pick:v=>has(v.alb,v.aal)?(r9(v.alb-v.aal)>=1.1?0:1):-1,a:[['≥1.1，門脈高壓','pro'],['<1.1，不是門脈高壓','low'],['還沒驗','E_nt']]},
+pro:{t:'腹水總蛋白',q:'腹水總蛋白多少？',h:'用來分肝硬化和心臟問題。',f:['apr'],pick:v=>has(v.apr)?(v.apr<2.5?0:1):-1,a:[['<2.5 g/dL','E_cir'],['≥2.5 g/dL','E_car']]},
+low:{t:'其他線索',q:'哪一個最像？',h:'臨床很像肝硬化就先重抽一次，約 3% 的門脈高壓 SAAG 也會 <1.1。',a:[['尿蛋白很多、albumin 很低','E_nep'],['發燒、體重掉，腹水以淋巴球為主','E_tb'],['有癌症，或影像看到腹膜結節','E_mal'],['胰臟炎，或腹水 amylase 很高','E_pan'],['牛奶狀','E_chy'],['長期透析，其他都查不到','E_ngn']]}
+},
+end:{
+E_pdp:{dx:[['PD 腹膜炎','三項有兩項就成立：混濁或肚子痛、白血球 >100 且 PMN >50%、培養陽性。']],nx:['培養留完馬上給腹腔內抗生素，陽性菌和陰性菌都要蓋：cefazolin 或 vancomycin，加 ceftazidime 或 aminoglycoside。','同時給口服 nystatin 或 fluconazole 預防黴菌。','第 3 天再驗細胞數。滿 5 天還 >100 算頑固性，要考慮拔管；數字一直往正常掉的可以再等。','黴菌就馬上拔管。順便看出口與隧道、重看換液步驟。'],go:['abx','pdktv']},
+E_pds:{dx:[['腹腔內的外科問題','腸穿孔、缺血性腸炎、闌尾炎、腸絞窄。死亡率約一半。'],['胰臟炎','透析液混濁，但培養陰性。']],nx:['馬上做 CT，找外科。','抗生素加上 metronidazole，或改用廣效的。','準備拔管，先改血液透析。','一起驗 lipase 與 lactate。'],go:['abx','sofa']},
+E_pdn:{dx:[['還是先當腹膜炎','培養出來前照樣治療。'],['嗜酸性球腹膜炎','常在剛開始 PD 時，或對材質、藥物過敏。'],['乳糜或鈣離子阻斷劑','驗 TG；lercanidipine、manidipine 會讓透析液變濁。'],['血','月經、囊腫破裂、導管摩擦。'],['結核或腫瘤','淋巴球為主，培養一直陰性。'],['纖維素','像棉絮，細胞數正常。']],nx:['留置 2 小時以上重留一次，打進血瓶。','加驗細胞分類、嗜酸性球、TG。','培養三天還是陰性：重驗細胞數，加送 TB 與黴菌培養。'],go:['abx']},
+E_sbp:{dx:[['自發性細菌性腹膜炎（SBP）','PMN ≥250 就治療，不等培養。'],['結核、腹膜轉移或胰臟炎','沒有肝硬化的人，PMN 也會高。']],nx:['第三代 cephalosporin；院內感染、最近用過廣效抗生素或敗血症就放寬。','Albumin 第 1 天 1.5 g/kg、第 3 天 1 g/kg，有 AKI 或黃疸的人幫助最大。','2 天後再抽一次，PMN 沒降 25% 以上就換藥，並做 CT 排除次發性。','停 NSAID、aminoglycoside。好了之後要長期預防。'],go:['saag','abx','dxaki']},
+E_sec:{dx:[['次發性細菌性腹膜炎','腸穿孔或腹腔膿瘍。住院死亡率約 67%，SBP 約 26%。']],nx:['馬上做腹部 CT，找外科。','抗生素要蓋厭氧菌。','腹水 CEA >5 ng/mL 或 ALP >240 U/L 支持腸穿孔。'],go:['abx','sofa']},
+E_bac:{dx:[['細菌性腹水（bacterascites）','PMN 不高但長菌，常是暫時的，也可能是 SBP 的開頭或污染。']],nx:['發燒、肚子痛或意識改變：當 SBP 治療。','沒症狀：48 小時內再抽一次，PMN 升到 250 以上就治療。'],go:['saag','abx']},
+E_nt:{dx:[['肝硬化','最常見。'],['腹膜轉移、心衰竭、結核','接下來要想的。']],nx:['做診斷性穿刺：細胞分類、培養（床邊打進血瓶）、albumin、總蛋白；同一天抽血驗 albumin。','懷疑時再加：glucose、LDH、ADA、細胞學、amylase、TG。'],go:['saag']},
+E_cir:{dx:[['肝硬化','最常見。'],['酒精性肝炎',''],['大範圍肝轉移',''],['門靜脈血栓','突然變多的時候。']],nx:['限鹽，以 spironolactone 為主。放水 >5 L 時，每公升補 albumin 6–8 g。','NSAID、ACEi、ARB 都不要用，會傷腎。','腹水蛋白 <1.5 g/dL，又有腎功能差、低血鈉或肝功能很差：考慮預防性抗生素。','做超音波看肝、門靜脈與肝癌，評估肝移植。'],go:['saag','dxdiur','meld']},
+E_car:{dx:[['右心衰竭','頸靜脈怒張。'],['縮窄性心包膜炎','結核、心臟手術或放射治療之後。'],['Budd-Chiari 症候群','突然肚子脹、肝腫大。'],['肝竇阻塞症候群','骨髓移植後。']],nx:['做心臟超音波。懷疑縮窄性心包膜炎就加做 CT、MRI 或右心導管。','肝臟 Doppler 看肝靜脈與下腔靜脈。','透析病人先把乾體重調對，再看腹水有沒有退。'],go:['vexus','h2fpef','ufr']},
+E_nep:{dx:[['腎病症候群','SAAG 低，腹水蛋白也低。'],['蛋白從腸子流失，或嚴重營養不良','尿蛋白不多的時候。']],nx:['驗 UPCR、albumin 與血脂。','發燒或肚子痛就抽腹水排除腹膜炎。','限鹽、利尿，治療底下的腎病，評估血栓風險。'],go:['pcr','dxdiur']},
+E_tb:{dx:[['結核性腹膜炎','腹水 ADA 切點 39 U/L，敏感度與特異度都很高。'],['腹膜轉移','也會以淋巴球為主。']],nx:['驗 ADA，送 TB 培養與 PCR；抹片多半陰性。','確診靠腹腔鏡切片。','看有沒有肺結核。腎功能差，ethambutol 與 pyrazinamide 要調。'],go:['abx']},
+E_mal:{dx:[['腹膜轉移','卵巢、胃、大腸、胰臟。'],['合併肝轉移','SAAG 會變高。'],['淋巴瘤','']],nx:['送細胞學，陰性就再送。','腹部 CT 找原發病灶；女性加婦科檢查。','利尿劑效果差，以放腹水或留置引流管為主。'],go:['saag']},
+E_pan:{dx:[['胰臟性腹水','腹水 amylase 多半 >1000 U/L，蛋白 >3 g/dL。'],['腸穿孔','amylase 也會高。']],nx:['做 CT 或 MRCP，看胰管破裂與假性囊腫。','找腸胃科討論胰管支架。'],go:[]},
+E_chy:{dx:[['乳糜腹水','TG >200 mg/dL。'],['腫瘤或肝硬化','最常見的兩個原因，肝硬化的 SAAG 會高。'],['腹部手術後、結核','']],nx:['驗 TG，做 CT 看淋巴結。','低脂加中鏈脂肪飲食，治療底下的原因。'],go:[]},
+E_ngn:{dx:[['腎因性腹水（nephrogenic ascites）','長期透析、SAAG 低、蛋白高、白血球不多。排除其他原因後才能下。']],nx:['先每天透析，三週內約三分之一到四分之三的人會退。','調低乾體重，補營養。','腎移植是根本的治療。','一直沒退：回頭再查結核、心包膜炎與腫瘤。'],go:['ktv','ufr','protein']}
+},
+f:'順序：PD 病人另外走 → PMN 250 → 排除次發性腹膜炎 → SAAG 1.1 → 腹水總蛋白 2.5 → 其他線索。SAAG = 血清 albumin − 腹水 albumin。',
+r:['Biggins SW（AASLD 指引）, Hepatology 2021;74:1014 doi:10.1002/hep.31884','Li PK（ISPD 腹膜炎指引）, Perit Dial Int 2022;42:110 doi:10.1177/08968608221080586','Runyon BA（SAAG）, Ann Intern Med 1992;117:215 doi:10.7326/0003-4819-117-3-215','Soriano G（次發性腹膜炎）, J Hepatol 2010;52:39 doi:10.1016/j.jhep.2009.10.012','Aithal GP（BSG 指引）, Gut 2021;70:9 doi:10.1136/gutjnl-2020-321790','Orman ES（AGA）, Gastroenterology 2025;169:1547 doi:10.1053/j.gastro.2025.08.029','Riquelme A（ADA）, J Clin Gastroenterol 2006;40:705 doi:10.1097/00004836-200609000-00009','Lizaola B（乳糜腹水）, Aliment Pharmacol Ther 2017;46:816 doi:10.1111/apt.14284','Han SH（腎因性腹水）, Medicine (Baltimore) 1998;77:233 doi:10.1097/00005792-199807000-00002']});
+
+C.push({id:'dxlft',cat:'gi',n:'肝功能異常診斷流程',short:'肝功能異常',d:'一題一題問，最後列出可能診斷與下一步',kw:'abnormal liver function test lft flow chart algorithm 流程圖 鑑別診斷 肝指數 alt ast alp ggt bilirubin 黃疸 jaundice r ratio r factor dili 藥物性肝損傷 hy law 肝衰竭 膽汁鬱積',i:[],start:'alf',
+tree:{
+alf:{t:'急性肝衰竭',q:'INR ≥1.5，或意識改變嗎？',h:'先排除 warfarin、維生素 K 缺乏，和原本就有的肝硬化。',f:['inr'],pick:v=>v.inr<1.5?2:-1,a:[['兩個都有','E_alf'],['只有 INR ≥1.5','iso','急性肝損傷，可能往肝衰竭走：住院，每 6–12 小時追 INR、血糖與意識，先聯絡肝膽科。可能吃過 acetaminophen 就先給 NAC。'],['都沒有','iso']]},
+iso:{t:'哪一項高',q:'主要是哪一項異常？',h:'看正常上限的幾倍，不要比絕對值。透析病人的 ALT 本來就低，台灣的研究用 16–17 U/L 當切點抓 C 肝，數字「正常」不能放心。',a:[['只有 bilirubin 高','bil'],['只有 ALP 高','alp'],['只有 AST 高，ALT 正常','E_mus'],['ALT 高，或好幾項一起高','rr']]},
+bil:{t:'Bilirubin 種類',ref:'bd',q:'是哪一種 bilirubin？',h:'Direct 佔一半以上，當成直接型。',f:['bili','dbil'],say:v=>has(v.bili,v.dbil)&&v.bili>0?`Direct 佔 ${fx(100*v.dbil/v.bili,0)}%`:'',pick:v=>has(v.bili,v.dbil)&&v.bili>0?(v.dbil/v.bili>=.5?1:v.dbil/v.bili<.2?0:-1):-1,a:[['間接型為主','E_gil'],['直接型為主','bd']]},
+alp:{t:'ALP 從哪裡來',ref:'bd',q:'GGT 高嗎？',h:'ALP 也會從骨頭來，CKD 病人先想到骨病變。',a:[['高，是肝膽來的','bd'],['正常，是骨頭來的','E_bon']]},
+rr:{t:'R ratio',q:'R ratio 多少？',h:'R =（ALT ÷ 上限）÷（ALP ÷ 上限）。用第一次抽血的數字，之後型態會變。',f:['alt','altu','alp','alpu'],say:v=>{const x=rval(v);return x===undefined?'':`R ${fx(x,1)}（ALT ${fx(v.alt/v.altu,1)} 倍、ALP ${fx(v.alp/v.alpu,1)} 倍）`},pick:v=>{const x=rval(v);return x===undefined?-1:x>=5?0:x<=2?2:1},a:[['≥5，肝細胞型','hep'],['2–5，混合型','bd'],['≤2，膽汁鬱積型','bd']]},
+hep:{t:'ALT 有多高',q:'ALT 或 AST 是正常上限的幾倍？',h:'倍數只能縮小範圍，不能代表嚴重度。',f:['alt','altu'],say:v=>has(v.alt,v.altu)?`ALT ${fx(v.alt/v.altu,1)} 倍`:'',pick:v=>{if(!has(v.alt,v.altu))return-1;const x=r9(v.alt/v.altu);return x>15?0:x>=5?1:2},a:[['>15 倍','big'],['5–15 倍','vir'],['<5 倍','mild']]},
+big:{t:'衝很高的原因',ref:'vir',q:'最近有這些情況嗎？',h:'>15 倍多半是缺血、藥物毒物或急性病毒性肝炎。膽管結石剛卡住時，約 8% 的人 ALT 或 AST 也會 >1000。',a:[['低血壓、休克、心衰竭或缺氧','E_isc'],['吃過 acetaminophen，或藥物過量','E_apap'],['右上腹痛、發燒或有膽結石','E_cbd'],['都沒有','vir']]},
+vir:{t:'病毒與用藥',q:'病毒標記和用藥史如何？',h:'驗 HAV IgM、HBsAg、HBc IgM、HBV DNA、anti-HCV 加 HCV RNA，原因不明或年紀大加驗 HEV。用藥往前問 6 個月，中草藥和保健食品也要問。',a:[['病毒標記陽性','E_vir'],['病毒陰性，有可疑的藥或中草藥','hy'],['都沒有','E_aih']]},
+hy:{t:'Hy\'s law',q:'ALT 或 AST >3 倍，而且 bilirubin >2 倍嗎？',h:'要先排除病毒和膽道阻塞，ALP 要 <2 倍。這裡 bilirubin 用 >2.5 mg/dL。',f:['alt','altu','bili'],pick:v=>has(v.alt,v.altu,v.bili)?(r9(v.alt/v.altu)>3&&v.bili>2.5?0:1):-1,a:[['是','E_hy'],['不是','E_dili']]},
+mild:{t:'輕度升高',q:'哪一個最像？',h:'先停可疑的藥和酒，每個人都驗一次 B 肝、C 肝。',a:[['肥胖、糖尿病或高血脂','E_fat'],['喝酒，AST 是 ALT 的 2 倍以上','E_alc'],['B 肝或 C 肝陽性','E_vir'],['正在用可疑的藥或中草藥','E_dili'],['心衰竭、頸靜脈怒張','E_con'],['都不像','E_aih']]},
+bd:{t:'膽管有沒有擴張',q:'超音波看膽管有擴張嗎？',h:'膽汁鬱積型第一個檢查就是超音波。發燒加黃疸，先當膽管炎處理。',a:[['有','E_cbd'],['沒有','ihc']]},
+ihc:{t:'膽管沒有擴張',q:'哪一個最像？',h:'剛卡住的一兩天內，膽管可能還沒擴張；懷疑就加做 MRCP。',a:[['用藥之後才發生','E_dcl'],['敗血症、重症或 TPN','E_sep'],['心衰竭、頸靜脈怒張','E_con'],['ALP、GGT 很高，bilirubin 還好','E_inf'],['皮膚癢，或都不像','E_pbc']]}
+},
+end:{
+E_alf:{dx:[['急性肝衰竭','INR ≥1.5 加肝腦病變，26 週內發生，原本沒有肝硬化。'],['慢性肝病急性惡化','原本就有肝硬化。']],nx:['馬上聯絡能做肝移植的醫院，住加護病房。','可能是 acetaminophen 就先給 NAC，不等濃度。其他原因的成人也可以給。','密集追血糖、INR、ammonia、lactate。沒有出血就不要只為了 INR 補血漿，會看不出肝功能變化。','2 級以上肝腦病變合併高血氨：早一點開 CRRT。間歇性透析容易讓腦壓上升。'],go:['crrt','sofa','meld']},
+E_isc:{dx:[['缺氧性肝炎','ALT 一兩天內衝到幾千，原因解除後很快往下掉，bilirubin 大致正常。'],['Budd-Chiari 或肝動脈栓塞','']],nx:['先救血壓與心輸出量，找敗血症和心因性休克。','腎臟多半一起受傷，走 AKI 流程。','沒有很快往下掉，就重想病毒與藥物，加做肝臟 Doppler。'],go:['dxaki','sofa','drip']},
+E_apap:{dx:[['Acetaminophen 中毒','ALT 可以上萬，bilirubin 反而不高。'],['其他毒物','毒蕈、有機溶劑。']],nx:['馬上給 NAC。12 小時內給幾乎可以避免嚴重肝傷，晚了也要給。','4 小時內到院：活性碳。','驗濃度。分次吃、時間不明的不能套用列線圖。','追 INR、Cr、lactate、pH，腎臟也會受傷，常晚肝臟幾天。'],go:['dxacid','dxaki']},
+E_cbd:{dx:[['膽道阻塞','膽管結石、胰頭或膽管腫瘤。'],['急性膽管炎','發燒、黃疸、右上腹痛。']],nx:['膽管炎：抽血液培養，馬上給抗生素，儘早引流（ERCP 或 PTCD）。','沒有發燒：MRCP 或 CT 找位置。MRCP 不用打顯影劑，腎功能差也能做。','剛卡住時 ALT 會先衝高，之後才變成 ALP 高。'],go:['abx','sofa']},
+E_vir:{dx:[['急性病毒性肝炎',''],['B 肝急性發作或再活化','用類固醇、rituximab、化療或器官移植之後。'],['慢性 C 肝','']],nx:['追 INR 與 bilirubin，變差就住院。','B 肝急性發作：馬上開始抗病毒藥，不要等 DNA 報告。Entecavir 要照腎功能調。','C 肝：全口服藥可以治好，透析病人也有藥可用。','透析室要通報感控。'],go:['abx','meld']},
+E_hy:{dx:[['嚴重的藥物性肝損傷','符合 Hy\'s law，死亡或需要肝移植約 10%。']],nx:['馬上停藥，不要再試。','住院追 INR、bilirubin 與意識；INR ≥1.5 就聯絡移植中心。','免疫檢查點抑制劑、DRESS 造成的，考慮類固醇。','通報藥物不良反應。'],go:['meld']},
+E_dili:{dx:[['藥物性肝損傷','排除其他原因後才能下。中草藥與保健食品也算。'],['脂肪肝或酒精','常常一起存在。']],nx:['臨床試驗常用的停藥點：ALT >8 倍；>5 倍超過兩週；>3 倍加上 bilirubin >2 倍、INR >1.5 或有症狀。','不到這個程度：可疑又不必要的藥先停，1–2 週重驗。','停藥後 30–60 天還沒掉一半，考慮切片。'],go:[]},
+E_fat:{dx:[['代謝性脂肪肝（MASLD）',''],['慢性 B 肝或 C 肝','每個人都要驗一次。'],['酒精','']],nx:['算 FIB-4，偏高就做肝纖維化掃描。','做超音波，驗血糖、血脂、ferritin。','控制體重與血糖，3 個月後重驗。'],go:['fib4','a1c']},
+E_alc:{dx:[['酒精性肝病','AST 通常 <300，GGT 高、MCV 大。'],['酒精性肝炎','有黃疸、發燒、肝腫大。'],['橫紋肌溶解','AST 高很多時驗 CK。']],nx:['驗 bilirubin 與 INR。有黃疸就算 MELD，找肝膽科。','注意戒斷，給 thiamine。','驗 P、K、Mg，開始吃東西後會往下掉。'],go:['ciwa','meld','dxlowp']},
+E_con:{dx:[['鬱血性肝病變','右心衰竭、肺高壓。ALP、GGT、bilirubin 輕度上升。'],['縮窄性心包膜炎',''],['合併缺氧性肝炎','血壓一掉，ALT 就突然衝高。']],nx:['做心臟超音波，看頸靜脈與 IVC。','把水退掉，幾週內重驗；沒改善再查別的。'],go:['vexus','dxdiur']},
+E_aih:{dx:[['自體免疫性肝炎','ANA、抗平滑肌抗體陽性，IgG 高。'],['Wilson 病','55 歲以下要驗 ceruloplasmin。'],['沒問出來的藥、中草藥或酒',''],['CMV、EBV、HSV','免疫低下的人。'],['甲狀腺或肌肉','']],nx:['驗 ANA、ASMA、IgG、ceruloplasmin、ferritin、TSH、CK。','肝臟超音波加 Doppler。','沒有答案又一直高，考慮切片。'],go:['fib4']},
+E_dcl:{dx:[['藥物造成的膽汁鬱積','Amoxicillin-clavulanate 很常見，停藥後才發作也會。'],['荷爾蒙、同化類固醇',''],['Azathioprine、抗癲癇藥、中草藥','']],nx:['停藥，追 ALP 與 bilirubin。','恢復比肝細胞型慢，180 天還沒掉一半再考慮切片。'],go:[]},
+E_sep:{dx:[['敗血症的膽汁鬱積','bilirubin 往往比 ALP 明顯。'],['TPN',''],['無結石膽囊炎','重症病人。']],nx:['找感染源，治療敗血症。','超音波看膽囊。','TPN 不要給過量，儘早改腸道餵食。'],go:['sofa','abx']},
+E_inf:{dx:[['肝轉移、淋巴瘤或肝膿瘍',''],['類澱粉沉積','合併蛋白尿、肝腫大時要想到。'],['結核或類肉瘤','血鈣也可能高。']],nx:['做肝臟影像。','有蛋白尿：驗 SPEP 與 free light chain。','影像沒有答案就切片。'],go:['dxhighca','pcr']},
+E_pbc:{dx:[['原發性膽汁性膽管炎（PBC）','AMA 陽性加上 ALP 高。'],['原發性硬化性膽管炎（PSC）','常合併潰瘍性大腸炎。'],['IgG4 相關疾病','也會侵犯腎臟與胰臟。'],['藥物','再問一次。']],nx:['驗 AMA、ANA、ASMA、IgG4。','AMA 陰性又 ALP >2 倍：MRCP 或切片。'],go:[]},
+E_gil:{dx:[['Gilbert 症候群','空腹或生病時升高，其他都正常，不用治療。'],['溶血','Hb 低、LDH 高、haptoglobin 低。'],['TMA','合併血小板低或 AKI。'],['大血腫或輸血後','']],nx:['驗 CBC、網狀紅血球、LDH、haptoglobin。','血小板低或 AKI：馬上看抹片有沒有破碎紅血球。'],go:['plasmic']},
+E_bon:{dx:[['CKD 的骨病變','PTH 高、骨頭轉換快。'],['維生素 D 缺乏',''],['骨轉移、Paget 病、骨折癒合中','']],nx:['驗 PTH、Ca、P、25(OH)D。','骨頭痛就照影像。'],go:['dxlowca','dxhighca']},
+E_mus:{dx:[['肌肉來的','橫紋肌溶解、劇烈運動、心肌受傷。'],['溶血','抽血時溶血也會。'],['酒精或肝硬化','AST 比 ALT 高。'],['Macro-AST','只有 AST 一直高，其他都正常。']],nx:['重抽一次，加驗 CK 與 LDH。','CK 很高：追 K、Ca、Cr，算 McMahon 分數。'],go:['mcmahon','dxaki','dxhighk']}
+},
+f:'順序：急性肝衰竭 → 哪一項高 → R ratio 分型 → 肝細胞型看倍數與病因，膽汁鬱積型先做超音波。R =（ALT ÷ ALT 上限）÷（ALP ÷ ALP 上限），≥5 肝細胞型、≤2 膽汁鬱積型。上限請填貴院的數字。',
+r:['Kwo PY（ACG 肝指數異常）, Am J Gastroenterol 2017;112:18 doi:10.1038/ajg.2016.517','Chalasani NP（ACG 藥物性肝損傷）, Am J Gastroenterol 2021;116:878 doi:10.14309/ajg.0000000000001259','Fontana RJ（AASLD 藥物性肝損傷）, Hepatology 2023;77:1036 doi:10.1002/hep.32689','Shingina A（ACG 急性肝衰竭）, Am J Gastroenterol 2023;118:1128 doi:10.14309/ajg.0000000000002340','Newsome PN（BSG 指引）, Gut 2018;67:6 doi:10.1136/gutjnl-2017-314924','FDA Guidance：Drug-Induced Liver Injury, 2009（停藥點）','Mohamed MFH（膽管結石）, Dig Dis Sci 2023;68:3428 doi:10.1007/s10620-023-07981-7','Hung KY（腹膜透析，台灣）, Nephrol Dial Transplant 1997;12:180 doi:10.1093/ndt/12.1.180','Guh JY（血液透析，台灣）, Nephron 1995;69:459 doi:10.1159/000188520']});
+
 C.push({id:'child',cat:'gi',n:'Child-Pugh',d:'肝硬化分級',kw:'cirrhosis 肝硬化 child pugh 腹水 肝腦病變',i:['bili','alb','inr',{k:'cp1',...s('腹水',[['1','沒有'],['2','少量或藥物可控制'],['3','中大量']],'2',{w:1})},{k:'cp2',...s('肝腦病變',[['1','沒有'],['2','1–2 級'],['3','3–4 級']],'1',{w:1})}],
 c(v){const t=(v.bili<2?1:v.bili<=3?2:3)+(v.alb>3.5?1:v.alb>=2.8?2:3)+(v.inr<1.7?1:v.inr<=2.3?2:3)+ +v.cp1+ +v.cp2,k=t<7?0:t<10?1:2;return{big:[{l:'Child-Pugh',v:'ABC'[k]+' 級',n:t+' 分'}],rows:[],msgs:[['info','腎病症候群或腹膜透析會讓 albumin 偏低，用 warfarin 會讓 INR 偏高，分數會被高估。藥物仿單的肝功能調整多半用這個分級。']]}},f:'Bilirubin <2／2–3／>3；albumin >3.5／2.8–3.5／<2.8；INR <1.7／1.7–2.3／>2.3。A 5–6、B 7–9、C 10–15。',r:['Pugh RN, Br J Surg 1973;60:646']});
 
@@ -1277,7 +1394,7 @@ c(v){const g=r9(v.alb-v.aal),m=[],r=[];m.push(g>=1.1?['info',!has(v.apr)?'SAAG �
 if(has(v.apm))m.push(v.apm>=250?['bad','PMN ≥250：當自發性腹膜炎處理，立刻給抗生素，並補白蛋白保護腎臟。']:['ok','PMN <250，不支持 SBP。']);
 if(has(v.apm)&&v.apm>=250&&has(v.wt))r.push(R('SBP 白蛋白 第 1 天',fx(1.5*v.wt,0),'g','','1.5 g/kg'),R('SBP 白蛋白 第 3 天',fx(v.wt,0),'g','','1 g/kg'));
 if(has(v.alv))r.push(v.alv>5?R('放腹水白蛋白',fx(6*v.alv,0)+'–'+fx(8*v.alv,0),'g','','每公升 6–8 g'):R('放腹水白蛋白','通常不需要','','','≤5 L；腎功能差或低血壓例外'));
-m.push(['info','腹膜透析病人不適用 SBP 的切點，改看白血球 >100/mm³ 且 PMN >50%。']);return{big:[{l:'SAAG',v:fx(g,1),u:'g/dL'}],rows:r,msgs:m}},f:'SAAG = 血清 albumin − 腹水 albumin（同一天抽）。',r:['Runyon BA, Ann Intern Med 1992;117:215','Orman ES（AGA）, Gastroenterology 2025;169:1547 doi:10.1053/j.gastro.2025.08.029']});
+m.push(['info','腹膜透析病人不適用 SBP 的切點，改看白血球 >100/mm³ 且 PMN >50%。']);return{big:[{l:'SAAG',v:fx(g,1),u:'g/dL'}],rows:r,msgs:m,html:'<div class="links"><a href="#dxasc">接著找腹水的原因</a></div>'}},f:'SAAG = 血清 albumin − 腹水 albumin（同一天抽）。',r:['Runyon BA, Ann Intern Med 1992;117:215','Orman ES（AGA）, Gastroenterology 2025;169:1547 doi:10.1053/j.gastro.2025.08.029']});
 
 /* ---------- 血栓與血液 ---------- */
 C.push({id:'wpe',cat:'vt',n:'肺栓塞：Wells、PERC、D-dimer',d:'三步驟一次看完，含年齡校正 D-dimer',kw:'pulmonary embolism pe 肺栓塞 perc wells ddimer',
@@ -1319,6 +1436,16 @@ c(v){const x=r9(v.pht/(+v.phr*v.alb+.1));return{big:[{l:'校正後濃度',v:fx(x
 C.push({id:'body',cat:'en',n:'BMI、理想體重與調整體重',d:'台灣 BMI 切點，附用藥該用哪個體重',kw:'ibw adjbw bsa 肥胖 體重 bmi',i:['sex','ht','wt'],
 c(v){const b=v.wt/(v.ht/100)**2,i=(v.sex==='F'?45.5:50)+.9055*(v.ht-152.4),a=i+.4*(v.wt-i),k=b<18.5?'過輕':b<24?'健康體重':b<27?'過重':b<30?'輕度肥胖':b<35?'中度肥胖':'重度肥胖';return{big:[{l:'BMI',v:fx(b,1),u:'kg/m²',n:k}],rows:[R('理想體重 IBW（Devine）',fx(i,1),'kg'),R('調整體重 AdjBW',v.wt>i?fx(a,1):'不需要',v.wt>i?'kg':''),R('實際／理想',fx(100*v.wt/i,0),'%'),R('BSA（DuBois）',fx(bsa(v.ht,v.wt),2),'m²')],msgs:[['info','超過理想體重 120–130% 時，aminoglycoside 與 Cockcroft-Gault 通常用調整體重；水腫或透析病人用乾體重。'],...(v.ht<152.4?[['warn','身高低於 152.4 cm，Devine 公式是往下外推，誤差較大。']]:[])]}},f:'IBW：男 50、女 45.5 + 2.3 kg × 超過 5 呎的每吋。AdjBW = IBW + 0.4 ×（實際 − IBW）。台灣切點：24 過重、27 肥胖。',r:['衛生福利部國民健康署成人 BMI 標準','Devine BJ, Drug Intell Clin Pharm 1974;8:650']});
 
+const cw=(l,note,eg,m=7)=>s(l,Array.from({length:m+1},(_,j)=>[String(j),String(j)]),String(eg),{w:1,num:1,note});
+C.push({id:'ciwa',cat:'en',n:'CIWA-Ar 酒精戒斷評分',d:'10 項加總，決定要不要給藥、多久再評一次',kw:'alcohol withdrawal ciwa 酒精戒斷 戒酒 delirium tremens 震顫性譫妄 benzodiazepine lorazepam',
+i:[{k:'cw1',...cw('噁心、嘔吐','0 沒有｜1 輕微噁心，沒吐｜4 陣陣噁心加乾嘔｜7 一直噁心，常乾嘔、嘔吐',1)},{k:'cw2',...cw('手抖（手臂伸直、手指張開）','0 沒有｜1 看不到，指尖碰得到｜4 中度，伸直手才明顯｜7 嚴重，不伸手也抖',4)},{k:'cw3',...cw('冒汗','0 沒有｜1 手心微濕｜4 額頭有汗珠｜7 全身濕透',4)},{k:'cw4',...cw('焦慮','0 自在｜1 輕微｜4 中度，或有戒心｜7 像恐慌發作',3)},{k:'cw5',...cw('躁動','0 正常｜1 動作稍多｜4 坐立不安｜7 走來走去或翻來翻去',2)},{k:'cw6',...cw('觸覺（癢、刺、灼熱、麻、蟲爬）','0 沒有｜1 很輕｜2 輕｜3 中度｜4–6 有幻覺，越來越重｜7 一直有幻覺',1)},{k:'cw7',...cw('聽覺（聲音刺耳、會嚇到）','0 沒有｜1 很輕｜2 輕｜3 中度｜4–6 有幻覺，越來越重｜7 一直有幻覺',0)},{k:'cw8',...cw('視覺（光太亮、刺眼）','0 沒有｜1 很輕｜2 輕｜3 中度｜4–6 有幻覺，越來越重｜7 一直有幻覺',0)},{k:'cw9',...cw('頭痛、頭脹（頭暈不算）','0 沒有｜1 很輕｜2 輕｜3 中度｜4 中重度｜5 重度｜6 很重｜7 極重',2)},{k:'cw10',...cw('定向力','0 清楚，會連加｜1 不會連加，或日期不確定｜2 日期差 2 天內｜3 日期差超過 2 天｜4 地點或人認錯',0,4)}],
+c(v){const t=[1,2,3,4,5,6,7,8,9,10].reduce((p,j)=>p+ +v['cw'+j],0),k=t<10?0:t<19?1:2,m=[[['ok','<10 輕度：多半不用給藥。以前戒斷時抽搐或譫妄過、超過 65 歲、同時有重病或腦傷的人，分數低也要考慮先給。'],['warn','10–18 中度：要給藥，首選 benzodiazepine。住院病人看分數給藥最好。'],['bad','≥19 重度：馬上給藥，先給足。ASAM 的例子是 diazepam 口服 10 mg 每小時一次，直到 <10 分；或 20 mg 每 2 小時一次，共 3 次。要有人盯呼吸與意識。']][k]];
+if(+v.cw6>3||+v.cw7>3||+v.cw8>3||+v.cw10>1)m.push(['warn','有幻覺或認不清日期、地點：想到戒斷譫妄。譫妄病人改用 CAM-ICU 或 RASS 追，不要只看這個分數。']);
+if(k)m.push(['warn','老人和肝病：長效藥會累積，改用較不靠肝臟代謝的（如 lorazepam），並減量。']);
+m.push(['info','兩個條件都要有才能用：最近真的喝酒、能對話。Mayo Clinic 查過，照這個分數給藥的住院病人只有 48% 兩項都符合。'],['info','它不能拿來診斷。尿毒、敗血症、低血糖、肝腦病變、剛開完刀，也會發抖、冒汗、躁動。'],['info','每天給 thiamine 100 mg，連續 3–5 天。驗 K、Mg、P，低就補；Mg 正常不用常規補。'],['info','腎臟要注意：靜脈 lorazepam 每天 ≥1 mg/kg 要追滲透壓差，溶劑 propylene glycol 會造成 AKI 與代謝性酸中毒。Gabapentin 要照腎功能減量。']);
+return{big:[{l:'CIWA-Ar',v:String(t),u:'/ 67',n:['輕度（<10）','中度（10–18）','重度（≥19）'][k]}],rows:[R('下次評估',k?'1–4 小時內':'4–8 小時內','','',k?'<10 分滿 24 小時後，改 4–8 小時一次':'還在用藥的人，前 24 小時仍每 1–4 小時一次')],msgs:m,html:'<div class="links"><a href="#dxlowmg">低血鎂流程</a><a href="#dxlowp">低血磷流程</a><a href="#osm">滲透壓差</a></div>'}},
+f:'10 項相加，前 9 項各 0–7，定向力 0–4，滿分 67。分級用 ASAM 2020；原始量表寫 <10 通常不用額外給藥，MDCalc 用 ≤8。量表沒有版權，可以自由使用。',r:['Sullivan JT, Br J Addict 1989;84:1353 doi:10.1111/j.1360-0443.1989.tb00737.x','ASAM 酒精戒斷指引, J Addict Med 2020;14(3S):1 doi:10.1097/ADM.0000000000000668','Hecksel KA（Mayo Clinic）, Mayo Clin Proc 2008;83:274 doi:10.4065/83.3.274','Yahwak JA（propylene glycol）, Pharmacotherapy 2008;28:984 doi:10.1592/phco.28.8.984']});
+
 C.push({id:'cci',cat:'en',n:'Charlson 共病指數',d:'含年齡校正與 10 年存活估計',kw:'comorbidity 共病 預後 charlson 安寧 緩和',
 i:['age',ck('h_mi','心肌梗塞',1),ck('h_chf','心衰竭',1,1),ck('q_pv','周邊血管疾病',1),ck('h_cva','中風或 TIA',1),ck('q_dem','失智',1),ck('q_cop','慢性肺病',1),ck('q_ctd','結締組織疾病',1),ck('q_pud','消化性潰瘍',1),ck('q_hemi','偏癱',2),ck('q_ckd','中重度腎臟病（Cr >3、透析或移植）',2,1),ck('q_leu','白血病',2),ck('q_lym','淋巴瘤',2),ck('q_aids','AIDS',6),{k:'qdm',...s('糖尿病',[['0','沒有'],['1','沒有併發症'],['2','有器官損傷']],'2',{def:'0',w:1})},{k:'qlv',...s('肝病',[['0','沒有'],['1','輕度'],['3','中重度']],'0',{def:'0',w:1})},{k:'qca',...s('實體癌',[['0','沒有'],['2','局部'],['6','轉移']],'0',{def:'0',w:1})}],
 c(v){const t=['h_mi','h_chf','q_pv','h_cva','q_dem','q_cop','q_ctd','q_pud'].filter(k=>y(v,k)).length+2*['q_hemi','q_ckd','q_leu','q_lym'].filter(k=>y(v,k)).length+6*y(v,'q_aids')+ +(v.qdm||0)+ +(v.qlv||0)+ +(v.qca||0),a=v.age>=80?4:v.age>=70?3:v.age>=60?2:v.age>=50?1:0,z=t+a;
@@ -1354,14 +1481,14 @@ const item=q=>`<li><a href="#${q.id}"><b>${esc(q.n)}</b><small>${esc(q.d)}</smal
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
 if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
-h+=`<section><h2>記不住流程？手把手帶你做出診斷</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxlowp','dxlowmg','dxdiur','dxacid','dxalk','dxaki'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>`;
+h+=`<section><h2>記不住流程？手把手帶你做出診斷</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxlowp','dxlowmg','dxdiur','dxacid','dxalk','dxaki','dxpleu','dxasc','dxlft'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>`;
 h+=CATS.map(([id,nm])=>`<section id="sec-${id}"><h2>${esc(nm)}</h2><ul class="items">${C.filter(q=>q.cat===id).map(item).join('')}</ul><button type="button" class="up" data-up>↑ 回到頁首</button></section>`).join('')}
 $('list').innerHTML=h}
 
 const val=k=>S[k]===undefined?'':S[k];
 function field(f){if(f.g)return`<h3>${esc(f.g)}</h3>`;const id='f-'+f.k,l=`${esc(f.l)}${f.opt&&!f.nt?' <i>選填</i>':''}`;
 if(f.t==='c')return`<div class="f w2 ck"><button type="button" id="${id}" data-k="${f.k}" data-v="y" aria-pressed="${S[f.k]==='y'}"><span>${esc(f.l)}</span>${f.p?`<i>${f.p>0?'+':'−'}${Math.abs(f.p)}</i>`:''}</button></div>`;
-if(f.t==='s')return`<div class="f${f.w||f.op.length>3?' w2':''}"><span class="lb" id="${id}-l">${l}</span><div class="seg" role="group" aria-labelledby="${id}-l">${f.op.map(([v,t])=>`<button type="button" id="${id}-${v.replace('.','_')}" data-k="${f.k}" data-v="${v}" aria-pressed="${(S[f.k]??f.def)===v}">${esc(t)}</button>`).join('')}</div></div>`;
+if(f.t==='s')return`<div class="f${f.w||f.op.length>3?' w2':''}"><span class="lb" id="${id}-l">${l}</span>${f.note?`<p class="nt">${f.note.split('｜').map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}<div class="seg${f.num?' num':''}" role="group" aria-labelledby="${id}-l">${f.op.map(([v,t])=>`<button type="button" id="${id}-${v.replace('.','_')}" data-k="${f.k}" data-v="${v}" aria-pressed="${(S[f.k]??f.def)===v}">${esc(t)}</button>`).join('')}</div></div>`;
 return`<div class="f${f.w?' w2':''}"><label for="${id}">${l}</label><div class="box"><input id="${id}" data-k="${f.k}" ${f.t==='d'?'type="date"':'type="text" inputmode="'+(f.lo<0?'text':'decimal')+'" autocomplete="off"'} value="${esc(val(f.k))}" placeholder="${f.def!==undefined?f.def:f.t==='d'||f.eg===undefined?'':'例 '+f.eg}">${f.u?`<em>${esc(f.u)}</em>`:''}</div><p class="hint" id="${id}-h" hidden></p></div>`}
 
 function hints(){for(const f of flds){if(f.g||f.t!=='n')continue;const h=$('f-'+f.k+'-h');if(!h)continue;const r=val(f.k),x=Number(String(r).replace(/,/g,''));let t='',a=0;
