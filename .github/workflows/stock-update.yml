@@ -1,0 +1,38 @@
+# 每個交易日晚上更新「台股量化選股台」（放在 stock 分支，跟這個分支的首頁無關）
+name: 更新台股選股台
+on:
+  schedule:
+    - cron: '52 13 * * 1-5'   # 台北 21:52，融資券與外資持股都公布了
+    - cron: '12 23 * * 1-5'   # 台北隔天 07:12，前一晚沒成功就補跑；已是最新會自動略過
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: stock-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: stock
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: 抓新資料並重算
+        id: up
+        run: python pipeline/update.py
+      - name: 換上新資料（單一提交，不累積歷史）
+        if: steps.up.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q --orphan fresh
+          git add -A
+          git commit -q -m "data: ${{ steps.up.outputs.asof }}"
+          git push -q --force origin fresh:stock
