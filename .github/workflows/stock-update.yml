@@ -4,7 +4,12 @@ on:
   schedule:
     - cron: '52 13 * * 1-5'   # 台北 21:52，融資券與外資持股都公布了
     - cron: '12 23 * * 1-5'   # 台北隔天 07:12，前一晚沒成功就補跑；已是最新會自動略過
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 重抓最近一個交易日
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -26,7 +31,7 @@ jobs:
       - run: pip install -q -r pipeline/requirements.txt
       - name: 抓新資料並重算
         id: up
-        run: python pipeline/update.py
+        run: python pipeline/update.py ${{ inputs.redo && '--redo' || '' }}
       - name: 換上新資料（單一提交，不累積歷史）
         if: steps.up.outputs.changed == 'true'
         run: |
