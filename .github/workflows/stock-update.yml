@@ -10,6 +10,10 @@ on:
         description: 重抓最近一個交易日
         type: boolean
         default: false
+      backfill:
+        description: 補齊過去一年的法人買賣超
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -31,7 +35,7 @@ jobs:
       - run: pip install -q -r pipeline/requirements.txt
       - name: 抓新資料並重算
         id: up
-        run: python pipeline/update.py ${{ inputs.redo && '--redo' || '' }}
+        run: python pipeline/update.py ${{ inputs.backfill && '--backfill' || inputs.redo && '--redo' || '' }}
       - name: 換上新資料（單一提交，不累積歷史）
         if: steps.up.outputs.changed == 'true'
         run: |
