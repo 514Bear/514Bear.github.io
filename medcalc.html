@@ -1707,7 +1707,7 @@ $('mform').addEventListener('submit',async e=>{e.preventDefault();const t=$('mt'
 if(!t){merr('先寫一點內容再送出。');$('mt').focus();return}if(m&&!/^\S+@\S+\.\S+$/.test(m)){merr('email 好像打錯了，請再看一下。不想留也可以空著。');$('mf').focus();return}
 if(!MKEY){merr('這是預覽版，還沒接上信箱，所以不會真的寄出。');return}
 merr('');go.disabled=true;go.textContent='寄送中…';const c=new AbortController(),k=setTimeout(()=>c.abort(),20000);let ok=false,w='沒有送出去。內容還留著，請過一下再試。';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:MKEY,subject:'腎臟科計算機：有人寫信給你',from_name:'腎臟科計算機',...(m?{email:m}:{}),message:t,botcheck:$('mbot').checked}),signal:c.signal});
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:MKEY,subject:'腎臟科計算機：有人寫信給你',from_name:'腎臟科計算機',...(m?{email:m}:{}),message:t,...($('mbot').checked?{botcheck:true}:{})}),signal:c.signal});
 const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;if(r.status===429)w='現在寄信的人太多。內容還留著，請過一下再試。'}catch(x){}
 clearTimeout(k);go.disabled=false;go.textContent='送出';if(!ok){merr(w);return}
 $('mt').value='';$('mform').hidden=true;$('mok').hidden=false;$('mokt').focus()});
