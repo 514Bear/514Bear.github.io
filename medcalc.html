@@ -192,8 +192,14 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 #mini{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--gold);color:#2a1030;border:0;width:100%;min-height:52px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
 #mini span{font-size:13.5px;font-weight:700;line-height:1.25}#mini b{font:700 21px/1.15 Barlow,"Noto Sans TC",sans-serif;text-align:right}
 @media(min-width:900px){.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}#out{margin-top:0;position:sticky;top:76px}#mini{display:none!important}.bar h1{font-size:23px}}
+/* 首頁流程：四組色塊 */
+#flh{white-space:nowrap}.blk{display:grid;gap:12px}
+.gp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px 10px;border-radius:14px;background:light-dark(var(--d),#2a1528)}
+.gp h3{grid-column:1/-1;margin:0;padding-left:4px;font-size:15px;line-height:1.3;font-weight:800;color:light-dark(#2a1030,var(--n))}
+.gp a{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:7px 4px;border-radius:10px;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;word-break:keep-all;color:#2a1030;background:light-dark(#fff,var(--n))}.gp a.h{grid-column:span 3}
+.gp1{--d:#fbdce9;--n:#efbdd2}.gp2{--d:#e6dcf4;--n:#cfc0e9}.gp3{--d:#fbeab0;--n:#ead48c}.gp4{--d:#d9ece2;--n:#b8d9c7}
 /* 寫信給我 */
-.wr{display:block;width:100%;margin-top:26px;padding:10px 14px;border:0;border-radius:10px;background:var(--pas);color:#fff;font-weight:700;line-height:1.45;text-align:center;min-height:48px}
+.wr{display:block;width:100%;margin-top:26px;padding:10px 6px;border:0;border-radius:10px;background:var(--pas);color:#fff;font-weight:700;line-height:1.45;text-align:center;min-height:48px}
 .wr span{display:inline-block}
 #mail{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);overflow:auto}
 #mail::backdrop{background:rgb(42 16 48/.55)}
@@ -289,7 +295,9 @@ altu:n('ALT 正常上限','U/L',15,80,40),alp:n('ALP','U/L',10,8000,180),alpu:n(
 aldo:n('Aldosterone','',.5,5000,22),aldu:s('Aldosterone 單位',[['ng','ng/dL'],['pg','pg/mL'],['pm','pmol/L']],'ng',{def:'ng',fw:1}),asy:s('檢驗方法',[['ia','免疫法'],['lc','LC-MS/MS']],'ia',{def:'ia',fw:1}),
 ren:n('Renin','',.01,1000,.3),renu:s('Renin 單位',[['pra','PRA ng/mL/h'],['mu','DRC mU/L'],['ngl','DRC ng/L']],'pra',{def:'pra',fw:1}),pst:s('抽血姿勢',[['sup','清晨仰臥'],['up','起身活動後（站或坐）']],'up',{fw:1}),
 ret:n('網狀紅血球','%',0,40,1.8),mcvf:n('MCV','fL',40,150,84),rbc:n('紅血球','×10⁶/µL',.5,9,4.1),fer:n('Ferritin','ng/mL',2,5000,130),fe:n('Iron','µg/dL',5,300,48),tibc:n('TIBC','µg/dL',80,600,240),
-ptt:n('aPTT','秒',15,250,58),pttu:n('aPTT 正常上限','秒',25,60,38)
+ptt:n('aPTT','秒',15,250,58),pttu:n('aPTT 正常上限','秒',25,60,38),
+rbch:n('尿 RBC','/HPF',0,200,8),pky:n('抽菸','包年',0,150,0),c3:n('C3','mg/dL',5,250,70),c4:n('C4','mg/dL',1,100,18),cops:n('刺激後 copeptin','pmol/L',.5,100,3),
+ufl:n('要脫的水','L',0,8,3.2),hdh:n('透析時間','小時',1,10,4),bkv:n('BK 病毒量','copies/mL',0,1e9,2500)
 };
 const opt=(k,o={})=>({k,opt:1,...o}),G=g=>({g});
 
@@ -300,6 +308,71 @@ const CATS=[
 
 const C=[];
 /* ---------- 腎功能與 CKD ---------- */
+/* 血尿 */
+const hemR=v=>{const h=[],m=[],l=[],F=v.sex==='F',M=v.sex==='M';let n=0;
+if(has(v.age)&&(F||M)){n++;if(M&&v.age>=60)h.push('男性 ≥60 歲');else if(M?v.age>=40:v.age>=60)m.push(M?'男性 40–59 歲':'女性 ≥60 歲')}
+if(has(v.pky)){n++;if(v.pky>30)h.push('抽菸 >30 包年');else if(v.pky>=10)m.push('抽菸 10–30 包年')}
+if(has(v.rbch)){n++;if(v.rbch>25)h.push('RBC >25/HPF');else if(v.rbch>10)m.push('RBC 11–25/HPF')}
+return{h,m,all:n===3}};
+C.push({id:'dxhem',cat:'gfr',n:'血尿診斷流程',short:'血尿',d:'一題一題問，最後列出可能診斷與下一步',kw:'hematuria flow chart algorithm 流程圖 鑑別診斷 microhematuria rbc hpf 紅血球 膀胱癌 膀胱鏡 cystoscopy 變形紅血球 dysmorphic acanthocyte 試紙潛血 occult blood alport iga',i:[],start:'em',
+tree:{
+em:{t:'急的狀況',q:'現在有急的狀況嗎？',h:'先看有沒有血塊塞住，或正在惡化的腎炎。',a:[['血塊塞住尿不出來，或血壓往下掉','E_clo'],['Cr 幾天到幾週內一直上升，或咳血','E_rpg'],['都沒有','real']]},
+real:{t:'是不是真的血尿',q:'顯微鏡下看得到紅血球嗎？',h:'≥3 RBC/HPF 才算血尿。試紙陽性不能當診斷，要看尿沉渣。',f:['rbch'],pick:v=>v.rbch>=3?0:-1,a:[['有，≥3 RBC/HPF，或肉眼就看得到血','ben'],['試紙陽性，但紅血球 <3/HPF','E_pig'],['尿是紅的，但試紙陰性','E_red']]},
+ben:{t:'會自己好的原因',q:'有暫時性的原因嗎？',h:'找到原因也要在處理完之後再驗一次尿。',a:[['泌尿道感染','E_uti'],['月經、劇烈運動、剛導尿或性行為','E_tra'],['像絞痛的腰痛，或以前有結石','E_sto'],['在吃抗凝血劑或抗血小板藥','glo','吃抗凝血劑不能解釋血尿，還是要照常檢查。INR 太高又合併 Cr 上升，要想到抗凝血劑相關腎病變。','提醒'],['都沒有','glo']]},
+glo:{t:'從腎絲球來的嗎',q:'有腎絲球出血的線索嗎？',h:'Acanthocyte（有小泡泡的變形紅血球）≥5% 時特異性約 98%，但敏感度只有一半，沒看到不能排除。',a:[['紅血球管型、acanthocyte ≥5%、明顯蛋白尿，或 Cr 上升','pro'],['沒有，或還沒看','vis']]},
+pro:{t:'蛋白尿',q:'UPCR 多少？',h:'腎絲球性血尿加上蛋白尿，才容易一路惡化。',f:['upcr'],pick:v=>has(v.upcr)?(v.upcr>=500?0:1):-1,a:[['≥500 mg/g，或 Cr 上升、血壓變高','E_gnp'],['<500 mg/g，而且 Cr 正常','fam']]},
+fam:{t:'家族史',q:'家人也有血尿、洗腎，或年輕就聽力變差嗎？',h:'問爸媽、兄弟姊妹和舅舅。',a:[['有','E_alp'],['沒有','E_iso']]},
+vis:{t:'肉眼血尿',q:'曾經看得到血嗎？',h:'看得到的血尿，就算只有一次、已經好了，也算高風險。',a:[['有','E_hi'],['沒有，只有顯微鏡看得到','risk']]},
+risk:{t:'泌尿道癌的風險',q:'屬於哪一級風險？',h:'AUA/SUFU 2025，有一項符合就算那一級。另外要問：家人有泌尿道癌、接觸苯或芳香胺、用過 cyclophosphamide、骨盆腔放療、長期放導尿管、一直頻尿急尿。有任何一項，至少算中風險。台灣還要問含馬兜鈴酸的中藥。',f:['sex','age','pky','rbch'],say:v=>{const r=hemR(v);return r.h.length?'高風險：'+r.h.join('、'):r.m.length?'至少中風險：'+r.m.join('、'):r.all?'年齡、抽菸、紅血球都在低風險':''},pick:v=>{const r=hemR(v);return r.h.length?0:!r.all?-1:r.m.length?1:2},a:[['高風險','E_hi'],['中風險','E_mid'],['低風險，也沒有其他危險因子','E_low']]}
+},
+end:{
+E_clo:{dx:[['膀胱血塊阻塞','膀胱腫瘤、放射性膀胱炎，或剛做過手術。'],['腎切片後出血或動靜脈廔管','']],nx:['放三叉導尿管，把血塊沖出來。','驗 Hb、PT、aPTT，備血，停抗凝血劑。','找泌尿科。切片後出血：做 CT 血管攝影，準備栓塞。'],go:['dxpt']},
+E_rpg:{dx:[['急速進行性腎絲球腎炎','血尿、蛋白尿加 Cr 上升，當天就要處理。'],['血尿本身造成的 AKI','IgA 腎病變或抗凝血劑過量，紅血球塞住腎小管。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3、C4。','找腎臟科安排切片。'],go:['dxgn','dxaki']},
+E_pig:{dx:[['肌紅蛋白尿（橫紋肌溶解）','CK 很高，血清顏色正常。'],['血紅素尿（血管內溶血）','血清變紅，LDH 高、haptoglobin 低。'],['紅血球在尿裡破掉','尿太稀，或放太久才驗。']],nx:['驗 CK、LDH、haptoglobin、Cr、K。','重留一次新鮮的尿，盡快看沉渣。'],go:['mcmahon','dxane','dxaki']},
+E_red:{dx:[['食物或藥染色','甜菜根、紅心火龍果、rifampin、phenazopyridine、senna。'],['Porphyria','尿放著會變深，合併肚子痛。']],nx:['問最近吃的東西和藥，停掉再看。','合併肚子痛或神經症狀：驗尿 porphobilinogen，要避光。'],go:[]},
+E_uti:{dx:[['泌尿道感染',''],['泌尿道結核','無菌性膿尿，一直治不好。']],nx:['留尿液培養再治療。','治療完再驗一次尿，血尿還在就照常往下查。'],go:['abx']},
+E_tra:{dx:[['暫時性血尿','']],nx:['月經結束，或休息幾天後再驗一次。','還有 ≥3 RBC/HPF，就當真的血尿往下查。'],go:[]},
+E_sto:{dx:[['泌尿道結石',''],['腎梗塞','心房顫動的人突然腰痛，LDH 很高。'],['血塊造成的絞痛','上泌尿道腫瘤。']],nx:['做不打顯影劑的 CT；孕婦與年輕人先做超音波。','發燒、只有一顆腎或尿不出來：當天引流。','反覆結石：驗 Ca、PTH、尿酸與 24 小時尿。'],go:['dxhighca']},
+E_gnp:{dx:[['腎絲球腎炎','IgA 腎病變最常見。'],['狼瘡、血管炎或感染相關腎炎','']],nx:['驗 ANA、C3、C4、ANCA、anti-GBM、B 型與 C 型肝炎、SPEP。','像 IgA 腎病變而且蛋白尿每天 ≥0.5 g：KDIGO 2025 建議考慮切片。','先用 RASi 控制血壓和蛋白尿。'],go:['dxgn','dxprot']},
+E_alp:{dx:[['Alport 相關腎病變','COL4A3、COL4A4、COL4A5 基因。以前叫「薄基底膜病」的，現在很多歸在這裡，不一定是良性。'],['多囊腎','超音波就看得到。'],['家族性 IgA 腎病變','']],nx:['做超音波、聽力和眼睛檢查。','送基因檢查，可能就不用切片。','每年追 UACR、血壓、eGFR；有蛋白尿就用 RASi。'],go:['mayo','dxprot']},
+E_iso:{dx:[['IgA 腎病變（輕的）','感冒當下或隔天變明顯。'],['薄基底膜或 Alport 帶因','不一定問得到家族史。'],['胡桃鉗現象','瘦的年輕人，左邊腰痛。']],nx:['現在通常不用切片，每 6–12 個月追 UPCR、Cr、血壓。','UPCR 到 500 mg/g、Cr 上升或血壓變高，就考慮切片。','腎絲球性血尿的人也可能有腫瘤，泌尿道的風險分級照做。'],go:['dxprot']},
+E_hi:{dx:[['泌尿道癌要先排除','膀胱癌、腎細胞癌、腎盂或輸尿管癌。'],['攝護腺肥大、結石或放射性膀胱炎','']],nx:['膀胱鏡加 CT 尿路攝影。','不能打顯影劑：MR 尿路攝影，或逆行性腎盂攝影加不打顯影劑的影像。','透析、腎移植或用過馬兜鈴酸中藥的人，上泌尿道癌特別多，只做膀胱鏡不夠。','都正常：和病人討論要不要 12 個月內再驗一次尿。'],go:[]},
+E_mid:{dx:[['泌尿道癌中風險','風險約 0.2–3.1%。']],nx:['膀胱鏡加腎臟與膀胱超音波。','不想做膀胱鏡：可以先驗尿液細胞學或腫瘤標記，超音波還是要做。陰性就 12 個月內再驗尿，還有血尿就做膀胱鏡。'],go:[]},
+E_low:{dx:[['泌尿道癌低風險','風險約 0–0.4%。']],nx:['6 個月內再驗一次尿，不用馬上做膀胱鏡或影像。','還有血尿：升為中或高風險，照新的分級檢查。','後來出現蛋白尿或 Cr 上升，回頭找腎絲球的原因。'],go:['dxprot']}
+},
+f:'順序：急的 → 真的血尿嗎 → 會好的原因 → 腎絲球還是泌尿道 → 泌尿道癌風險分級（AUA/SUFU 2025）。包年 = 每天幾包 × 抽幾年。',
+r:['Barocas DA（AUA/SUFU 2025）, J Urol 2025;213:547 doi:10.1097/JU.0000000000004490','Köhler H（acanthocyte）, Kidney Int 1991;40:115 doi:10.1038/ki.1991.188','KDIGO 2025 IgA 腎病變指引, Kidney Int 2025;108:S1 doi:10.1016/j.kint.2025.04.004','Puapatanakul P（Alport）, Curr Opin Nephrol Hypertens 2024;33:283 doi:10.1097/MNH.0000000000000983']});
+
+/* 蛋白尿 */
+C.push({id:'dxprot',cat:'gfr',n:'蛋白尿診斷流程',short:'蛋白尿',d:'一題一題問，最後列出可能診斷與下一步',kw:'proteinuria albuminuria flow chart algorithm 流程圖 鑑別診斷 nephrotic syndrome 腎病症候群 upcr uacr 泡泡尿 膜性腎病變 membranous pla2r fsgs mcd 微小變化 糖尿病腎病變 骨髓瘤 腎切片 biopsy 腎小管蛋白尿',i:[],start:'cf',
+tree:{
+cf:{t:'暫時還是持續',q:'有會讓蛋白尿暫時變多的狀況嗎？',h:'試紙主要抓白蛋白，尿太濃、太鹼或剛打過顯影劑會假陽性。先驗 UPCR 和 UACR，最好是早上第一泡尿。',a:[['發燒、劇烈運動、心衰竭發作、泌尿道感染或血糖很高','E_tran'],['懷孕','E_pre'],['都沒有','em']]},
+em:{t:'急的狀況',q:'Cr 一直上升，或合併血尿嗎？',h:'兩個都有就當腎炎處理。',a:[['Cr 幾天到幾週內上升，或有紅血球管型','E_rpg'],['沒有','typ']]},
+typ:{t:'漏的是哪一種蛋白',q:'大部分是白蛋白嗎？',h:'UACR ÷ UPCR <0.4，多半不是腎絲球來的。這個切點對腎小管間質疾病的敏感度 88%、特異性 99%（和切片比）。',f:['uacr','upcr'],say:v=>has(v.uacr,v.upcr)&&v.upcr>0?`UACR ÷ UPCR = ${fx(v.uacr/v.upcr,3)}`:'',pick:v=>has(v.uacr,v.upcr)&&v.upcr>0?(r9(v.uacr/v.upcr)<.4?0:1):-1,a:[['不是，UACR/UPCR <0.4','low'],['是，≥0.4','qty']]},
+low:{t:'不是白蛋白',q:'是溢出來的，還是腎小管沒收回去？',h:'驗血清 free light chain、SPEP 和免疫固定。CKD 病人的 κ/λ 正常範圍比較寬（0.37–3.1）。',a:[['有單株球蛋白，或 κ/λ 比值異常','E_mye'],['CK 很高，或正在溶血','E_ovf'],['都沒有','E_tub']]},
+qty:{t:'蛋白尿的量',q:'UPCR 多少？',h:'UPCR 1,000 mg/g 大約等於每天 1 g。',f:['upcr'],pick:v=>has(v.upcr)?(v.upcr>=3500?0:v.upcr>=500?1:2):-1,a:[['≥3,500 mg/g','neph'],['500–3,500 mg/g','sub'],['<500 mg/g','E_low']]},
+neph:{t:'腎病範圍的蛋白尿',q:'哪一個最像？',h:'先驗 anti-PLA2R、ANA、C3、C4、B 型與 C 型肝炎、SPEP、free light chain。',a:[['Anti-PLA2R 陽性','E_mn'],['單株球蛋白，合併舌頭大、心臟肥厚或站起來頭暈','E_al'],['糖尿病很多年，有視網膜病變，蛋白尿慢慢變多','E_dkd'],['胖、只有一顆腎或早產，albumin 正常也不腫','E_obe'],['都不像，或突然腫起來','E_ns']]},
+sub:{t:'中等量的蛋白尿',q:'同時有什麼？',h:'選最明顯的一個。',a:[['血尿','E_gn'],['糖尿病很多年，有視網膜病變','E_dkd'],['Anti-PLA2R 陽性','E_mn'],['胖，或高血壓很多年','E_obe'],['都沒有','E_unk']]}
+},
+end:{
+E_tran:{dx:[['暫時性蛋白尿',''],['站著才有的蛋白尿','多半是年輕人，躺著留的尿正常。']],nx:['原因過後 1–2 週，再驗早上第一泡尿。','年輕人：睡前先排空，早上起床馬上留第一泡，正常就不用治療。','還有就往下查。'],go:[]},
+E_pre:{dx:[['子癇前症','20 週以後血壓 ≥140/90 加蛋白尿。沒有蛋白尿也可能是。'],['原本就有的腎臟病','20 週以前就有蛋白尿。']],nx:['今天驗血小板、AST、ALT、Cr，找產科。','停 ACEi、ARB、SGLT2i、MRA。','產後 3 個月蛋白尿還在，就照一般流程查。'],go:['dxlft']},
+E_rpg:{dx:[['急速進行性腎絲球腎炎',''],['TMA 或惡性高血壓','血小板低，血壓很高。']],nx:['當天送 ANCA、anti-GBM、ANA、C3、C4，看抹片。','找腎臟科安排切片。'],go:['dxgn','dxaki']},
+E_mye:{dx:[['多發性骨髓瘤','試紙蛋白陰性，UPCR 卻很高；合併貧血、高血鈣、腰痛。'],['輕鏈造成的 Fanconi 症候群','']],nx:['不要用 NSAID，盡量不要打顯影劑，補水。','驗血清 free light chain、Ca、Hb，今天找血液科。','合併 AKI 是急症，要盡快開始化療。'],go:['dxhighca','dxane','dxaki']},
+E_ovf:{dx:[['肌紅蛋白尿','CK 很高。'],['血紅素尿','LDH 高、haptoglobin 低。']],nx:['驗 CK、LDH、haptoglobin、K、Ca。','補液，追尿量。'],go:['mcmahon','dxaki','dxane']},
+E_tub:{dx:[['藥物傷到腎小管','Tenofovir DF、ifosfamide、cisplatin、aminoglycoside、鋰鹽、NSAID。'],['間質性腎炎','Sjögren、IgG4、sarcoidosis。'],['馬兜鈴酸或重金屬','']],nx:['驗 β2- 或 α1-microglobulin、尿糖、血磷、尿酸、HCO₃⁻，看有沒有 Fanconi 症候群。','停掉可疑的藥和中藥。','eGFR 一直掉就切片。'],go:['dxlowp','dxacid','ain']},
+E_mn:{dx:[['膜性腎病變',''],['次發的膜性腎病變','B 型肝炎、狼瘡、腫瘤、NSAID。']],nx:['腎病症候群加 anti-PLA2R 陽性，腎功能正常又沒有次發線索，可以不用切片。','查 B 型與 C 型肝炎、ANA，照年齡做癌症篩檢。','Albumin <2.5 g/dL（BCG 法）血栓風險高，評估預防性抗凝血劑。','先用 RASi，再看抗體、蛋白尿和 eGFR，決定要不要免疫抑制。'],go:['cyc','dxedema']},
+E_al:{dx:[['AL amyloidosis',''],['輕鏈或重鏈沉積病','']],nx:['驗 SPEP、血清和尿液免疫固定、free light chain。','先從脂肪或骨髓切片。腎切片前要驗 PT、aPTT。','驗 NT-proBNP、troponin，做心臟超音波，找血液科。'],go:['dxpt']},
+E_dkd:{dx:[['糖尿病腎病變',''],['糖尿病加上別的腎病','']],nx:['RASi 加 SGLT2i；第 2 型糖尿病、血鉀不高再加 finerenone，也可以用 GLP-1 RA。','有下面任何一項就考慮切片：沒有視網膜病變、蛋白尿突然變多、活動性尿沉渣、eGFR 掉很快、第 1 型糖尿病不到 5 年。'],go:['finer','ckd','kfre']},
+E_obe:{dx:[['腎元負擔太大造成的 FSGS','肥胖、單腎、早產。蛋白尿很多，albumin 卻多半正常。'],['高血壓性腎硬化','多半每天 <1 g。']],nx:['減重、控制血壓、RASi 加 SGLT2i。用類固醇沒有好處。','Albumin 往下掉，或蛋白尿突然變多，就切片。'],go:['ckd','dxhtn']},
+E_ns:{dx:[['微小變化病（MCD）','幾天內突然腫起來。'],['FSGS',''],['膜性腎病變','Anti-PLA2R 陰性也可能是。'],['狼瘡腎炎或 amyloidosis','']],nx:['驗 anti-PLA2R、ANA、C3、C4、B 型與 C 型肝炎、HIV、梅毒、SPEP、free light chain。','大人多半要切片才知道。','突然喘、腰痛或一隻腳腫：想到血栓。','限鹽、loop diuretic、RASi、statin。MCD 剛發作、血壓低時 RASi 先等等。'],go:['dxedema','dxdiur','steroid']},
+E_gn:{dx:[['腎絲球腎炎','IgA 腎病變最常見。'],['狼瘡腎炎','']],nx:['走腎炎抽血判讀。','蛋白尿每天 ≥0.5 g 一直在，就考慮切片。'],go:['dxgn','dxhem']},
+E_low:{dx:[['早期的糖尿病或高血壓腎病變',''],['心血管風險的警訊','']],nx:['UACR ≥30 mg/g 持續 3 個月以上，才算 CKD。','有糖尿病或高血壓：用 RASi。UACR ≥200 mg/g 或有心衰竭：加 SGLT2i。','每年至少追一次 UACR 和 eGFR。'],go:['ckd','kfre','pcr']},
+E_unk:{dx:[['早期的腎絲球疾病',''],['代謝或高血壓造成','']],nx:['驗 anti-PLA2R、ANA、C3、C4、B 型與 C 型肝炎、SPEP，做超音波。','RASi 加 SGLT2i，3 個月後重驗。','UPCR 一直 >1,000 mg/g，或 eGFR 往下掉：切片。'],go:['ckd','dxgn']}
+},
+f:'順序：暫時性嗎 → 急不急 → UACR ÷ UPCR 分腎絲球或非腎絲球 → 蛋白尿的量 → 病因。',
+r:['KDIGO 2021 腎絲球疾病指引, Kidney Int 2021;100(4S):S1 doi:10.1016/j.kint.2021.05.021','KDIGO 2024 CKD 指引, Kidney Int 2024;105(4S):S117 doi:10.1016/j.kint.2023.10.018','Smith ER（UACR/UPCR）, Nephrol Dial Transplant 2012;27:1534 doi:10.1093/ndt/gfr708','Bobart SA（anti-PLA2R）, Kidney Int 2019;95:429 doi:10.1016/j.kint.2018.10.021','KDIGO 2025 IgA 腎病變指引, Kidney Int 2025;108:S1 doi:10.1016/j.kint.2025.04.004']});
+
 C.push({id:'egfr',cat:'gfr',n:'eGFR 與 CrCl 全公式',d:'CKD-EPI 2021／2009、MDRD、cystatin C、Cockcroft-Gault、去標準化',kw:'gfr ccr clearance bsa 腎絲球過濾率 肌酸酐',
 i:['sex','age','scr',opt('cys',n('Cystatin C','mg/L',.3,8,1.6)),opt('wt'),opt('ht'),'gfrf'],
 c(v){const f=v.sex==='F',g=epi21(v.scr,v.age,f),st=gStage(g),r=[R('CKD-EPI 2009 Cr',fx(epi09(v.scr,v.age,f),0),'mL/min/1.73m²'),R('MDRD（IDMS 175）',fx(mdrd(v.scr,v.age,f),0),'mL/min/1.73m²')],m=[];
@@ -429,6 +502,36 @@ E_hya:{dx:[['早期的 Addison 病','Aldosterone 可以比 cortisol 先掉。'],
 f:'順序：用藥 → renin → aldosterone → 再用血鉀或血壓往下分。PRA 參考值（2.5–97.5 百分位）：清晨仰臥 0.32–1.84、直立兩小時 0.60–4.18 ng/mL/h，其他檢驗室請對自己的範圍。1 ng/dL = 10 pg/mL = 27.74 pmol/L；DRC 8.2 mU/L ≈ 5.2 ng/L。Aldosterone 5 與 10 ng/dL 是免疫法的切點。',
 r:['Adler GK（2025 PA 指引）, J Clin Endocrinol Metab 2025;110:2453 doi:10.1210/clinem/dgaf284','台灣醛固酮醫學會共識：J Formos Med Assoc 2021;120:121 doi:10.1016/j.jfma.2020.08.001','Mulatero P（低 renin 高血壓）, Vitam Horm 2026;130:217 doi:10.1016/bs.vh.2025.08.007','He X（遺傳性低 renin 高血壓）, Gland Surg 2020;9:150 doi:10.21037/gs.2019.11.20','Davis MR（posaconazole）, J Antimicrob Chemother 2020;75:3688 doi:10.1093/jac/dkaa366','Takahashi K（甘草）, Arch Toxicol 2019;93:3111 doi:10.1007/s00204-019-02588-2','Oster JR（heparin）, Am J Med 1995;98:575 doi:10.1016/s0002-9343(99)80017-5','Bhalla V（腎血管疾病，AHA）, Hypertension 2022;79:e128 doi:10.1161/HYP.0000000000000217','Fabian B（reninoma）, Clin Endocrinol (Oxf) 2024;101:3 doi:10.1111/cen.15069','Blanchard A（Gitelman，KDIGO）, Kidney Int 2017;91:24 doi:10.1016/j.kint.2016.09.046','Bornstein SR（腎上腺功能不全）, J Clin Endocrinol Metab 2016;101:364 doi:10.1210/jc.2015-1710','Baxdrostat 美國仿單, FDA 2026']});
 
+/* 續發性高血壓 */
+C.push({id:'dxhtn',cat:'pa',n:'續發性高血壓流程',short:'續發性高血壓',d:'一題一題問，最後列出可能診斷與下一步',kw:'secondary resistant hypertension flow chart algorithm 流程圖 鑑別診斷 頑固型高血壓 難控制 高血壓急症 嗜鉻細胞瘤 pheochromocytoma metanephrine cushing 睡眠呼吸中止 osa 腎動脈狹窄 主動脈狹窄 coarctation 年輕高血壓',i:[],start:'em',
+tree:{
+em:{t:'是不是急症',q:'現在是高血壓急症嗎？',h:'血壓 >180/120 mmHg，加上新的器官傷害。只有血壓高、沒有器官傷害，不算急症，不要急著打針降。',a:[['是：胸痛、喘、神經症狀、AKI 或眼底出血','E_emg'],['不是','tru']]},
+tru:{t:'真的壓不下來嗎',q:'在家量也高，藥也有按時吃嗎？',h:'先確認袖帶大小、量血壓前有休息、鹽吃多少。',a:[['只有在診間高，或還沒在家量過','E_wht'],['常漏吃藥、鹽吃很多，或藥還沒加夠','E_adh'],['在家也高，也有按時吃藥','who']]},
+who:{t:'誰需要查',q:'有續發性高血壓的線索嗎？',h:'線索：40 歲以前發病、三種藥（含利尿劑）還壓不住、突然變嚴重、低血鉀、器官傷害比血壓該有的嚴重。',a:[['有','drug'],['都沒有','E_ess']]},
+drug:{t:'藥物與食物',q:'在吃會升高血壓的東西嗎？',h:'也要問成藥、減肥藥、中藥和健康食品。',a:[['NSAID、類固醇、避孕藥、鼻塞藥、CNI、ESA、VEGF 抑制劑、SNRI 或甘草','E_drug'],['都沒有','lab']]},
+lab:{t:'基本檢查',q:'抽血和驗尿有異常嗎？',h:'每個人都要有：Na、K、Cr、Ca、血糖、TSH、尿液、UACR。',f:['k'],pick:v=>v.k<3.5?0:-1,a:[['血鉀低，或有腎上腺腫瘤','E_pa'],['eGFR 低、蛋白尿或血尿','E_ren'],['血鈣高','E_hpt'],['都正常','sx']]},
+sx:{t:'症狀線索',q:'哪一個最像？',h:'有線索才查那一項，全部都驗會有很多假陽性。',a:[['打鼾、白天很睏、胖','E_osa'],['一陣一陣的頭痛、心悸、冒冷汗','E_ppg'],['用 RASi 後 Cr 上升超過 30%、反覆肺水腫，或兩顆腎大小差很多','E_ras'],['月亮臉、紫紋、容易瘀青、蹲下站不起來','E_cus'],['手的血壓比腳高，或腳的脈搏很弱','E_coa'],['怕熱怕冷、手抖或心跳不對','E_thy'],['都不像','E_pa2']]}
+},
+end:{
+E_emg:{dx:[['高血壓急症','腦、心、主動脈、腎或眼底受傷。'],['惡性高血壓或 TMA','血小板低、LDH 高。'],['嗜鉻細胞瘤或硬皮症腎危象','']],nx:['用針劑降壓，第一個小時不要降超過 25%，接下來 2–6 小時降到 160/100。','例外：主動脈剝離要在 1 小時內降到 SBP <120；缺血性中風照中風的標準。','驗 Cr、K、LDH、抹片、troponin、尿液，做 ECG、看眼底。','懷疑嗜鉻細胞瘤，不要單獨先用 β 阻斷劑。'],go:['drip','dxraa','plasmic']},
+E_wht:{dx:[['白袍高血壓','診間高，家裡正常。']],nx:['在家量 7 天，早晚各 2 次，第一天不算；或做 24 小時血壓。','家裡平均 ≥130/80（或照你用的指引）才算真的高。','家裡正常，還是每年追一次。'],go:[]},
+E_adh:{dx:[['假性頑固型高血壓','比真的頑固型更常見。']],nx:['改成一天一次的複方藥。','用 24 小時尿 Na 看鹽吃多少。','RASi、CCB 加長效利尿劑（chlorthalidone 或 indapamide）都用到夠，再談頑固型。','eGFR <30 時 chlorthalidone 還是有效。'],go:['salt']},
+E_ess:{dx:[['本態性高血壓',''],['PA 還是可以篩一次','2025 年 Endocrine Society 建議所有高血壓病人都篩；AHA/ACC 建議頑固型、低血鉀、睡眠呼吸中止等人篩。']],nx:['驗一次 aldosterone 和 renin，不用先停藥。','限鹽、減重、少喝酒、運動。','以後突然變難控制，再回來走一次。'],go:['dxraa','salt']},
+E_drug:{dx:[['藥物或食物造成','']],nx:['能停就停，2–4 週後再量。','止痛改 acetaminophen，每天不要超過 3 g；避孕換成不含雌激素的方式。','CNI 造成的用 CCB；VEGF 抑制劑造成的先不要停藥，加降壓藥。','甘草會低血鉀，也會壓低 renin 和 aldosterone。'],go:['dxraa']},
+E_pa:{dx:[['原發性醛固酮症',''],['腎動脈狹窄、Cushing、甘草或 Liddle','也會低血鉀。']],nx:['驗 aldosterone 和 renin，先把血鉀補到正常。','走 Renin／Aldo 判讀流程。','有腎上腺腫瘤：另外驗 metanephrine 和 1 mg dexamethasone 抑制試驗。'],go:['dxraa','arr','dxlowk']},
+E_ren:{dx:[['腎實質性高血壓','CKD 是很常見的次發原因。'],['多囊腎或腎絲球腎炎',''],['腎動脈狹窄','']],nx:['做腎臟超音波，驗 UPCR 和尿沉渣。','RASi 為主，蛋白尿多就用到最大劑量。','水分太多是主因：限鹽，加利尿劑。'],go:['dxprot','dxhem','ckd']},
+E_hpt:{dx:[['原發性副甲狀腺亢進','高血壓不一定會因為開刀變好。'],['MEN2','合併嗜鉻細胞瘤。'],['Thiazide 讓血鈣偏高','']],nx:['驗 PTH，走高血鈣流程。','停 thiazide 再驗一次。'],go:['dxhighca']},
+E_osa:{dx:[['睡眠呼吸中止','頑固型高血壓的人很多都有。']],nx:['做睡眠檢查。','CPAP 降血壓的幅度不大，降壓藥還是要用。','這些人 PA 也多，順便篩。'],go:['dxraa','body']},
+E_ppg:{dx:[['嗜鉻細胞瘤或副神經節瘤',''],['恐慌發作、停 clonidine 反彈','']],nx:['躺 20–30 分鐘後抽血漿 free metanephrine，或驗 24 小時尿 fractionated metanephrine。','高出上限好幾倍才很像；只高一點，先停 TCA、SNRI 等干擾藥再驗。透析病人容易偏高。','陽性再做腹部 CT 或 MRI。','開刀前先用 α 阻斷劑 7–14 天，再加 β 阻斷劑，順序不能反。','確診的人都建議討論基因檢查。'],go:[]},
+E_ras:{dx:[['腎動脈狹窄','動脈硬化最常見；年輕女性想 FMD。']],nx:['先做腎動脈 Doppler，再用 CTA 或 MRA 看解剖。','先用藥：RASi（追 Cr 和 K）、statin、戒菸。','反覆肺水腫、血壓壓不下來或腎功能一直掉，再討論支架。FMD 做氣球擴張。'],go:['dip','dxaki']},
+E_cus:{dx:[['Cushing 症候群',''],['吃類固醇或含類固醇的中藥','先問這個。']],nx:['驗 1 mg dexamethasone 抑制試驗、24 小時尿 cortisol 或深夜唾液 cortisol，至少兩種。','陽性再驗 ACTH。'],go:['dxlowk']},
+E_coa:{dx:[['主動脈狹窄（coarctation）','年輕高血壓，手高腳低。'],['Takayasu 動脈炎','年輕女性，兩手血壓不同。'],['中主動脈症候群','']],nx:['兩手一腳都量血壓。','做心臟超音波，再用 CTA 或 MRA 看整條主動脈。','Coarctation 常合併二葉主動脈瓣。'],go:[]},
+E_thy:{dx:[['甲狀腺亢進','收縮壓高，脈壓差大。'],['甲狀腺低下','舒張壓高。']],nx:['驗 TSH、free T4。'],go:[]},
+E_pa2:{dx:[['還是先篩 PA','血鉀正常也很常見。'],['真正的頑固型高血壓','']],nx:['驗 aldosterone 和 renin。','第四種藥先選 spironolactone 25 mg，eGFR <45 或 K >4.5 要小心，1–2 週後追血鉀。','限鹽，評估睡眠與體重。','還是壓不住，討論腎神經阻斷。'],go:['dxraa','arr','salt']}
+},
+f:'順序：急症 → 真的壓不下來嗎 → 有沒有線索 → 藥物 → 基本檢查 → 症狀。頑固型：三種藥（含利尿劑）都用到夠，血壓還是沒達標。',
+r:['AHA/ACC 2025 高血壓指引, Hypertension 2025;82:e212 doi:10.1161/HYP.0000000000000249','McEvoy JW（ESC 2024）, Eur Heart J 2024;45:3912 doi:10.1093/eurheartj/ehae178','Wang TD（台灣 2022）, Acta Cardiol Sin 2022;38:225 doi:10.6515/ACS.202205_38(3).20220321A','Adler GK（PA）, J Clin Endocrinol Metab 2025;110:2453 doi:10.1210/clinem/dgaf284','Lenders JW（嗜鉻細胞瘤）, J Clin Endocrinol Metab 2014;99:1915 doi:10.1210/jc.2014-1498','Bhalla V（腎血管疾病，AHA）, Hypertension 2022;79:e128 doi:10.1161/HYP.0000000000000217']});
+
 C.push({id:'arr',cat:'pa',n:'ARR 篩檢判讀',d:'自動換單位，依 2025 Endocrine Society 切點',kw:'aldosterone renin ratio 醛固酮 原發性高醛固酮症 primary aldosteronism pra drc',
 i:[{k:'aldo',...n('Aldosterone','',.5,5000,22,{w:1})},{k:'aldu',...s('Aldosterone 單位',[['ng','ng/dL'],['pg','pg/mL'],['pm','pmol/L']],'ng',{def:'ng',w:1})},{k:'asy',...s('檢驗方法',[['ia','免疫法'],['lc','LC-MS/MS']],'ia',{def:'ia',w:1})},{k:'ren',...n('Renin','',.01,1000,.3,{w:1})},{k:'renu',...s('Renin 單位',[['pra','PRA ng/mL/h'],['mu','DRC mU/L'],['ngl','DRC ng/L']],'pra',{def:'pra',w:1})},opt('k'),{k:'bb',...s('使用 β 阻斷劑或中樞 α₂ 致效劑',YN,'n',{def:'n',w:1})}],
 c(v){const a=v.aldu==='pg'?v.aldo/10:v.aldu==='pm'?v.aldo/27.74:v.aldo,lc=v.asy==='lc',pra=v.renu==='pra',mu=v.renu==='ngl'?v.ren*8.2/5.2:v.ren,arr=pra?a/v.ren:a*27.74/mu,cut=pra?(lc?16:20):(lc?53:70),ac=lc?7.5:10,low=pra?v.ren<=1:mu<=8.2,m=[];
@@ -466,6 +569,38 @@ return{big:b,rows:r,msgs:[x*23/1000>2?['warn','超過 KDIGO 建議的 Na <2 g/�
 f:'Na 24h = 21.98 × [尿Na ÷ (尿Cr×10) × PRCr]^0.392；PRCr = −2.04×年齡 + 14.89×體重 + 16.14×身高 − 2244.45。鹽 g = Na mmol × 0.0585。',r:['Tanaka T, J Hum Hypertens 2002;16:97','KDIGO 2024 CKD Guideline']});
 
 /* ---------- 腎炎與 TMA ---------- */
+/* 腎炎抽血判讀 */
+C.push({id:'dxgn',cat:'gn',n:'腎炎抽血判讀流程',short:'腎炎判讀',d:'從抗體與補體一題一題問，最後列出可能診斷',kw:'glomerulonephritis gn rpgn flow chart algorithm 流程圖 鑑別診斷 腎炎 c3 c4 補體 complement anca mpo pr3 anti-gbm ana dsdna 狼瘡 lupus 血管炎 vasculitis iga 冷凝球蛋白 cryoglobulin c3 glomerulopathy 感染後腎炎 psgn',i:[],start:'st',
+tree:{
+st:{t:'進展多快',q:'Cr 上升得多快？',h:'血尿、蛋白尿加 Cr 上升，幾天就可能不可逆。先送急件，不要等報告全部回來才處理。',a:[['幾天到幾週內一直上升，或咳血','ab','今天就找腎臟科安排切片。臨床很像就先給脈衝類固醇，同時排除感染。'],['慢慢的，或 Cr 穩定','ab']]},
+ab:{t:'抗體',q:'哪一個抗體陽性？',h:'兩個以上陽性時，先選上面的。',a:[['Anti-GBM','E_gbm'],['ANCA（MPO 或 PR3）','anc'],['ANA 加 anti-dsDNA','E_ln'],['都陰性，或還在等','com']]},
+anc:{t:'ANCA 陽性的其他原因',q:'有感染或藥物的線索嗎？',h:'心內膜炎和藥物也會讓 ANCA 陽性，這時候給免疫抑制會更糟。',a:[['發燒、新的心雜音、血液培養陽性，或 C3 低','E_ie'],['用過 hydralazine、PTU、methimazole 或 cocaine','E_dia'],['都沒有','E_aav']]},
+com:{t:'補體',q:'C3 和 C4 有沒有低？',h:'這裡用常見的下限：C3 90、C4 10 mg/dL，請對自己醫院的範圍。',f:['c3','c4'],pick:v=>!has(v.c3,v.c4)?-1:v.c4<10?0:v.c3<90?1:2,a:[['C4 低（C3 常常也低）','l4'],['只有 C3 低','l3'],['都正常','nor']]},
+l4:{t:'C4 低',q:'哪一個最像？',h:'古典路徑被打開：免疫複合體、冷凝球蛋白。',a:[['紫斑、C 型肝炎、RF 很高或有單株球蛋白','E_cry'],['皮疹、關節痛、血球低，或年輕女性','E_ln'],['有人工瓣膜、心臟裝置或腦室分流管，一直發燒','E_ie'],['都不像','E_ic']]},
+l3:{t:'只有 C3 低',q:'哪一個最像？',h:'替代路徑被打開：感染後、C3 腎病變、TMA。',a:[['1–6 週前喉嚨痛或皮膚感染，或現在還有感染','E_ign'],['血小板低、有破碎紅血球','E_tma'],['剛做完心導管或主動脈手術，腳趾發紫','E_ath'],['C3 低超過 12 週，或都不像','E_c3g']]},
+nor:{t:'補體正常',q:'哪一個最像？',h:'抗體和補體都正常，還是可能有很嚴重的腎炎。',a:[['感冒當下就血尿，或紫斑合併肚子痛、關節痛','E_iga'],['蛋白尿很多，血尿不明顯','E_nep'],['有單株球蛋白，或 κ/λ 比值異常','E_mgr'],['家人也有，或聽力變差','E_alp'],['都不像','E_sn']]}
+},
+end:{
+E_gbm:{dx:[['Anti-GBM 病','四到六成的人合併肺出血。'],['Anti-GBM 加 ANCA 都陽性','約三分之一，會像血管炎一樣復發。']],nx:['高度懷疑就開始，不要等確診：血漿置換、cyclophosphamide、類固醇一起上。','一來就要透析、切片幾乎全是新月體，又沒有肺出血：腎臟多半救不回來，治療的好處要重新衡量。','有肺出血時，血漿置換的補充液要加血漿。','ANCA 也陽性的人要維持治療；單純 anti-GBM 通常不用。'],go:['tpe','cyc','steroid']},
+E_aav:{dx:[['ANCA 相關血管炎','PR3 多合併鼻竇和肺；MPO 比較多只有腎臟。']],nx:['臨床符合加 ANCA 陽性就可以開始治療，不要為了等切片拖延。','類固醇加 rituximab 或 cyclophosphamide；類固醇用 PEXIVAS 的減量版。Avacopan 可以取代一部分類固醇。','Cr >3.4 mg/dL、需要透析，或肺出血合併缺氧：可以考慮血漿置換。','治療前驗 B 型肝炎，用藥期間預防肺囊蟲。'],go:['pexivas','cyc','tpe']},
+E_ln:{dx:[['狼瘡腎炎','C3、C4 常一起低。'],['狼瘡加抗磷脂症候群的腎病變','aPTT 延長、血小板低。']],nx:['UPCR ≥500 mg/g、尿沉渣有活動性，或 eGFR 不明原因下降：切片分型。','每個人都用 hydroxychloroquine，每天約 5 mg/kg，eGFR <30 要減量。','第三、四型：類固醇加 MMF 或低劑量 cyclophosphamide，可以再加 belimumab 或 CNI。','驗抗磷脂抗體，追 anti-dsDNA 和 C3、C4。'],go:['cyc','steroid','dxpt']},
+E_ie:{dx:[['感染性心內膜炎造成的腎炎','C3 低，ANCA 也可能陽性，最容易誤診成血管炎。'],['分流管感染的腎炎','']],nx:['血液培養 3 套，做心臟超音波。','先治感染。感染沒控制前，不要給大劑量類固醇或 rituximab。','治療感染後腎功能還在變差，再討論切片。'],go:['abx','dxaki']},
+E_dia:{dx:[['藥物引起的 ANCA 血管炎','MPO 常常很高，也可能 PR3、anti-histone 一起陽性。'],['Levamisole（混在 cocaine 裡）','耳朵紫斑、白血球低。']],nx:['先停藥，有些人只停藥就會好。','腎臟已經受影響的，還是照血管炎治療。','以後不要再用同一個藥。'],go:['pexivas','cyc']},
+E_cry:{dx:[['冷凝球蛋白血症','C 型肝炎最常見，C4 特別低。'],['Sjögren 症候群或淋巴瘤','沒有 C 型肝炎時要找。']],nx:['冷凝球蛋白要用溫的管子，保持 37°C 送檢，不然會假陰性。','C 型肝炎：用直接抗病毒藥。','腎炎很嚴重：加 rituximab 和類固醇；很急再加血漿置換。'],go:['tpe','steroid']},
+E_ic:{dx:[['免疫複合體型 MPGN','B 型或 C 型肝炎、自體免疫、單株球蛋白。'],['狼瘡，抗體還沒出來',''],['遺傳性 C4 偏低','尿和 Cr 都正常時。']],nx:['驗 B 型與 C 型肝炎、RF、冷凝球蛋白、SPEP、free light chain。','有蛋白尿或 Cr 上升就切片。'],go:['dxprot']},
+E_ign:{dx:[['鏈球菌感染後腎炎','喉嚨痛後 1–2 週，皮膚感染後 2–6 週。'],['葡萄球菌相關腎炎','長輩、糖尿病人，感染還在就發病，切片看到 IgA。']],nx:['驗 ASO、anti-DNase B，找感染並治療。','小孩很典型可以不切片；大人多半要切片。','支持治療：限鹽、loop diuretic、控制血壓。','C3 要在 12 週內回到正常。還低就要切片，排除 C3 腎病變。'],go:['abx','dxaki']},
+E_tma:{dx:[['TMA：TTP、aHUS、惡性高血壓','aHUS 的 C3 可能低，也可能正常。']],nx:['今天看抹片，先抽 ADAMTS13。','PLASMIC 高分就先做血漿置換。','找血液科和腎臟科。'],go:['plasmic','dxane']},
+E_ath:{dx:[['膽固醇栓塞','幾天到幾週慢慢變差，eosinophil 可能高，C3 可能暫時低。']],nx:['看腳趾和眼底，必要時皮膚切片。','支持治療、statin，盡量不要再做血管處置。','抗凝血劑能停就停。'],go:['dxaki']},
+E_c3g:{dx:[['C3 腎病變（C3GN 或 DDD）','替代路徑控制不住。'],['感染後腎炎還沒好','不到 12 週時。'],['單株球蛋白造成','50 歲以上要想到。']],nx:['切片，免疫螢光以 C3 為主。','50 歲以上：驗 SPEP、免疫固定、free light chain。','驗 C3 nephritic factor、factor H、factor I 與補體基因。','RASi，中重度加 MMF 與類固醇。Iptacopan 與 pegcetacoplan 是新的補體抑制劑，要看院內與給付。'],go:['dxprot']},
+E_iga:{dx:[['IgA 腎病變','台灣最常見的原發性腎炎。'],['IgA 血管炎','紫斑、肚子痛、關節痛。大人比較容易傷到腎臟。']],nx:['只有切片能確診。血清 IgA 高不能當診斷，也不能用來排除。','蛋白尿每天 ≥0.5 g 就考慮切片。','目標是每天 <0.5 g，最好 <0.3 g。','RASi、SGLT2i 打底；還會惡化的人，再加針對 IgA 或減量版類固醇的治療。'],go:['dxhem','steroid']},
+E_nep:{dx:[['膜性腎病變、MCD、FSGS','補體正常，血尿不明顯。'],['糖尿病腎病變','']],nx:['驗 anti-PLA2R，走蛋白尿流程。'],go:['dxprot']},
+E_mgr:{dx:[['有腎臟意義的單株球蛋白病（MGRS）','還不到骨髓瘤也會傷腎。'],['PGNMID 或纖維性腎炎','']],nx:['切片，免疫螢光一定要染 κ、λ。','驗 SPEP、免疫固定、free light chain，找血液科做骨髓。'],go:['dxprot','dxhighca']},
+E_alp:{dx:[['Alport 相關腎病變','']],nx:['做聽力和眼睛檢查，送 COL4A3、COL4A4、COL4A5 基因。','家人也驗尿。'],go:['dxhem']},
+E_sn:{dx:[['ANCA 陰性的寡免疫腎炎','大約一成的病人抗體是陰性。'],['Fibrillary 腎炎','免疫染色 DNAJB9 陽性。'],['AIN、TMA 或惡性高血壓','也會有一點血尿和蛋白尿。']],nx:['抗體全部陰性不能排除腎炎。Cr 還在上升就切片。','重看尿沉渣、抹片，量血壓、看眼底。'],go:['dxaki','ain']}
+},
+f:'順序：進展多快 → anti-GBM、ANCA、ANA → C3 與 C4 → 臨床線索。C3、C4 下限各家不同，這裡用 90 與 10 mg/dL。',
+r:['KDIGO 2021 腎絲球疾病指引, Kidney Int 2021;100(4S):S1 doi:10.1016/j.kint.2021.05.021','KDIGO 2024 ANCA 指引, Kidney Int 2024;105(3S):S71 doi:10.1016/j.kint.2023.10.008','KDIGO 2024 狼瘡腎炎指引, Kidney Int 2024;105(1S):S1 doi:10.1016/j.kint.2023.09.002','KDIGO 2025 IgA 腎病變指引, Kidney Int 2025;108:S1 doi:10.1016/j.kint.2025.04.004','McAdoo SP（anti-GBM）, Clin J Am Soc Nephrol 2017;12:1162 doi:10.2215/CJN.01380217','VanDeVoorde RG（鏈球菌感染後腎炎）, Pediatr Rev 2015;36:3 doi:10.1542/pir.36-1-3']});
+
 C.push({id:'cyc',cat:'gn',n:'IV cyclophosphamide 與 rituximab 劑量',d:'依年齡、eGFR 減量，單次上限 1.2 g',kw:'endoxan anca vasculitis 血管炎 cyclops rtx',
 i:['wt','age','egfr',opt('ht')],
 c(v){let d=v.age<60?15:v.age<=70?12.5:10;if(v.egfr<=30)d-=2.5;const raw=d*v.wt,t=mn(raw,1200),r=[R('每公斤劑量',fx(d,1),'mg/kg')],m=[];if(raw>1200)m.push(['warn','超過單次上限 1.2 g，已以 1200 mg 計。']);
@@ -516,11 +651,11 @@ E_psa:{dx:[['Cr 分泌被藥物擋住，GFR 沒變','Trimethoprim、cimetidine�
 E_ckd:{dx:[['原本就有 CKD',''],['CKD 上面又加了一次 AKI','比平常高 1.5 倍，或 48 小時內上升 0.3 mg/dL 就算。']],nx:['找 3 個月以上的 Cr 與蛋白尿，做分期與風險。','符合 AKI 就回頭從阻塞那一題往下走。'],go:['ckd','kfre','slope']},
 E_obs:{dx:[['阻塞性腎病變','攝護腺、骨盆腔或後腹腔腫瘤、結石、血塊、神經性膀胱。'],['沒有水腎的阻塞','很早期、脫水，或輸尿管被腫瘤、纖維化包住時，超音波會看不到。']],nx:['膀胱脹先放導尿管；上段阻塞找泌尿科放雙 J 或經皮引流。','阻塞加發燒是急症，先引流。','解除後尿量會暴增：追 Na、K 與容積，不要追著尿量全補。'],go:['dxhighk','kegfr']},
 E_tma:{dx:[['血栓性微血管病變（TMA）','TTP、補體型 HUS、產志賀毒素大腸桿菌、藥物（gemcitabine、抗 VEGF、CNI）。'],['惡性高血壓','眼底出血或視乳突水腫，血液變化可以和 TMA 一樣。'],['硬皮症腎危象','皮膚變緊、最近加類固醇。用 ACEi，Cr 上升也不要停。'],['DIC、HELLP、嚴重 B12 缺乏','']],nx:['馬上看抹片有沒有破裂紅血球，驗 LDH、haptoglobin、PT／aPTT、C3／C4、B12。','先抽 ADAMTS13 再換血漿；很像 TTP 就不要等報告。','ADAMTS13 >10% 又不是大腸桿菌造成的，想補體型，討論 C5 抑制劑。'],go:['plasmic','tpe']},
-E_prs:{dx:[['ANCA 血管炎','年紀較大，鼻竇、肺或皮膚也有病灶。'],['Anti-GBM 病','進展最快，按天計算。'],['SLE',''],['不是血管炎的咳血','肺水腫、肺炎、肺栓塞。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4，請檢驗科趕件。','臨床很像就先給脈衝類固醇，不等切片；anti-GBM 同時血漿置換加 cyclophosphamide。','ANCA 病人肺出血合併缺氧、需要透析，或 Cr >3.4，可考慮血漿置換（KDIGO 2024）。'],go:['tpe','pexivas','cyc']},
+E_prs:{dx:[['ANCA 血管炎','年紀較大，鼻竇、肺或皮膚也有病灶。'],['Anti-GBM 病','進展最快，按天計算。'],['SLE',''],['不是血管炎的咳血','肺水腫、肺炎、肺栓塞。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4，請檢驗科趕件。','臨床很像就先給脈衝類固醇，不等切片；anti-GBM 同時血漿置換加 cyclophosphamide。','ANCA 病人肺出血合併缺氧、需要透析，或 Cr >3.4，可考慮血漿置換（KDIGO 2024）。'],go:['dxgn','tpe','pexivas','cyc']},
 E_mye:{dx:[['骨髓瘤腎病變（輕鏈圓柱腎病變）','試紙主要驗 albumin，驗不到輕鏈。'],['高血鈣造成的 AKI','脫水加上腎血管收縮。'],['腫瘤的其他原因','阻塞、腫瘤溶解、化療藥。']],nx:['今天就送血清 free light chain、SPEP 與免疫固定電泳。','補液、停 NSAID、處理高血鈣。','聯絡血液科，越早把輕鏈降下來，腎臟越有機會恢復。'],go:['dxhighca','pcr']},
 E_vas:{dx:[['膽固醇栓塞','血管內操作後幾天到幾週，階梯式惡化；網狀斑、嗜酸性球高、補體低。'],['腎梗塞','心房顫動、突然腰痛、LDH 很高。'],['顯影劑相關 AKI','多半 48–72 小時內上升，一兩週內恢復。'],['腎動脈狹窄或主動脈剝離','突然無尿、血壓高，或用 RASi 後惡化。'],['腎靜脈栓塞','腎病症候群加腰痛、血尿。']],nx:['先做腎臟都卜勒。懷疑剝離或梗塞，該做 CTA 就做，不要因為 Cr 高延誤。','腎梗塞：找心臟來源，評估抗凝。','膽固醇栓塞：避免再做血管內操作，用 statin，以支持治療為主。'],go:['mehran','dip']},
-E_ign:{dx:[['感染相關腎絲球腎炎','長輩與糖尿病人常是金黃色葡萄球菌，感染還在就發病。'],['感染性心內膜炎','C3 低，ANCA 也可能陽性，別當成血管炎。'],['冷凝球蛋白血症','C 型肝炎、紫斑、C4 很低。']],nx:['血液培養、心臟超音波、C3／C4、ANCA、B 型與 C 型肝炎。','先治感染；感染沒控制前，不要給大劑量類固醇。'],go:['abx']},
-E_gn:{dx:[['急速進行性腎絲球腎炎（RPGN）','血尿加蛋白尿加 Cr 上升，先當這個處理：ANCA、anti-GBM、狼瘡腎炎。'],['IgA 腎病變或 IgA 血管炎','感冒當下就血尿；肉眼血尿本身也會造成 AKI。'],['抗凝血藥相關腎病變','Warfarin 或 DOAC 過量，加上血尿。'],['AIN、TMA 或腎梗塞','也會有血尿。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4、B 型與 C 型肝炎、SPEP、血液培養。','Cr 還在上升就儘快切片；臨床很像時先給脈衝類固醇。','給免疫抑制前先排除感染。'],go:['pexivas','cyc','steroid']},
+E_ign:{dx:[['感染相關腎絲球腎炎','長輩與糖尿病人常是金黃色葡萄球菌，感染還在就發病。'],['感染性心內膜炎','C3 低，ANCA 也可能陽性，別當成血管炎。'],['冷凝球蛋白血症','C 型肝炎、紫斑、C4 很低。']],nx:['血液培養、心臟超音波、C3／C4、ANCA、B 型與 C 型肝炎。','先治感染；感染沒控制前，不要給大劑量類固醇。'],go:['dxgn','abx']},
+E_gn:{dx:[['急速進行性腎絲球腎炎（RPGN）','血尿加蛋白尿加 Cr 上升，先當這個處理：ANCA、anti-GBM、狼瘡腎炎。'],['IgA 腎病變或 IgA 血管炎','感冒當下就血尿；肉眼血尿本身也會造成 AKI。'],['抗凝血藥相關腎病變','Warfarin 或 DOAC 過量，加上血尿。'],['AIN、TMA 或腎梗塞','也會有血尿。']],nx:['當天送 ANCA、anti-GBM、ANA、anti-dsDNA、C3／C4、B 型與 C 型肝炎、SPEP、血液培養。','Cr 還在上升就儘快切片；臨床很像時先給脈衝類固醇。','給免疫抑制前先排除感染。'],go:['dxgn','pexivas','cyc','steroid']},
 E_ati:{dx:[['急性腎小管損傷（ATI／ATN）','敗血症、低血壓、缺血，常和腎毒性藥物疊在一起。'],['容積或血壓還沒補足','仍有出血或低血壓時先排除。'],['皮質壞死','休克或產科大出血後，無尿好幾天。']],nx:['重症病人 MAP 維持 65 以上，輸液用平衡晶體；補夠就停，過多的水會拖累恢復。','停腎毒性藥，抗生素照當下腎功能調劑量。','第 1–2 期又不缺水時，可做 furosemide stress test 估會不會惡化。','兩三週沒恢復，或出現血尿、蛋白尿，考慮切片。'],go:['fst','kegfr','abx','crrt']},
 E_tox:{dx:[['腎毒性腎小管損傷','Aminoglycoside、colistin、amphotericin B 多在用藥幾天後；vancomycin 看濃度。'],['顯影劑相關 AKI','先排除其他原因，再歸給顯影劑。'],['Cisplatin','常合併低血鎂。'],['含馬兜鈴酸的中草藥','貧血、尿糖，蛋白尿不多，常留下 CKD。']],nx:['停藥或換藥；非用不可就依濃度調整。','補 Mg 與 K；驗血磷與尿糖，看有沒有 Fanconi。'],go:['abx','cisaki','mehran','fe']},
 E_rha:{dx:[['橫紋肌溶解','壓傷、抽搐、中暑、久躺、statin、低血鉀或低血磷。'],['腔室症候群','肢體腫脹、劇痛、摸起來很硬。']],nx:['早期大量等張輸液，目標尿量約 200 mL/h；尿不出來或鬱血就停。','每 6–12 小時追 K、P、Ca、CK。低血鈣沒有症狀不補，恢復期會反彈成高血鈣。','肢體很緊就找骨科或外科量腔室壓力。'],go:['mcmahon','dxhighk']},
@@ -598,6 +733,39 @@ c(v){const t=(v.age>80?3:v.age>70?2.5:v.age>50?1.5:0)+(v.sex==='F'?1:0)+(v.scr>2
 if(v.ca<7.5)m.push(['warn','低血鈣沒有症狀或心電圖變化就先不補，恢復期會反彈成高血鈣。']);m.push(['info','用入院第一組數值。原本就有 CKD 的病人，Cr 和 P 那幾分可能不是這次造成的。']);
 return{big:[{l:'McMahon 分數',v:h1(t),u:'分',n:['低風險（<5）','中間（5–10）','高風險（>10）'][g]}],rows:g===1?[]:[R('需要透析或院內死亡',g?'59–61':'2–3','%',g?'bad':'ok','推導與驗證兩組')],msgs:m}},
 f:'年齡 51–70／71–80／>80：1.5／2.5／3；女性 1；Cr 1.4–2.2／>2.2：1.5／3；Ca <7.5：2；CPK >40,000：2；原因 3；P 4.0–5.4／>5.4：1.5／3；HCO₃ <19：2。適用 CPK >5,000 的住院病人。',r:['McMahon GM, JAMA Intern Med 2013;173:1821 doi:10.1001/jamainternmed.2013.9774']});
+
+/* 移植腎 Cr 上升 */
+C.push({id:'dxtx',cat:'aki',n:'移植腎 Cr 上升流程',short:'移植腎 Cr 高',d:'一題一題問，最後列出可能診斷與下一步',kw:'kidney transplant allograft dysfunction rejection flow chart algorithm 流程圖 鑑別診斷 腎移植 換腎 排斥 tacrolimus cni 毒性 bk virus polyomavirus dsa amr tcmr dgf trans renal artery stenosis',i:[],start:'em',
+tree:{
+em:{t:'急的狀況',q:'現在有急的狀況嗎？',h:'Cr 比平常高 20–25% 以上就要查。移植腎沒有神經，塞住也不太會痛。',f:['scr','scr0'],say:v=>has(v.scr,v.scr0)?`比基準高 ${fx(100*(v.scr/v.scr0-1),0)}%`:'',a:[['突然沒尿，或移植腎很痛很腫','E_vas'],['發燒、小便痛，或移植腎壓痛','E_inf'],['都沒有','us']]},
+us:{t:'超音波',q:'移植腎超音波加 Doppler 看到什麼？',h:'第一個檢查就做這個，今天做。',a:[['水腎、積液，或餘尿很多','E_obs'],['移植腎動脈流速很快，血壓也變難控制','E_tra'],['正常','pre']]},
+pre:{t:'水分與用藥',q:'有脫水，或剛加新藥嗎？',h:'先把簡單的處理掉，但不要因此拖過 1 週才切片。',a:[['拉肚子、吃不下或利尿劑太多','E_dry','拉肚子時 tacrolimus 濃度常常反而變高，一起驗。','提醒'],['剛加 RASi、SGLT2i、NSAID 或 TMP-SMX','E_med'],['都沒有','cni']]},
+cni:{t:'CNI 濃度',q:'Tacrolimus 或 cyclosporine 濃度如何？',h:'要抽吃藥前的谷值。Azole、clarithromycin、diltiazem、葡萄柚會讓濃度變高；rifampin、phenytoin、聖約翰草會讓它變低。Paxlovid 會讓 tacrolimus 飆高。',a:[['太高','E_cni'],['太低，或漏吃藥','E_low'],['在目標內','tim']]},
+tim:{t:'移植多久了',q:'移植多久了？',h:'越早越要想手術和排斥，越晚越要想慢性抗體排斥、CNI 和原本的病復發。',a:[['1 週內','E_dgf'],['1 週到 1 年','bk'],['超過 1 年','late']]},
+bk:{t:'BK 病毒',q:'血液 BK 病毒量多少？',h:'2024 年共識：前 9 個月每個月驗，之後每 3 個月驗到滿 2 年。',f:['bkv'],pick:v=>has(v.bkv)?(v.bkv>10000?0:v.bkv<=1000?1:-1):-1,a:[['>10,000 copies/mL，或一直 >1,000','E_bk'],['沒有，或很低','imm']]},
+imm:{t:'免疫與腎絲球',q:'哪一個有異常？',h:'驗 DSA、UPCR、CBC、LDH。',a:[['有 DSA','E_amr'],['蛋白尿明顯變多','E_rec'],['血小板低、LDH 高','E_tma'],['都沒有','E_tcm']]},
+late:{t:'一年以後',q:'哪一個有異常？',h:'驗 DSA、UPCR、BK 病毒量，問有沒有按時吃藥。',a:[['有 DSA，或以前常漏吃藥','E_cam'],['蛋白尿明顯變多','E_rec'],['BK 病毒量高','E_bk'],['反覆泌尿道感染','E_inf'],['都沒有','E_chr']]}
+},
+end:{
+E_vas:{dx:[['移植腎動脈或靜脈栓塞','多半在 2 週內，救援時間只有幾個小時。'],['尿管阻塞或膀胱血塊',''],['嚴重排斥或腎臟破裂','']],nx:['馬上做 Doppler，通知移植外科。','沖洗導尿管。','靜脈栓塞會血尿、腎臟腫；動脈栓塞會突然完全沒尿。'],go:['dxhighk']},
+E_inf:{dx:[['移植腎腎盂腎炎',''],['病毒感染','CMV、BK、adenovirus。'],['排斥也會發燒和壓痛','感染治療後 Cr 沒回來就要想到。']],nx:['留尿液和血液培養，馬上給抗生素。','驗 CMV、BK 病毒量。','反覆感染：做排尿膀胱攝影看逆流，測餘尿。','嚴重敗血症先停 MMF，和移植科討論。'],go:['abx','sofa']},
+E_obs:{dx:[['輸尿管狹窄','多半在前幾個月；BK 病毒也會造成。'],['淋巴囊腫、血腫或漏尿壓住',''],['攝護腺肥大或神經性膀胱','移植後尿變多才出現。']],nx:['先放導尿管，Cr 有沒有掉下來。','抽積液驗 Cr：比血清高很多就是漏尿，一樣就是淋巴液。','需要時做經皮腎造廔。'],go:['dxpoly']},
+E_tra:{dx:[['移植腎動脈狹窄','多半在 3 個月到 2 年。血壓難控制、水腫、用 RASi 後 Cr 上升。'],['髂動脈狹窄','同一邊的腳走路會痛。']],nx:['停 RASi。','用不打顯影劑的 MRA 或 CO₂ 血管攝影確認。','氣球擴張加支架，六到九成可以恢復血流。'],go:['dxhtn','dip']},
+E_dry:{dx:[['水分不夠',''],['拉肚子的原因','CMV、norovirus、C. difficile，或 MMF 副作用。']],nx:['補水，2–3 天後再驗。','驗 CNI 濃度、CMV、糞便。','沒回來就往下查，不要一直等。'],go:['dxaki']},
+E_med:{dx:[['藥物影響腎血流','RASi、SGLT2i、NSAID。'],['TMP-SMX','會讓 Cr 變高但 GFR 不變，也會高血鉀。'],['急性間質性腎炎','PPI、抗生素。']],nx:['停可疑的藥，1 週內再驗。','用 RASi 後 Cr 上升超過 30%，做 Doppler 看移植腎動脈。'],go:['dip','dxhighk']},
+E_cni:{dx:[['CNI 急性腎毒性','手抖、高血鉀、低血鎂、血糖高。'],['CNI 造成的 TMA','血小板低。']],nx:['找出讓濃度變高的藥，先減量，2–3 天後再驗。','Paxlovid 這類藥：先停 tacrolimus，問移植藥師再加回來。','濃度降了 Cr 沒有回來：切片。排斥和 CNI 毒性會一起發生。'],go:['dxhighk','dxlowmg','dxaki']},
+E_low:{dx:[['T 細胞排斥（TCMR）','漏藥之後最常見。'],['抗體排斥（AMR）','長期漏藥，產生新的 DSA。']],nx:['驗 DSA，安排切片，不要只把藥加回去等。','不責備地問：副作用、錢、忘記，還是藥拿不到。','一天一次的劑型可以減少漏藥。'],go:['steroid']},
+E_dgf:{dx:[['移植腎延遲恢復功能（DGF）','7 天內還需要透析。多半是急性腎小管受傷。'],['早期排斥','以前輸過血、懷孕或移植過的人。'],['漏尿、血腫、血管問題','']],nx:['今天做 Doppler，看血管和積液。','引流液驗 Cr，看是不是漏尿。','DGF 拖過 7–10 天就切片，之後每 7–10 天再評估。','驗 DSA。'],go:['dxhighk','dxaki']},
+E_bk:{dx:[['BK 病毒腎病變','病毒量 >10,000 copies/mL 很可能。'],['合併排斥','兩個很難分，要切片。']],nx:['減免疫抑制：先減 MMF 或 CNI，照院內步驟，每 2–4 週追病毒量。','Cr 已經上升：切片，做 SV40 染色。','Cidofovir、leflunomide、quinolone、IVIG 目前的研究都不支持。'],go:[]},
+E_amr:{dx:[['抗體媒介排斥（AMR）','DSA 陽性，切片看到微血管發炎，C4d 可能陽性。']],nx:['切片。','早期 AMR 的共識做法：血漿置換、IVIG 加類固醇，證據等級低。','把 tacrolimus 濃度、MMF 劑量拉到夠。','找移植中心。'],go:['tpe','steroid']},
+E_rec:{dx:[['原本的腎病復發','FSGS 可以幾天內就復發；IgA、膜性腎病變、C3 腎病變比較慢。'],['移植腎腎絲球病變','慢性抗體排斥。'],['新的糖尿病腎病變','']],nx:['驗 UPCR、albumin，切片要做電子顯微鏡。','FSGS 復發：血漿置換，rituximab。','膜性腎病變：驗 anti-PLA2R。'],go:['dxprot','tpe']},
+E_tma:{dx:[['CNI 造成的 TMA',''],['抗體排斥','TMA 可以是 AMR 的表現。'],['aHUS 復發','原本腎衰竭原因不明的人要想到。']],nx:['抹片、LDH、haptoglobin、DSA、ADAMTS13，切片。','補體基因檢查。','懷疑 aHUS：盡早用 C5 抑制劑。','CNI 減量或換藥，和移植科討論。'],go:['plasmic','dxane']},
+E_tcm:{dx:[['T 細胞排斥（TCMR）','前 3–6 個月最多，現在多半沒有症狀。'],['CNI 毒性','濃度正常也可能。'],['沒有 DSA 的微血管發炎','Banff 2022 新列出來的類型。']],nx:['切片。KDIGO：原因不明、一直沒回來的 Cr 上升都要切片。','TCMR：methylprednisolone 每天 250–500 mg，用 3 天。','類固醇沒反應或傷到血管：用 ATG。','治療後把維持的藥加強，恢復預防感染的藥。'],go:['steroid']},
+E_cam:{dx:[['慢性活動性抗體排斥','後期移植腎失去功能的主要原因，蛋白尿慢慢變多。']],nx:['驗 DSA，切片。','目前沒有證實有效的藥。先把 tacrolimus 谷值維持在 5 ng/mL 以上，不要停類固醇和 MMF。','控制血壓、蛋白尿（RASi）和血脂。','及早討論下一次移植或透析。'],go:['dxprot','slope']},
+E_chr:{dx:[['CNI 慢性毒性',''],['高血壓、糖尿病或移植腎動脈狹窄',''],['慢慢變差的移植腎','IFTA，是結果，不是原因。']],nx:['切片還是最能分清楚，尤其是半年內變差的。','控制血壓、血糖；有蛋白尿用 RASi，SGLT2i 的資料越來越多。','照 CKD 處理貧血、酸中毒，eGFR <20 轉介再次移植。'],go:['slope','ckd','dxhtn']}
+},
+f:'順序：急的 → 超音波 → 水分與用藥 → CNI 濃度 → 移植多久 → BK 病毒、DSA、蛋白尿 → 切片。',
+r:['Voora S（AJKD Core Curriculum）, Am J Kidney Dis 2019;73:866 doi:10.1053/j.ajkd.2019.01.031','KDIGO 2009 移植照護指引, Am J Transplant 2009;9(Suppl 3):S1 doi:10.1111/j.1600-6143.2009.02834.x','Kotton CN（BK 病毒 2024 共識）, Transplantation 2024;108:1834 doi:10.1097/TP.0000000000004976','Naesens M（Banff 2022）, Am J Transplant 2024;24:338 doi:10.1016/j.ajt.2023.10.016','Schinstock CA（AMR 治療共識）, Transplantation 2020;104:911 doi:10.1097/TP.0000000000003095','Swanson KJ（DGF 切片）, Transplantation 2024;108:1911 doi:10.1097/TP.0000000000004928','Bruno S（移植腎動脈狹窄）, J Am Soc Nephrol 2004;15:134 doi:10.1097/01.asn.0000099379.61001.f8']});
 
 C.push({id:'dxdiur',cat:'aki',n:'利尿劑抗性流程',short:'利尿劑抗性',d:'用 2 小時尿 Na 一步一步調整，最後給建議做法',lab:'建議做法',kw:'diuretic resistance flow chart algorithm 流程圖 尿鈉 natriuresis guided furosemide lasix bumetanide acetazolamide thiazide metolazone 心衰竭 水腫 頑固性腹水 腎病症候群',i:[],start:'cong',
 tree:{
@@ -729,6 +897,66 @@ E_avp0:{dx:[['AVP 缺乏（中樞性尿崩症）',''],['AVP 抗性（腎性尿�
 },
 f:'順序：時間 → 鈉過多 → 尿滲透壓 600／300 → 溶質排泄量 → copeptin 或 desmopressin。尿滲透壓上限各家不同（600 或 800），這裡採 600。Copeptin 21.4 pmol/L 是未刺激值。',
 r:['Yun G, Korean J Intern Med 2023;38:290 doi:10.3904/kjim.2022.346','Kamel KS, JAMA 2022;327:774','Seay NW, Am J Kidney Dis 2020;75:272','Fenske W（copeptin）, N Engl J Med 2018;379:428；Timper K, J Clin Endocrinol Metab 2015;100:2268']});
+
+/* 多尿 */
+const solD=v=>has(v.uosm,v.uv)?v.uosm*v.uv/1000:undefined;
+C.push({id:'dxpoly',cat:'na',n:'多尿診斷流程',short:'多尿',d:'一題一題問，最後列出可能診斷與下一步',kw:'polyuria flow chart algorithm 流程圖 鑑別診斷 尿崩症 diabetes insipidus avp deficiency resistance copeptin 限水試驗 water deprivation polydipsia 喝太多水 solute diuresis 溶質利尿 lithium 鋰鹽 desmopressin',i:[],start:'cf',
+tree:{
+cf:{t:'真的多尿嗎',q:'24 小時尿量真的多嗎？',h:'大人每天 >3 L 才算多尿。一直跑廁所但每次一點點，是頻尿。',f:['uv','wt'],say:v=>has(v.uv,v.wt)?`每公斤 ${fx(v.uv/v.wt,0)} mL`:'',pick:v=>has(v.uv)?(v.uv>3000?1:0):-1,a:[['沒有，總量正常','E_frq'],['有，>3 L/天','ctx']]},
+ctx:{t:'一看就知道的原因',q:'有下面的狀況嗎？',h:'住院病人的多尿，大部分是我們自己造成的。',a:[['剛解除阻塞、AKI 恢復期，或剛移植完','E_post'],['點滴打很多、管灌高蛋白，或用利尿劑、SGLT2i、mannitol','E_iat'],['都沒有','osm']]},
+osm:{t:'水還是溶質',q:'尿滲透壓和每天的溶質多少？',h:'每天溶質 = 尿滲透壓 × 尿量，一般是 600–900 mOsm。',f:['uosm','uv'],say:v=>{const x=solD(v);return x===undefined?'':`每天溶質 ${fx(x,0)} mOsm`},pick:v=>{const x=solD(v);return!has(v.uosm)?-1:v.uosm>300?0:x===undefined?-1:x>=900?1:2},a:[['尿滲透壓 >300（溶質利尿）','sol'],['尿滲透壓 ≤300，但溶質 ≥900（兩種都有）','na','溶質也偏多，先減少鹽、蛋白質和點滴再驗一次，會看得比較清楚。','提醒'],['尿滲透壓 ≤300，溶質不多（水利尿）','na']]},
+sol:{t:'哪一種溶質',q:'尿裡主要是什麼？',h:'2 ×（尿 Na + 尿 K）超過尿滲透壓的一半，就是以鹽為主。',f:['una','uk','uosm'],say:v=>has(v.una,v.uk,v.uosm)?`電解質占 ${fx(200*(v.una+v.uk)/v.uosm,0)}%`:'',pick:v=>has(v.una,v.uk,v.uosm)&&2*(v.una+v.uk)/v.uosm>.5?1:-1,a:[['尿糖陽性','E_glu'],['鹽（尿 Na 很高）','E_sal'],['Urea','E_ure']]},
+na:{t:'血鈉',q:'血鈉偏哪一邊？',h:'喝太多水的人血鈉偏低，尿崩症的人血鈉偏高。',f:['na'],pick:v=>has(v.na)?(v.na<135?0:v.na>=147?1:2):-1,a:[['<135','E_pp'],['≥147','avp'],['135–146','bas']]},
+avp:{t:'Copeptin（血鈉高）',q:'未刺激的 copeptin 多少？',h:'血鈉已經高，尿還是很稀，就是尿崩症，不用再限水。',f:['cop'],pick:v=>has(v.cop)?(v.cop>=21.4?0:1):-1,a:[['≥21.4 pmol/L','E_res'],['<21.4 pmol/L','E_def'],['還沒驗','E_av0']]},
+bas:{t:'Copeptin（血鈉正常）',q:'未刺激的 copeptin 有沒有 ≥21.4？',h:'≥21.4 pmol/L 就是腎臟沒反應，不用再做試驗。',f:['cop'],pick:v=>has(v.cop)?(v.cop>=21.4?0:1):-1,a:[['有，≥21.4 pmol/L','E_res'],['沒有，或還沒驗','sti']]},
+sti:{t:'刺激試驗',q:'高張食鹽水刺激後的 copeptin 多少？',h:'把血鈉打到 ≥150 再抽，切點 4.9 pmol/L，準確率約 95%。Arginine 刺激比較簡單，但準確率只有約 74%。',f:['cops'],pick:v=>has(v.cops)?(v.cops>4.9?0:1):-1,a:[['>4.9 pmol/L','E_pp'],['≤4.9 pmol/L','E_def'],['還沒做','E_tst']]}
+},
+end:{
+E_frq:{dx:[['頻尿，不是多尿','感染、膀胱過動、攝護腺肥大。'],['夜間多尿','晚上的尿超過全天三分之一：腳腫、心衰竭、睡眠呼吸中止、CKD。']],nx:['記 3 天的排尿日記。','驗尿、測餘尿。','晚上才多：白天抬腿、利尿劑改下午吃，篩睡眠呼吸中止。'],go:['dxedema']},
+E_post:{dx:[['阻塞解除後的利尿',''],['AKI 恢復期','']],nx:['每 6–12 小時驗 Na、K、P、Mg。','不要追著尿量補滿，補前一段尿量的一半左右就好，不然會停不下來。','血壓低或 Na 往上跑，再補多一點。'],go:['dxlowk','dxhigh','dxlowp']},
+E_iat:{dx:[['點滴或 0.9% NaCl 太多','尿 Na 很高。'],['高蛋白管灌或類固醇','尿 urea 很高，血鈉會慢慢上升。'],['利尿劑、SGLT2i 或 mannitol','']],nx:['算一天進去多少鹽、蛋白質和水。','減點滴 24 小時，尿量跟著掉就是這個。','血鈉上升要補自由水。'],go:['dxhigh','protein']},
+E_glu:{dx:[['血糖太高',''],['SGLT2i','血糖正常但尿糖很多。'],['Fanconi 症候群','血糖正常、血磷低、尿酸低。']],nx:['驗血糖、血酮、HbA1c。','用 SGLT2i 的人不舒服或酸中毒，要驗血酮。'],go:['dka','a1c','dxlowp']},
+E_sal:{dx:[['吃太鹹或點滴太多','最常見。'],['腎臟留不住鹽','間質性腎炎、cisplatin、腎髓質囊腫、Bartter。'],['腦部疾病後的失鹽','血壓偏低、血鈉低。']],nx:['停多餘的點滴再看。','血壓低、站起來會暈：是真的失鹽，要補。'],go:['salt','dxlow']},
+E_ure:{dx:[['蛋白質吃太多','管灌、健身補充品。'],['身體組織分解','類固醇、燒傷、腸胃道出血。'],['AKI 恢復期','']],nx:['驗 24 小時尿 urea N，推算蛋白質攝取。','把蛋白質降到合理的量。','追血鈉，補自由水。'],go:['protein','dxhigh']},
+E_pp:{dx:[['喝太多水（primary polydipsia）','精神科病人、口乾的藥，或以為喝越多越健康。']],nx:['慢慢減少喝水，每週減一點。','不要給 desmopressin，會很快低血鈉。','同時吃 thiazide 或 SSRI 的人最危險。'],go:['dxlow','efwc']},
+E_def:{dx:[['AVP 缺乏（以前叫中樞性尿崩症）','腦下垂體手術、腫瘤、頭部外傷、自體免疫、IgG4。']],nx:['做腦下垂體 MRI，驗其他腦下垂體荷爾蒙。','Desmopressin 從睡前小劑量開始，教病人每週讓尿放出來一次，避免低血鈉。','住院或開刀時，desmopressin 絕對不能漏。'],go:['dxhigh','hyperna']},
+E_res:{dx:[['AVP 阻抗（以前叫腎性尿崩症）','鋰鹽最常見。'],['高血鈣或低血鉀',''],['阻塞、多囊腎或間質性腎炎',''],['Tolvaptan','']],nx:['驗 Ca、K，做超音波，問鋰鹽。','停鋰鹽或換藥；不能停就加 amiloride。','少鹽、適量蛋白質，加 thiazide，尿會變少。','口渴就要有水喝，不能限水。'],go:['dxhighca','dxlowk','dxhigh']},
+E_av0:{dx:[['尿崩症，還不能分中樞或腎臟','']],nx:['抽未刺激的 copeptin。','驗不到就給 desmopressin，看尿滲透壓：上升超過 50% 是缺乏，沒什麼變是阻抗。','同時先補自由水，血鈉不要降太快。'],go:['dxhigh','hyperna']},
+E_tst:{dx:[['還要做刺激試驗','AVP 缺乏、部分缺乏或喝太多水，現在分不出來。']],nx:['高張食鹽水 copeptin 試驗最準，要每 30 分鐘驗一次血鈉，做完要把水喝回來。','有心衰竭、癲癇的人不要做。','做不到就用限水試驗，準確率約 77%。'],go:['dxhigh']}
+},
+f:'順序：尿量 → 明顯的原因 → 尿滲透壓與每天溶質 → 血鈉 → copeptin。每天溶質 = 尿滲透壓 × 24 小時尿量（L）。',
+r:['Bhasin B（溶質利尿）, Am J Kidney Dis 2016;67:507 doi:10.1053/j.ajkd.2015.10.021','Timper K（未刺激 copeptin）, J Clin Endocrinol Metab 2015;100:2268 doi:10.1210/jc.2014-4507','Fenske W（高張食鹽水刺激）, N Engl J Med 2018;379:428 doi:10.1056/NEJMoa1803760','Refardt J（arginine 對高張食鹽水）, N Engl J Med 2023;389:1877 doi:10.1056/NEJMoa2306263','Christ-Crain M, Nat Rev Dis Primers 2019;5:54 doi:10.1038/s41572-019-0103-2']});
+
+/* 水腫 */
+C.push({id:'dxedema',cat:'na',n:'水腫診斷流程',short:'水腫',d:'一題一題問，最後列出可能診斷與下一步',kw:'edema oedema flow chart algorithm 流程圖 鑑別診斷 腳腫 腿腫 leg swelling ccb amlodipine 心衰竭 腎病症候群 肝硬化 靜脈 淋巴水腫 lymphedema 低白蛋白 hypoalbuminemia',i:[],start:'ac',
+tree:{
+ac:{t:'哪裡腫、多快',q:'哪裡腫，多快腫起來？',h:'先分一隻腳還是兩隻腳，再看是幾天還是幾個月。',a:[['一隻腳，幾天內腫起來','E_uni'],['臉、嘴唇或舌頭突然腫','E_ang'],['一隻腳，慢慢腫了很久','E_lym'],['兩隻腳或全身','drug']]},
+drug:{t:'藥物',q:'最近加了會讓人水腫的藥嗎？',h:'藥物最容易漏掉，結果又多開一顆利尿劑。',a:[['CCB：amlodipine、nifedipine','E_ccb'],['NSAID、類固醇、pioglitazone、pregabalin、gabapentin 或 minoxidil','E_drg'],['都沒有','jvp']]},
+jvp:{t:'心臟',q:'有鬱血的證據嗎？',h:'CKD、心房顫動和年紀大會讓 BNP 偏高，肥胖會讓它偏低。',a:[['頸靜脈怒張、躺下會喘，或 BNP 很高','E_hf'],['沒有','alb']]},
+alb:{t:'Albumin',q:'Albumin 多少？',h:'只有 albumin 低到 3 以下，才比較能解釋全身水腫。',f:['alb'],pick:v=>has(v.alb)?(v.alb<3?0:1):-1,a:[['<3 g/dL','la'],['≥3 g/dL','na']]},
+la:{t:'白蛋白去哪了',q:'白蛋白低的原因是哪一個？',h:'漏掉（尿、腸）、做不出來（肝），或吃不夠加發炎。',f:['upcr'],pick:v=>v.upcr>=3500?0:-1,a:[['UPCR ≥3,500 mg/g','E_ns'],['肝硬化、腹水或黃疸','E_cir'],['長期拉肚子，或吃油就不舒服','E_ple'],['吃不下、慢性感染或腫瘤','E_mal']]},
+na:{t:'Albumin 正常',q:'哪一個最像？',h:'選最接近的。',a:[['eGFR 低、尿變少，或透析病人','E_ckd'],['久站更腫，腳踝變黑或靜脈曲張','E_ven'],['腳背和腳趾也腫，皮膚厚、按不下去','E_lym'],['按不下去，怕冷、疲倦','E_myx'],['打鼾、很胖','E_osa'],['年輕女性，早晚體重差很多','E_idi'],['都不像','E_ot']]}
+},
+end:{
+E_uni:{dx:[['深層靜脈栓塞',''],['蜂窩性組織炎','紅、熱、痛，多半只有一邊。'],['Baker cyst 破裂或肌肉拉傷',''],['腔室症候群','非常痛、腳麻，這個是急症。']],nx:['先算 Wells 分數，再決定驗 D-dimer 或直接做超音波。','超音波陰性但還是很像：1 週內再做一次，或做骨盆腔影像。','有喘或胸痛，走肺栓塞的評估。'],go:['wdvt','wpe']},
+E_ang:{dx:[['血管性水腫','ACEi、ARNI 或過敏。用了好幾年也會突然發生。'],['上腔靜脈阻塞','臉和手腫，早上最明顯；想導管和腫瘤。']],nx:['聲音變、吞不下或喘：先顧呼吸道。','有蕁麻疹或低血壓：epinephrine 0.5 mg 肌肉注射。','ACEi 造成的，以後不要再用 ACEi 和 ARNI。'],go:[]},
+E_lym:{dx:[['淋巴水腫','腳背像麵包，第二趾的皮捏不起來（Stemmer sign）。'],['骨盆腔腫瘤或手術、放療後',''],['May-Thurner 症候群','左腳，靜脈被壓住。']],nx:['新出現的一隻腳慢慢腫，要做骨盆腔影像找腫瘤。','用壓力治療、皮膚保養、淋巴引流。利尿劑沒有用。'],go:[]},
+E_ccb:{dx:[['CCB 造成的水腫','研究裡約一成的人會有，用越久、劑量越高越多。是血管擴張，不是水太多。']],nx:['減量或換藥最有效。','不能停：加 ACEi 或 ARB，會改善。','換成 lercanidipine 這類，水腫比較少。','利尿劑效果不好，不要一直加。'],go:['dxhtn']},
+E_drg:{dx:[['藥物造成的水腫','NSAID、類固醇、pioglitazone、minoxidil 會留鹽；pregabalin、gabapentin 是血管擴張。']],nx:['停藥或換藥，1–2 週再看。','心衰竭的人不要用 pioglitazone。','還是腫就往下查。'],go:['dxdiur']},
+E_hf:{dx:[['心衰竭',''],['肺高壓或右心衰竭','睡眠呼吸中止、慢性肺病。'],['縮窄性心包膜炎','吸氣時頸靜脈反而更脹。']],nx:['做心臟超音波、ECG、胸部 X 光。','限鹽、loop diuretic，看 2 小時尿 Na 調劑量。','腎功能跟著變差時，用超音波看是不是鬱血。'],go:['h2fpef','vexus','dxdiur']},
+E_ns:{dx:[['腎病症候群','']],nx:['走蛋白尿流程找原因。','限鹽、loop diuretic，吸收不好就換 bumetanide、torsemide 或打針。','突然喘或一隻腳更腫：想到血栓。'],go:['dxprot','dxdiur']},
+E_cir:{dx:[['肝硬化',''],['Budd-Chiari 症候群','肝腫大，腹水來得很快。']],nx:['抽腹水，算 SAAG。','Spironolactone 為主，再加 furosemide，限鹽。'],go:['dxasc','child']},
+E_ple:{dx:[['蛋白質從腸道流失','發炎性腸病、淋巴管擴張、心包膜炎。'],['吸收不良','']],nx:['驗 24 小時糞便 α1-antitrypsin 清除率。','淋巴球和膽固醇也低，想淋巴管擴張。','找腸胃科做內視鏡。'],go:[]},
+E_mal:{dx:[['營養不良或慢性發炎','CRP 高時 albumin 會跟著低。'],['濕性腳氣病（B1 缺乏）','喝酒、長期利尿劑，心搏很快。']],nx:['找感染、腫瘤；算吃了多少蛋白質。','懷疑 B1 缺乏就先給 thiamine。','只為了水腫打白蛋白，效果很短。'],go:['protein']},
+E_ckd:{dx:[['CKD 或 AKI 留住水和鹽',''],['透析病人乾體重太高','']],nx:['限鹽，用 loop diuretic；eGFR 低要用比較高的劑量。','透析病人：重新抓乾體重，慢慢往下調。','看有沒有合併心衰竭。'],go:['dxdiur','ufr','vexus']},
+E_ven:{dx:[['慢性靜脈功能不全','最常見的兩腳水腫原因。'],['以前的 DVT 留下的','']],nx:['做靜脈逆流超音波。','抬腿、走路、穿彈性襪。穿之前先摸腳背脈搏或做 ABI。','利尿劑幫助不大。'],go:[]},
+E_myx:{dx:[['甲狀腺低下（黏液水腫）',''],['Graves 病的脛前黏液水腫','小腿前面，皮膚像橘子皮。']],nx:['驗 TSH、free T4。'],go:[]},
+E_osa:{dx:[['睡眠呼吸中止','沒有肺高壓也會腳腫。'],['脂肪性水腫（lipedema）','女性，兩腿對稱，腳背不腫。']],nx:['做睡眠檢查。','做心臟超音波看有沒有肺高壓。'],go:['h2fpef']},
+E_idi:{dx:[['特發性水腫','要先排除其他原因。'],['經期或偷用利尿劑','']],nx:['驗尿、albumin、TSH，問有沒有吃減肥藥或利尿劑。','限鹽，慢慢停掉利尿劑，剛停的 2–3 週會更腫。'],go:['dxlowk']},
+E_ot:{dx:[['早期的心衰竭或靜脈問題',''],['坐太久、走不動',''],['骨盆腔腫塊壓到靜脈','']],nx:['驗 TSH、NT-proBNP，做心臟與靜脈超音波。','還是找不到，做腹部骨盆腔影像。'],go:[]}
+},
+f:'順序：一邊還是兩邊、多快 → 藥物 → 心 → albumin → 腎、肝、腸 → 靜脈、淋巴、內分泌。',
+r:['Trayes KP, Am Fam Physician 2013;88:102','Largeau B（藥物性水腫）, Br J Clin Pharmacol 2021;87:3043 doi:10.1111/bcp.14752','Makani H（CCB）, J Hypertens 2011;29:1270 doi:10.1097/HJH.0b013e3283472643']});
 
 C.push({id:'osm',cat:'na',n:'血清滲透壓與 osmolal gap',d:'含酒精校正與有效滲透壓',kw:'osmolality gap 甲醇 乙二醇 toxic alcohol tonicity',
 i:['na','glu','bun',opt('sosm',{eg:322}),opt('etoh',n('酒精濃度','mg/dL',0,600,0))],
@@ -1078,6 +1306,69 @@ c(v){if(v.htg<=v.hco3)return{big:[],rows:[],msgs:[['info','目標要高於目前
 f:'缺乏量 = 分布體積 × 體重 ×（目標 − 目前）。分布體積 = 0.4 + 2.6/HCO₃⁻，下限 0.5、上限 1。',r:['Fernandez PC, Kidney Int 1989;36:747']});
 
 /* ---------- 透析與血漿置換 ---------- */
+/* 透析中低血壓 */
+C.push({id:'dxidh',cat:'rd',n:'透析中低血壓流程',short:'透析中低血壓',d:'一題一題問，最後列出可能原因與處方怎麼調',lab:'可能原因',kw:'intradialytic hypotension idh hemodialysis flow chart algorithm 流程圖 血液透析 掉血壓 乾體重 dry weight 脫水速率 ufr midodrine 心包填塞 tamponade dialyzer reaction 透析器反應',i:[],start:'em',
+tree:{
+em:{t:'先排除急的',q:'有下面的狀況嗎？',h:'先做：停脫水、躺平抬腳、給氧，0.9% NaCl 100–250 mL。沒有很快回來，就要找原因，不要只一直補水。',a:[['胸痛、喘、缺氧、心律不整，或頸靜脈怒張','cp'],['剛開機沒多久就掉，合併癢、紅疹、喘或胸悶','E_rea'],['發燒、畏寒（用導管的人更要想到）','E_sep'],['黑便、血腫、腰痛，或最近做過處置','E_bld'],['都沒有','frq']]},
+cp:{t:'心臟與肺',q:'哪一個最像？',h:'做 ECG，手邊有超音波就先看心包膜。',a:[['突然缺氧、咳嗽，或看到管路有氣泡','E_air'],['頸靜脈怒張、心音很小，越脫水血壓越低','E_tam'],['背痛，管路裡的血變成深紅透明','E_lys'],['心律不整、胸痛，或都不像','E_ami']]},
+frq:{t:'多常發生',q:'是最近才開始，還是一直這樣？',h:'同樣的處方突然不行了，多半是病人有新的狀況。',a:[['最近才開始','new'],['常常發生','uf']]},
+new:{t:'最近的改變',ref:'uf',q:'最近有什麼不一樣？',h:'問胃口、體重、藥袋，摸腳有沒有腫。',a:[['胃口變好或長肉了','E_gain'],['剛加降壓藥、攝護腺藥或安眠藥','E_med'],['變瘦、沒力、一直不舒服','E_new'],['都沒有','uf']]},
+uf:{t:'脫水速率',q:'脫水速率多少？',h:'超過 13 mL/kg/h 死亡率比較高；有心衰竭的人 10 以上就開始變多。',f:['ufl','hdh','wt'],say:v=>has(v.ufl,v.hdh,v.wt)&&v.hdh>0?`脫水速率 ${fx(1000*v.ufl/v.hdh/v.wt,1)} mL/kg/h`:'',pick:v=>has(v.ufl,v.hdh,v.wt)&&v.hdh>0?(1000*v.ufl/v.hdh/v.wt>13?0:1):-1,a:[['>13 mL/kg/h','E_ufr'],['≤13 mL/kg/h','tim']]},
+tim:{t:'什麼時候掉',q:'多半什麼時候掉？',h:'看最近 6 次透析紀錄的血壓。',a:[['還沒開始就很低','E_low'],['透析中吃東西之後','E_eat'],['每次都在最後一小時','E_gain'],['不一定','hrt']]},
+hrt:{t:'心臟與自律神經',q:'心臟超音波或站立血壓如何？',h:'超音波最好在沒有透析的那天做。',a:[['LVEF 低、瓣膜狹窄、心室肥厚或肺高壓','E_hrt'],['心臟還好，但站起來血壓也會掉','E_aut'],['都正常，或還沒做','E_rx']]}
+},
+end:{
+E_rea:{dx:[['透析器過敏反應（A 型）','開機 30 分鐘內，最快幾分鐘，會喉嚨緊、低血壓。'],['B 型反應','胸痛、背痛，比較輕，多半可以繼續。'],['Heparin、鐵劑或抗生素過敏','']],nx:['嚴重：馬上停機，血不要輸回去，epinephrine 0.5 mg 肌肉注射。','換不同材質、不同消毒方式的透析器，開機前多沖一點。','查有沒有用 ACEi，某些膜加 ACEi 會低血壓。'],go:[]},
+E_sep:{dx:[['導管相關菌血症',''],['其他感染','廔管、腳傷口、肺炎。'],['透析液或水有內毒素','同時段好幾個人一起發燒。']],nx:['從導管和周邊各抽一套血液培養，馬上給抗生素。','血壓不穩：拔導管。','好幾個人一起發作：停機，留水樣。'],go:['abx','sofa']},
+E_bld:{dx:[['出血','腸胃道、後腹腔、血胸，或廔管出血。']],nx:['停 heparin，驗 Hb、PT、aPTT，備血。','改用不加 heparin 的透析。','腰痛或大腿痛：做 CT 找後腹腔血腫。'],go:['gbs','dxpt','dxane']},
+E_air:{dx:[['空氣栓塞','']],nx:['馬上夾管、停機。','左側躺、頭低腳高，給 100% 氧氣。','查導管蓋、管路接頭。'],go:[]},
+E_tam:{dx:[['心包填塞','尿毒性或透析不夠造成的心包膜積水。'],['大片肺栓塞','']],nx:['馬上做心臟超音波。','停脫水，可以先補一點水撐著，找心臟科引流。','之後的透析不加 heparin，加強透析。'],go:['ktv','wpe']},
+E_lys:{dx:[['透析造成的溶血','透析液過熱、濃度不對、chloramine、管路折到。']],nx:['馬上停機、夾管，血不要輸回去。','驗 K、做 ECG，血鉀可能突然衝高。','留透析液和水樣，看同時段的人。'],go:['dxane','dxhighk']},
+E_ami:{dx:[['心肌缺血或心律不整','心房顫動最常見。'],['血鉀或血鈣掉太快','透析液 K 太低時容易心律不整。']],nx:['做 ECG，troponin 要跟平常的值比，3–6 小時後再驗一次。','停脫水，必要時提早結束。','血壓不穩的心律不整：電擊。','透析液 K 不要低於 2 mmol/L。'],go:['heart','qtc']},
+E_new:{dx:[['新的病','感染、心臟衰竭、心包膜積水、腸胃道出血、腫瘤。'],['腎上腺功能不全','長期吃類固醇後停藥。']],nx:['驗 CBC、CRP、albumin、troponin，做胸部 X 光和心臟超音波。','Cortisol 低就補。','這時候體重往下掉，乾體重反而可能要再往下調，用身體檢查和超音波決定。'],go:['dxane','vexus']},
+E_med:{dx:[['藥物','降壓藥、α 阻斷劑、nitrate、鎮靜藥、sildenafil。']],nx:['降壓藥改到晚上，或透析日透析後再吃。效果沒有大型試驗證實，但風險低。','β 阻斷劑：carvedilol 洗不掉，metoprolol 洗得掉，常掉血壓的人可以換。','洗前 SBP 偏低，就一顆一顆減。'],go:[]},
+E_gain:{dx:[['乾體重抓太低','長肉了，或胃口變好。'],['血漿回填跟不上','脫水太快，後段才掉。']],nx:['看腿抽筋、透析後很累、沒有水腫，就把乾體重往上調 0.3–0.5 kg 試試。','用身體檢查加肺部超音波、BIA 判斷，不要只看血壓。','還是有水腫：不是乾體重太低，把時間拉長。'],go:['ufr','vexus']},
+E_ufr:{dx:[['脫水太快','兩次透析間水喝太多，或時間太短。']],nx:['先把透析時間拉長，或一週多洗一次。','重點是限鹽，不是只叫病人少喝水。','還有尿的人用 loop diuretic。','透析液 Na 不要太高，會越喝越多。'],go:['ufr','ktv','salt']},
+E_low:{dx:[['洗前就低血壓','心衰竭、自律神經病變、肝硬化。'],['降壓藥太多或營養不良',''],['腎上腺功能不全','']],nx:['驗 cortisol，做心臟超音波，重看所有降壓藥。','先停沒有心臟適應症的降壓藥。','真的找不到可以改的原因，試 midodrine，或討論改腹膜透析。'],go:['child']},
+E_eat:{dx:[['吃東西後血液跑去腸胃道','']],nx:['容易掉血壓的人，透析中不要吃，改在透析前或透析後。','營養不好、血壓穩定的人，還是可以吃。'],go:['protein']},
+E_hrt:{dx:[['心臟打不出來','LVEF 低、主動脈瓣狹窄。'],['舒張功能不好','心室肥厚，少一點水血壓就掉。'],['廔管血流太大','造成高輸出心衰竭。']],nx:['時間拉長、脫水放慢，可以試低一點的透析液溫度。','治療原本的心臟病，嚴重主動脈瓣狹窄找心臟科。','廔管血流 >1.5–2 L/min 加心衰竭，評估縮小廔管。'],go:['h2fpef','ufr']},
+E_aut:{dx:[['自律神經病變','糖尿病、長期洗腎、amyloidosis。']],nx:['降低透析液溫度、慢一點脫水。','Midodrine 透析前 30 分鐘吃 2.5–10 mg，洗後半段可再吃一次。證據不強，有觀察性研究發現心血管事件比較多。','避免透析中吃東西。'],go:[]},
+E_rx:{dx:[['處方還可以調整','']],nx:['一次改一樣，看 2 週：拉長時間 → 降低脫水速率 → 透析液溫度降 0.5°C → 改 HDF。','透析液溫度：個別病人可以試。整個透析室一起調低，MyTEMP 試驗沒有減少心血管事件，血壓掉的幅度也一樣。','不要用 sodium profiling 或高 Na 透析液撐血壓，體重會增加更多，觀察性研究死亡率比較高。','透析液 Ca 太低也會掉血壓，可以考慮 1.5 mmol/L。'],go:['ktv','ufr']}
+},
+f:'KDOQI 定義：SBP 降 ≥20 或 MAP 降 ≥10 mmHg，加上症狀。和死亡率最有關的是透析中最低 SBP <90 mmHg（洗前 ≥160 的人用 <100）。脫水速率 = 要脫的水 ÷ 時間 ÷ 乾體重。',
+r:['Flythe JE（KDIGO 會議）, Kidney Int 2020;97:861 doi:10.1016/j.kint.2020.01.046','Flythe JE（定義與死亡率）, J Am Soc Nephrol 2015;26:724 doi:10.1681/ASN.2014020222','Flythe JE（脫水速率）, Kidney Int 2011;79:250 doi:10.1038/ki.2010.383','MyTEMP（透析液溫度）, Lancet 2022;400:1693 doi:10.1016/S0140-6736(22)01805-0','Kanbay M, Clin Kidney J 2020;13:981 doi:10.1093/ckj/sfaa078']});
+
+/* PD 引流液混濁 */
+C.push({id:'dxpdt',cat:'rd',n:'PD 引流液混濁流程',short:'PD 液混濁',d:'一題一題問，最後列出可能診斷與下一步',kw:'peritoneal dialysis peritonitis cloudy effluent flow chart algorithm 流程圖 鑑別診斷 腹膜透析 腹膜炎 混濁 ispd capd apd 嗜酸性球 乳糜 chylous 拔管 refractory',i:[],start:'smp',
+tree:{
+smp:{t:'先留對檢體',q:'病人現在怎麼樣？',h:'留置 ≥2 小時的那一袋送細胞數加分類、Gram 染色；培養打進血液培養瓶。抗生素前先留。',a:[['肚子痛、發燒或血壓低','cnt','先留檢體，馬上給抗生素，不要等報告。'],['乾腹很久，或 APD 現在放不出液體','cnt','灌 1 L、留 2 小時再放出來送檢。APD 停留時間短，細胞數會偏低，改看 PMN 比例，>50% 就當腹膜炎。','提醒'],['只有混濁，沒有不舒服','cnt']]},
+cnt:{t:'細胞數',q:'WBC 和 PMN 多少？',h:'ISPD 2022：混濁或肚子痛、WBC >100/µL 且 PMN >50%、培養陽性，三項有兩項就是腹膜炎。',f:['pdw','pdn'],pick:v=>!has(v.pdw,v.pdn)?-1:v.pdw>100?(v.pdn>50?0:1):v.pdn>50?-1:2,a:[['WBC >100/µL，PMN >50%','day'],['WBC >100/µL，PMN ≤50%','dif'],['WBC ≤100/µL','non']]},
+day:{t:'治療到哪裡了',q:'現在是哪個階段？',h:'每次都要看出口和隧道有沒有發炎。',a:[['剛開始，還沒有培養結果','E_emp'],['對的抗生素用了 5 天，還是混濁','E_ref'],['治好之後 4 週內又來','E_rel'],['培養有結果了','bug']]},
+bug:{t:'培養結果',q:'長出什麼？',h:'換成針對的抗生素，療程從有效的那一天算起。',a:[['CNS、鏈球菌或 corynebacterium','E_w2'],['金黃色葡萄球菌或腸球菌','E_w3'],['Pseudomonas 或其他革蘭氏陰性菌','E_gnb'],['好幾種菌一起長','E_pol'],['黴菌','E_fun'],['沒長','E_neg']]},
+dif:{t:'哪一種細胞',q:'哪一種細胞最多？',h:'請檢驗科做分類和細胞學，不要只看自動機器。',a:[['嗜酸性球（>10%）','E_eos'],['淋巴球或單核球','E_tb'],['紅血球','E_hem'],['不正常細胞','E_mal']]},
+non:{t:'細胞不多',q:'看起來像什麼？',h:'細胞數正常，混濁來自別的東西。',a:[['牛奶白，吃東西後更明顯','E_chy'],['白色絲狀或條狀','E_fib'],['粉紅或紅色','E_hem'],['都不像','E_re']]}
+},
+end:{
+E_emp:{dx:[['PD 腹膜炎','先當細菌感染治療。']],nx:['腹腔內給藥最好，要同時蓋到陽性菌（第一代 cephalosporin 或 vancomycin）和陰性菌（第三代 cephalosporin 或 aminoglycoside）。Cefepime 單用也可以。劑量照院內 PD 規範。','同時給抗黴菌預防：口服 nystatin，或 fluconazole 200 mg 每 48 小時。','很混濁有 fibrin：每袋加 heparin 500 U/L。','第 2–3 天再驗一次細胞數。'],go:['abx']},
+E_ref:{dx:[['難治的腹膜炎','用對抗生素 5 天還是混濁，或 WBC 還 >100。'],['管子上有菌膜或隧道感染',''],['黴菌、結核或肚子裡有別的病','']],nx:['該拔管了。病人變差就不要等到第 5 天。','WBC 一直往下掉、人也穩定，可以再觀察幾天。','重做培養，加黴菌和結核。','肚子很痛、lactate 高或引流液 amylase 高：做 CT。'],go:['sofa']},
+E_rel:{dx:[['復發性腹膜炎','4 週內同一種菌：relapsing；不同菌：recurrent。'],['超過 4 週同一種菌','Repeat peritonitis。'],['管子上有菌膜','']],nx:['及早考慮拔管。','引流液培養已經陰性、WBC <100，也沒有出口或隧道感染：可以同一次手術拔舊的、放新的。','重新看換液的手法。'],go:[]},
+E_w2:{dx:[['CNS、鏈球菌或 corynebacterium 腹膜炎','CNS 多半是換液手法；鏈球菌多半從嘴巴或腸胃道來。']],nx:['療程 2 週。','Corynebacterium 對 β-lactam 有抗藥性時用 vancomycin。','CNS 反覆出現，想到管子有菌膜。','重新教換液。'],go:[]},
+E_w3:{dx:[['金黃色葡萄球菌腹膜炎','看出口和隧道。'],['腸球菌腹膜炎','從腸道來的多。']],nx:['療程 3 週。','同時有出口或隧道感染：考慮拔管。','腸球菌對 ampicillin 敏感用 amoxicillin 口服，不然用 vancomycin。VRE 找感染科。'],go:['abx']},
+E_gnb:{dx:[['革蘭氏陰性菌腹膜炎','便祕、腸胃炎、大腸鏡後。'],['Pseudomonas 腹膜炎','常合併出口感染。']],nx:['一般陰性菌：至少 3 週。','Pseudomonas：兩種不同機轉的抗生素，3 週；5 天沒改善就拔管。','Stenotrophomonas：兩種藥至少 3 週，首選 TMP-SMX。'],go:['abx']},
+E_pol:{dx:[['肚子裡有別的病','穿孔、闌尾炎、膽囊炎、憩室炎、腸缺血。'],['好幾種陽性菌','多半是換液污染，通常會好。']],nx:['有腸道菌：今天找外科，做 CT，加厭氧菌的藥。','血壓低、lactate 高：不要等，直接手術評估。','只有好幾種陽性菌：先用抗生素，多半不用拔管。'],go:['sofa','abx']},
+E_fun:{dx:[['黴菌腹膜炎','最近用過抗生素的人。']],nx:['看到黴菌就馬上拔管。','抗黴菌藥拔管後至少再用 2 週。','先改血液透析。'],go:['abx']},
+E_neg:{dx:[['培養陰性的腹膜炎','先用過抗生素，或檢體沒打進培養瓶。'],['結核、非結核分枝桿菌或黴菌','一直不好時。']],nx:['第 3 天還沒長：重做細胞數，加做特殊培養。','有在進步：繼續原本的抗生素，總共 2 週。','5 天沒改善：照難治的處理，拔管。'],go:[]},
+E_eos:{dx:[['嗜酸性球腹膜炎','剛開始 PD 幾週內，對管子或袋子的塑膠過敏。'],['對 vancomycin 或 icodextrin 的反應',''],['黴菌或寄生蟲','少見。']],nx:['培養還是要做。','沒有不舒服：觀察，多半幾週內自己好。','不好就換不同材質或廠牌的透析液，必要時用抗組織胺或短期類固醇。'],go:[]},
+E_tb:{dx:[['結核性腹膜炎','剛開始可能是 PMN 多。'],['Icodextrin 造成的無菌性腹膜炎',''],['乾腹很久後第一袋','單核球比較多，正常。']],nx:['送 AFB、結核培養與 PCR，驗 ADA。','結核性：四種藥 2 個月，再用 isoniazid 加 rifampicin，總共至少 12 個月。不一定要拔管。','停 icodextrin 看會不會變清。'],go:[]},
+E_hem:{dx:[['血性引流液','月經或排卵最常見。'],['管子磨到、剛做完手術',''],['腎臟或肝臟囊腫破裂、腹膜硬化症、腫瘤','']],nx:['少量：換幾袋室溫透析液，加 heparin 500 U/L 防阻塞。','Hct >2%、一直流或血壓低：做 CT，驗 Hb。','長期 PD 又反覆血性：想到包裹性腹膜硬化。'],go:['dxane','dxpt']},
+E_mal:{dx:[['腹腔腫瘤','淋巴瘤或轉移癌。']],nx:['送細胞學與 flow cytometry，做 CT。'],go:[]},
+E_chy:{dx:[['乳糜液','放管子傷到淋巴管、淋巴瘤、肝硬化。'],['CCB 造成的混濁','Lercanidipine、manidipine 等，停藥幾天就清。'],['急性胰臟炎','引流液 amylase 高。']],nx:['驗引流液的 triglyceride，比血清高就是乳糜。','換掉 CCB 看 3–5 天。','低長鏈脂肪飲食；一直不好就找淋巴瘤。'],go:['dxasc']},
+E_fib:{dx:[['Fibrin','剛放管子或腹膜炎之後常見。']],nx:['每袋加 heparin 500 U/L，不會吸收到身體裡。','流不出來：照 X 光看位置，治療便祕。'],go:[]},
+E_re:{dx:[['剛開始的腹膜炎','細胞數還沒上來。'],['留太久的一袋','']],nx:['下一袋留 2–4 小時再驗一次。','教病人：變混濁或肚子痛，當天就來。'],go:[]}
+},
+f:'腹膜炎（ISPD 2022）：① 混濁或腹痛 ② 留置 ≥2 小時後 WBC >100/µL 且 PMN >50% ③ 培養陽性，三項有兩項。',
+r:['Li PK（ISPD 2022）, Perit Dial Int 2022;42:110 doi:10.1177/08968608221080586','Rocklin MA（非感染性混濁）, Semin Dial 2001;14:37 doi:10.1046/j.1525-139x.2001.00012.x']});
+
 C.push({id:'ktv',cat:'rd',n:'血液透析 Kt/V 全套',d:'spKt/V、eKt/V、stdKt/V、URR、nPCR、脫水速率',kw:'hd dialysis adequacy daugirdas urr npcr std 透析適量',
 i:[{k:'pre',...n('透析前 BUN','mg/dL',10,250,72)},{k:'post',...n('透析後 BUN','mg/dL',2,150,20)},{k:'hdh',...n('透析時間','小時',1,10,4)},{k:'ufl',...n('脫水量','L',0,8,2.4)},{k:'wt',l:'透析後體重'},{k:'frq',...s('每週次數',[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],'3',{def:'3',w:1})},{k:'pos',...s('抽血是哪一次',[['b','週初（長間隔後）'],['m','週中'],['e','週末']],'m',{def:'m',w:1})},{k:'acc',...s('血管通路',[['a','AVF／AVG'],['v','導管']],'a',{def:'a',w:1})},G('要算含殘餘腎功能的 stdKt/V'),opt('sex'),opt('age'),opt('ht'),opt('kru',n('Kru','mL/min',0,15,1.5))],
 c(v){const q=v.post/v.pre,t=v.hdh,N=+(v.frq||3),po=v.pos||'m',day=N===2?(po==='b'?4:3):N===3?(po==='b'?3:2):(po==='b'?2:1),
@@ -1623,12 +1914,20 @@ $('pins').innerHTML=CATS.filter(c=>PIN[c[0]]).map(([id,nm,an])=>{const[t,x,y,a,b
 return`<a href="#cat-${id}" aria-label="${esc(nm)}（${an}）"><path d="M${x} ${y}L${a} ${b}" stroke="#fff" stroke-width="2"/><circle cx="${a}" cy="${b}" r="4" fill="#fff"/><rect x="${x-w/2-2}" y="${y-22}" width="${w+4}" height="44" fill="transparent"/><rect class="pill" x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="14" fill="#fff"/><text x="${x}" y="${y+5}" text-anchor="middle">${esc(t)}</text></a>`}).join('');
 
 const item=q=>`<li><a href="#${q.id}"><b>${esc(q.n)}</b><small>${esc(q.d)}</small></a><button class="star" data-fav="${q.id}" aria-pressed="${fav.includes(q.id)}" aria-label="常用：${esc(q.n)}">${STAR}</button></li>`;
+/* 首頁流程分組：[流程, 按鈕文字, 一排兩格] */
+const FG=[['電解質與酸鹼',[['dxhigh','高血鈉'],['dxhighk','高血鉀'],['dxhighca','高血鈣'],['dxlow','低血鈉'],['dxlowk','低血鉀'],['dxlowca','低血鈣'],['dxlowp','低血磷',1],['dxlowmg','低血鎂',1],['dxacid','代謝性<wbr>酸中毒',1],['dxalk','代謝性<wbr>鹼中毒',1]]],
+['腎臟與血壓',[['dxaki','AKI 原因'],['dxhem','血尿'],['dxprot','蛋白尿'],['dxgn','腎炎<wbr>判讀'],['dxpoly','多尿'],['dxedema','水腫'],['dxdiur','利尿劑<wbr>抗性'],['dxhtn','續發性<wbr>高血壓'],['dxraa','Renin/<wbr>Aldo']]],
+['透析與移植',[['dxidh','透析中<wbr>低血壓'],['dxpdt','PD 液<wbr>混濁'],['dxtx','移植腎<wbr> <span style="white-space:nowrap">Cr 高</span>']]],
+['一般內科',[['dxpleu','胸水'],['dxasc','腹水'],['dxlft','肝功能'],['dxane','貧血',1],['dxpt','PT/aPTT 延長',1]]]];
+/* 標題放不下就縮小，維持一行 */
+function fit(){const h=$('flh');if(!h)return;let z=21;h.style.fontSize='';for(let i=0;i<4&&h.scrollWidth>h.clientWidth;i++){z*=h.clientWidth/h.scrollWidth*.99;h.style.fontSize=z+'px'}}
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
 if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
-h+=`<section><h2>記不住流程？手把手帶你做出診斷</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxlowp','dxlowmg','dxdiur','dxacid','dxalk','dxaki','dxpleu','dxasc','dxlft','dxane','dxpt','dxraa'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div><button type="button" class="wr" data-mail><span>若有想要添加什麼流程或任何建議，</span><span>歡迎寫信✉️給我</span></button></section>`;
+h+=`<section><h2 id="flh">記不住流程？手把手帶你做出診斷</h2><div class="blk">${FG.map(([t,L],i)=>`<div class="gp gp${i+1}"><h3>${t}</h3>${L.map(([d,x,w])=>`<a href="#${d}"${w?' class="h"':''}><span>${x}</span></a>`).join('')}</div>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div><button type="button" class="wr" data-mail><span>若有想添加什麼流程或任何建議，</span><span>歡迎寫信✉️給我</span></button></section>`;
 h+=CATS.map(([id,nm])=>`<section id="sec-${id}"><h2>${esc(nm)}</h2><ul class="items">${C.filter(q=>q.cat===id).map(item).join('')}</ul><button type="button" class="up" data-up>↑ 回到頁首</button></section>`).join('')}
-$('list').innerHTML=h}
+$('list').innerHTML=h;fit()}
 
 const val=k=>S[k]===undefined?'':S[k];
 function field(f){if(f.g)return`<h3>${esc(f.g)}</h3>`;const id='f-'+f.k,l=`${esc(f.l)}${f.opt&&!f.nt?' <i>選填</i>':''}`;
