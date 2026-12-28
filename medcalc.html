@@ -192,6 +192,23 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 #mini{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--gold);color:#2a1030;border:0;width:100%;min-height:52px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
 #mini span{font-size:13.5px;font-weight:700;line-height:1.25}#mini b{font:700 21px/1.15 Barlow,"Noto Sans TC",sans-serif;text-align:right}
 @media(min-width:900px){.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}#out{margin-top:0;position:sticky;top:76px}#mini{display:none!important}.bar h1{font-size:23px}}
+/* 寫信給我 */
+.wr{display:block;width:100%;margin-top:26px;padding:10px 14px;border:0;border-radius:10px;background:var(--pas);color:#fff;font-weight:700;line-height:1.45;text-align:center;min-height:48px}
+.wr span{display:inline-block}
+#mail{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);overflow:auto}
+#mail::backdrop{background:rgb(42 16 48/.55)}
+.mh{display:flex;align-items:center;justify-content:space-between;background:var(--pas);color:#fff;padding:6px 6px 6px 18px}
+.mh h2{font-size:19px;font-weight:900;outline:0;border:0;padding:0;margin:0}
+.mh button{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:10px}
+#mform{padding:18px;display:grid;gap:16px}
+#mform label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}#mform label i{font-style:normal;font-weight:400;color:var(--mute);font-size:14px}
+#mform textarea,#mform input[type=email]{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:11px 13px;font-size:16px;line-height:1.55}
+#mform textarea{height:150px;resize:vertical}
+#mform p{font-size:14px;color:var(--mute);margin-top:6px}#mform p.er{color:var(--bad);font-weight:700;margin:0}
+.ma{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.ma button,#mok button{min-height:48px;border-radius:10px;font-weight:700;border:1.5px solid var(--link);background:none;color:var(--link)}
+.ma .go{background:var(--pas);border-color:var(--pas);color:#fff}.ma .go:disabled{opacity:.6;cursor:default}
+#mok{padding:32px 22px 22px;text-align:center;display:grid;gap:8px}#mok b{font-size:21px;font-weight:900}#mok p{color:var(--mute)}#mok button{margin-top:14px}
 </style>
 <div class="bar"><div class="wrap"><a href="#home" id="back" aria-label="回目錄"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></a><h1 id="cname"></h1><button class="star" id="cstar" aria-label="加入常用"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg></button></div></div>
 <div class="pt"><div class="wrap"><span id="who"></span><button id="reset">換病人（清空）</button></div></div>
@@ -205,8 +222,14 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 
 <footer><div class="wrap">
   <p>給醫療專業人員輔助計算用，不是醫療器材，也沒有取代臨床判斷。劑量請再核對仿單與院內規範。</p>
-  <p>輸入的數值只在這一頁裡計算，不會上傳，關掉頁面就清掉；只有「常用」清單會記在這台裝置上。</p>
+  <p>輸入的數值只在這一頁裡計算，不會上傳，關掉頁面就清掉；只有「常用」清單會記在這台裝置上。「寫信給我」的內容則會透過 Web3Forms 寄出。</p>
 </div></footer>
+<dialog id="mail" aria-labelledby="mttl"><div class="mh"><h2 id="mttl" tabindex="-1" autofocus>寫信給我</h2><button type="button" data-mx aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+<form id="mform" novalidate><div><label for="mt">想加什麼流程，或有什麼建議？</label><textarea id="mt" maxlength="4000" aria-describedby="mnt"></textarea><p id="mnt">請不要寫病人的姓名、病歷號等個資。</p></div>
+<div><label for="mf">你的 email <i>選填，方便我回覆</i></label><input id="mf" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200"></div>
+<input type="checkbox" id="mbot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p class="er" id="mer" role="alert" hidden></p>
+<div class="ma"><button type="button" data-mx>取消</button><button type="submit" class="go" id="mgo">送出</button></div></form>
+<div id="mok" hidden><b id="mokt" tabindex="-1">已送出，謝謝你的建議</b><p>我會收到這封信。</p><button type="button" data-mx>關閉</button></div></dialog>
 
 <script id="core">
 /* ===== 計算核心：每個計算機一個物件，不碰畫面，方便單獨驗算 ===== */
@@ -1603,7 +1626,7 @@ const item=q=>`<li><a href="#${q.id}"><b>${esc(q.n)}</b><small>${esc(q.d)}</smal
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
 if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
-h+=`<section><h2>記不住流程？手把手帶你做出診斷</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxlowp','dxlowmg','dxdiur','dxacid','dxalk','dxaki','dxpleu','dxasc','dxlft','dxane','dxpt','dxraa'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>`;
+h+=`<section><h2>記不住流程？手把手帶你做出診斷</h2><div class="links g3">${['dxhigh','dxhighk','dxhighca','dxlow','dxlowk','dxlowca','dxlowp','dxlowmg','dxdiur','dxacid','dxalk','dxaki','dxpleu','dxasc','dxlft','dxane','dxpt','dxraa'].map(i=>`<a href="#${i}">${esc(C.find(q=>q.id===i).short)}</a>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div><button type="button" class="wr" data-mail><span>若有想要添加什麼流程或任何建議，</span><span>歡迎寫信✉️給我</span></button></section>`;
 h+=CATS.map(([id,nm])=>`<section id="sec-${id}"><h2>${esc(nm)}</h2><ul class="items">${C.filter(q=>q.cat===id).map(item).join('')}</ul><button type="button" class="up" data-up>↑ 回到頁首</button></section>`).join('')}
 $('list').innerHTML=h}
 
@@ -1677,6 +1700,17 @@ $('demo').addEventListener('click',()=>{for(const f of cur.i)if(!f.g&&f.eg!==und
 $('mini').addEventListener('click',()=>$('out').scrollIntoView({block:'start'}));
 $('copy').addEventListener('click',async()=>{const o=last;if(!o||o.miss||o.err)return;const inp=cur.i.filter(f=>!f.g&&has(S[f.k])).map(f=>f.t==='c'?f.l:f.t==='s'?`${f.l} ${(f.op.find(x=>x[0]===S[f.k])||['',''])[1]}`:`${f.l} ${S[f.k]}${f.u?' '+f.u:''}`).join('，');
 const t=[(S._demo?'【範例數字】':'')+cur.n,...(cur.tree?steps().map(x=>cur.tree[x.n].t+'：'+cur.tree[x.n].a[x.a][0]):['輸入：'+inp]),...o.big.map(b=>`${b.l}：${b.v}${b.u?' '+b.u:''}${b.n?`（${b.n}）`:''}`),...o.rows.map(r=>`${r.l}：${r.v}${r.u?' '+r.u:''}`),...[...document.querySelectorAll('#out .ab[open]')].map(d=>d.dataset.c)].join('\n'),b=$('copy');try{await navigator.clipboard.writeText(t);b.textContent='已複製'}catch(e){b.textContent='無法複製，請長按選取'}setTimeout(()=>b.textContent='複製結果',1800)});
+/* ---- 寫信給我（Web3Forms） ---- */
+const MKEY='43d78962-5ed6-4d70-8e23-82bdf0ad2711',mbox=$('mail'),merr=t=>{$('mer').textContent=t;$('mer').hidden=!t};
+addEventListener('click',e=>{if(e.target.closest('[data-mail]')){$('mform').hidden=false;$('mok').hidden=true;merr('');mbox.showModal()}else if(e.target===mbox||e.target.closest('[data-mx]'))mbox.close()});
+$('mform').addEventListener('submit',async e=>{e.preventDefault();const t=$('mt').value.trim(),m=$('mf').value.trim(),go=$('mgo');if(go.disabled)return;
+if(!t){merr('先寫一點內容再送出。');$('mt').focus();return}if(m&&!/^\S+@\S+\.\S+$/.test(m)){merr('email 好像打錯了，請再看一下。不想留也可以空著。');$('mf').focus();return}
+if(!MKEY){merr('這是預覽版，還沒接上信箱，所以不會真的寄出。');return}
+merr('');go.disabled=true;go.textContent='寄送中…';const c=new AbortController(),k=setTimeout(()=>c.abort(),20000);let ok=false,w='沒有送出去。內容還留著，請過一下再試。';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:MKEY,subject:'腎臟科計算機：有人寫信給你',from_name:'腎臟科計算機',...(m?{email:m}:{}),message:t,botcheck:$('mbot').checked}),signal:c.signal});
+const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;if(r.status===429)w='現在寄信的人太多。內容還留著，請過一下再試。'}catch(x){}
+clearTimeout(k);go.disabled=false;go.textContent='送出';if(!ok){merr(w);return}
+$('mt').value='';$('mform').hidden=true;$('mok').hidden=false;$('mokt').focus()});
 const start=d=>{if(d&&d.S)S=d.S;if(d&&d.W)W=d.W;route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
