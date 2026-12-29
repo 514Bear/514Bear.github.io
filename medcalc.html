@@ -2335,5 +2335,17 @@ const start=d=>{if(d&&d.S)S=d.S;if(d&&d.W)W=d.W;route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<script>
+// 瀏覽次數：GoatCounter（網站代碼 bear-calc）。只在正式網站上計數，預覽和自己電腦上打開都不算
+if (/^(bearwu\.pages\.dev|514bear\.github\.io)$/i.test(location.hostname)) {
+  // 去掉 .html 和網址後面的追蹤碼，同一頁才不會被拆成好幾筆
+  window.goatcounter = { path: function () { return location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') || '/'; } };
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://bear-calc.goatcounter.com/count');
+  document.body.appendChild(gc);
+}
+</script>
 </body>
 </html>

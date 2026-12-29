@@ -1,13 +1,15 @@
 # 每行放一個連結，格式：標題 | 說明 | 網址
+# 給民眾看的，行尾再加「| 民眾」：民眾版會排到最前面，醫護版排到最後面。沒加的就當作給醫護看的。
+# 自己做的網頁不用列在這裡；想標成給民眾看的，加一行：檔名.html | 民眾
 # 開頭有 # 的這幾行是說明，不會出現在首頁。
 # 範例：
 # 低鈉飲食怎麼開始 | 三分鐘看懂 | https://youtu.be/影片代碼
 #
 # 從下一行開始貼：
 心腎症候群 | 台灣內科醫學會 會員大會 | https://youtu.be/NLZzbk07fzI
-沉默的腎臟 | 三個數字看懂它，三個地雷別踩它 |https://youtu.be/j8djooCAP38?si=LrsOM8K1_oBZCFUn
+沉默的腎臟 | 三個數字看懂它，三個地雷別踩它 |https://youtu.be/j8djooCAP38?si=LrsOM8K1_oBZCFUn | 民眾
 CXR 心胸比 (CTR) 輔助判讀工具 | 本機瀏覽器推論 | https://bear-cxr.netlify.app
-降血壓未留意致腎功能惡化 | https://udn.com/news/amp/story/7266/9846480?fbclid=IwY2xjawWY8_FleHRuA2FlbQIxMQBwZG9mBXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR8eH97n61ejvsKFJF6UcUGzGr3v9Ufr4py_FfjeZH9vigm8QzhF3N9MMdBMvg_aem_b6mFZDmJZfooLSoctJ0CLQ
+降血壓未留意致腎功能惡化 | https://udn.com/news/amp/story/7266/9846480?fbclid=IwY2xjawWY8_FleHRuA2FlbQIxMQBwZG9mBXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR8eH97n61ejvsKFJF6UcUGzGr3v9Ufr4py_FfjeZH9vigm8QzhF3N9MMdBMvg_aem_b6mFZDmJZfooLSoctJ0CLQ | 民眾
 腎臟臨床試驗速覽 | landmark trials |https://muse.ai/s/nephro-note-ng6xqxkdo8xdmp/ThOmgFCDUP6CLCf-a9YpjOlAiXRl9I2c4Ds6itjl4tY
 雙北南區大小事 | 新店・文山・大安・中和・永和 | https://muse.ai/s/shuang-bei-nan-qu-da-xiao-shi-e533c2bf-xcw6xudxdxvxt0xlxw/bEAag6Bbq3GJBij1pYctfpWM4LYY91t6djjL6E5wfGw
 
