@@ -2,31 +2,31 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>腎臟科計算機</title>
-<meta name="description" content="電解質到抗生素劑量都有">
+<title>Nephro｜腎臟科 診斷流程 &amp; 計算機</title>
+<meta name="description" content="腎臟科常用流程與計算機，電解質到抗生素劑量都有">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="腎臟計算機">
-<meta name="theme-color" content="#a80f58">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<meta name="theme-color" content="#046a90">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
-/* 配色取自 PAS 染色：洋紅基底膜、淡粉胞質、紫色細胞核，加上尿液的金黃 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c0b1a);--ink:light-dark(#2a1030,#f8e8f0);--soft:light-dark(#fdeef5,#2e142a);--line:light-dark(#efc9da,#553049);--pas:light-dark(#a80f58,#7a0a40);--link:light-dark(#a80f58,#ff8fbf);--mute:light-dark(#6d4a66,#c9a3ba);--gold:#f5c518;--field:light-dark(#ffffff,#1c0b1a);--ok:light-dark(#1b6b45,#7fdcb0);--warn:light-dark(#8a5300,#ffc766);--bad:light-dark(#b3121d,#ff9a94)}
+/* 配色取自小熊醫師：鏡框藍、刷手服藍、白袍縫線、膚色底，加上尿液的金黃（和 bearwu.pages.dev 首頁同一套） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c28);--ink:light-dark(#0d2c3e,#e6f0f5);--head:light-dark(#084c6f,#f1f8fb);--soft:light-dark(#e8f3f8,#112f3f);--skin:light-dark(#fde4d5,#0f2a39);--line:light-dark(#bdd8e5,#2b5163);--seam:light-dark(#a9cbdd,#4f8aa5);--pas:light-dark(#084c6f,#0a5f88);--link:light-dark(#046a90,#86cfee);--mute:light-dark(#496574,#a5c1ce);--gold:#f5c518;--field:light-dark(#ffffff,#081c28);--ok:light-dark(#1b6b45,#7fdcb0);--warn:light-dark(#8a5300,#ffc766);--bad:light-dark(#b3121d,#ff9a94);--h1:light-dark(#046a90,#07597c);--h2:light-dark(#075879,#064763);--h3:light-dark(#084463,#05364d);--round:Huninn,"jf-openhuninn-2.0","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 .wrap{max-width:1160px;margin:auto;padding-inline:16px}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1,h2,h3,p{margin:0}a{color:var(--link)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}:is(.top,.bar,.mh,.pks,footer) :focus-visible{outline-color:var(--gold)}
+h1,h2,h3,p{margin:0}h1,h2,h3,.rd{font-family:var(--round);font-synthesis:none}a{color:var(--link)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
 .fbh,.fbh *,.fbh-beside,.fbh-link{box-sizing:border-box}
 body:has(>.fbh){margin-top:0!important;padding-top:0!important;flex-wrap:wrap;align-content:flex-start}
-.fbh{flex:none;grid-column:1/-1;justify-self:stretch;align-self:flex-start;width:100%;max-width:none;margin:0 0 28px;padding:28px 0;background:#a80f58;color:#fff;box-shadow:0 0 0 100vmax #a80f58;clip-path:inset(0 -100vmax);text-align:left}
+.fbh{flex:none;grid-column:1/-1;justify-self:stretch;align-self:flex-start;width:100%;max-width:none;margin:0 0 28px;padding:28px 0;background:#084c6f;color:#fff;box-shadow:0 0 0 100vmax #084c6f;clip-path:inset(0 -100vmax);text-align:left}
 .fbh-in{display:flex;align-items:center;gap:20px;width:100%;max-width:800px;margin:0 auto;padding:0 20px}
 a.fbh-link{display:block;flex:none;width:76px;height:76px;padding:0;border:0;border-radius:50%;background:none}
 a.fbh-link img{display:block;width:100%;height:100%;max-width:none;margin:0;border:2px solid #fff;border-radius:50%;object-fit:cover}
@@ -43,55 +43,59 @@ a.fbh-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 <main id="home">
 <style>
-.top{background:var(--pas);color:#fff;overflow:hidden}
-.top .wrap{padding-block:22px 12px}
-.top h1{font-weight:900;font-size:clamp(32px,8vw,48px);line-height:1.08;text-wrap:balance}
-.top p{margin-top:6px;color:#ffe3ef;font-size:15px}
-.find{display:flex;margin-top:14px;background:#fff;border-radius:12px;overflow:hidden}
-.find input{flex:1;border:0;background:none;color:#2a1030;height:50px;padding:0 16px;font-size:17px;outline-offset:-3px}
-.find input::placeholder{color:#7d5a74}
-.find button{border:0;background:none;color:#a80f58;width:56px;font-weight:700}
+.top{background:linear-gradient(var(--h1) calc(100% - 14px),var(--bg) 0);color:#fff;overflow:hidden}
+.top .wrap{padding-block:22px 0}
+.top h1{font-weight:700;font-size:clamp(28px,8vw,44px);line-height:1.22}.top h1 span{display:block;white-space:nowrap}.top h1 i{font-style:normal;font-weight:400;opacity:.6;margin:0 -.2em}
+.top p{margin-top:10px;color:#d6ebf5;font-size:15px}.top p span{display:inline-block}
+.find{display:flex;align-items:center;margin-top:12px;background:#fff;border-radius:16px;overflow:hidden}
+.find svg{flex:none;width:22px;margin-left:14px;fill:none;stroke:#046a90;stroke-width:2.6;stroke-linecap:round}
+.find input{flex:1;border:0;background:none;color:#0d2c3e;height:52px;padding:0 12px 0 10px;font-size:17px;outline:0!important}.find:focus-within{box-shadow:0 0 0 3px var(--gold)}
+.find input::placeholder{color:#5d7a89}
+.find button{border:0;background:none;color:#084c6f;width:56px;font-weight:700}
 #map{display:block;width:100%;max-width:560px;height:auto;margin:8px auto 0;overflow:visible}
-#map a{cursor:pointer;text-decoration:none}#map text{font:700 14px "Noto Sans TC","PingFang TC",sans-serif;fill:#8f0b4a}
+#map a{cursor:pointer;text-decoration:none}#map text{font:700 14.500px var(--round);font-synthesis:none;fill:#084c6f}.m1{fill:var(--h2)}.m2{fill:var(--h3)}.m0{fill:var(--bg)}.top .wrap>div{position:relative;z-index:1}
 #map a:hover .pill,#map a:focus-visible .pill{fill:var(--gold)}
-@media(min-width:800px){.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:28px}#map{margin:0}}
+@media(min-width:800px){.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-block:28px 0}#map{margin:0}}
 </style>
 <header class="top"><div class="wrap">
   <div>
-    <div class="fbh-beside"><a class="fbh-link" href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="76" height="76" alt="前往作者FB"></a><h1>腎臟科計算機</h1></div>
-    <p>點腎元上的位置找分類，或直接搜尋。<span id="count"></span></p>
-    <form class="find" id="find" role="search"><input id="q" type="search" autocomplete="off" placeholder="搜尋：Kt/V、FENa、ARR、KFRE" aria-label="搜尋計算機"><button type="button" id="qx" hidden>清除</button></form>
+    <div class="fbh-beside"><a class="fbh-link" href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="76" height="76" alt="前往作者FB"></a><h1 id="ttl"><span>Nephro <i>｜</i> 腎臟科</span><span>診斷流程 &amp; 計算機</span></h1></div>
+    <p><span id="count"></span><span>點腎元或直接搜尋。</span></p>
+    <form class="find" id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><input id="q" type="search" autocomplete="off" placeholder="搜尋：Kt/V、FENa、ARR、KFRE" aria-label="搜尋計算機"><button type="button" id="qx" hidden>清除</button></form>
   </div>
-  <svg id="map" viewBox="0 0 360 288" role="group" aria-label="腎元分類圖">
+  <svg id="map" viewBox="0 0 360 318" role="group" aria-label="腎元分類圖">
+    <defs><linearGradient id="u" gradientUnits="userSpaceOnUse" x1="184" y1="0" x2="318" y2="0"><stop stop-color="#fff6d6"/><stop offset=".28" stop-color="#ffeb9e"/><stop offset="1" stop-color="#f5c518"/></linearGradient></defs>
+    <!-- 皮質、外髓、內髓：越往下越深 -->
+    <path class="m1" d="M-3000 196H-80C40 196 84 160 188 160S330 196 440 196H3000V320H-3000z"/>
+    <path class="m2" d="M-3000 256H-80C60 256 112 226 208 226S340 256 440 256H3000V320H-3000z"/>
+    <path class="m0" d="M-3000 291H3000V330H-3000z"/>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
       <!-- 血管 -->
-      <path d="M-20 70C20 68 40 72 68 80" stroke="#ff5a5f" stroke-width="13"/>
-      <path d="M68 94C44 98 26 108 -20 112" stroke="#6b3fa0" stroke-width="11"/>
+      <path d="M-24 70C20 68 40 72 68 80" stroke="#fa7d69" stroke-width="13" stroke-linecap="butt"/>
+      <path d="M68 94C44 98 26 108 -24 113" stroke="#d65f4c" stroke-width="11" stroke-linecap="butt"/>
       <!-- 腎小管壁 -->
-      <g stroke="#ffc4da" stroke-width="19">
-        <path d="M146 88C168 88 158 56 182 56C206 56 200 100 180 104C162 108 164 132 184 134C198 136 200 148 200 162V232C200 258 230 258 230 232V128C230 104 248 104 248 82C248 58 274 58 274 82C274 106 292 104 312 108"/>
-      </g>
-      <path d="M322 76V300" stroke="#ffc4da" stroke-width="27"/>
+      <path d="M146 88C168 88 158 56 182 56C206 56 200 100 180 104C162 108 164 132 184 134C198 136 200 148 200 162V232C200 258 230 258 230 232V128C230 104 248 104 248 82C248 58 274 58 274 82C274 106 292 104 312 108" stroke="#b9d9e8" stroke-width="19"/>
+      <path d="M322 76V240" stroke="#b9d9e8" stroke-width="27"/><path d="M322 230V303" stroke="#b9d9e8" stroke-width="27" stroke-linecap="butt"/>
       <!-- 濾液，越往下越金黃 -->
-      <path d="M140 88C168 88 158 56 182 56C206 56 200 100 180 104C162 108 164 132 184 134C198 136 200 148 200 162V232" stroke="#fff3c4" stroke-width="8"/>
-      <path d="M200 232C200 258 230 258 230 232V128" stroke="#ffe486" stroke-width="7"/>
-      <path d="M230 128C230 104 248 104 248 82C248 58 274 58 274 82C274 106 292 104 320 108" stroke="#fbd64a" stroke-width="8"/>
-      <path d="M322 86V300" stroke="#f5c518" stroke-width="14"/>
+      <path d="M140 88C168 88 158 56 182 56C206 56 200 100 180 104C162 108 164 132 184 134C198 136 200 148 200 162V232C200 258 230 258 230 232V128C230 104 248 104 248 82C248 58 274 58 274 82C274 106 292 104 320 108" stroke="url(#u)" stroke-width="8"/>
+      <path d="M322 86V240" stroke="#f5c518" stroke-width="14"/><path d="M322 230V303" stroke="#f5c518" stroke-width="14" stroke-linecap="butt"/>
     </g>
+    <ellipse cx="-24" cy="70" rx="4" ry="6.500" fill="#c4523f"/><ellipse cx="-24" cy="113" rx="3.600" ry="5.500" fill="#a03f2f"/>
+    <path d="M322 304c0 0-5 5.300-5 9a5 5 0 0 0 10 0c0-3.700-5-9-5-9z" fill="#f5c518"/>
     <!-- 鮑氏囊與微血管叢 -->
-    <circle cx="106" cy="88" r="45" fill="#fff3c4" stroke="#ffc4da" stroke-width="8"/>
-    <g fill="none" stroke="#e02f7d" stroke-width="7" stroke-linecap="round"><path d="M70 82C76 58 98 60 92 76S72 82 84 92"/><path d="M92 76C96 50 122 56 114 74S96 78 104 90"/><path d="M114 74C126 56 142 74 130 86S108 84 118 98"/><path d="M84 92C70 104 88 122 98 110S92 94 104 90"/><path d="M98 110C104 126 128 122 122 108S110 98 118 98"/><path d="M70 92C62 88 66 82 70 82"/></g>
-    <g fill="#4b2a7b"><circle cx="99" cy="88" r="3"/><circle cx="112" cy="94" r="3"/><circle cx="106" cy="76" r="2.6"/><circle cx="91" cy="101" r="2.6"/><circle cx="122" cy="84" r="2.6"/><circle cx="66" cy="70" r="3.4"/><circle cx="73" cy="104" r="3.4"/></g>
+    <circle cx="106" cy="88" r="45" fill="#fff6d6" stroke="#b9d9e8" stroke-width="8"/>
+    <g fill="none" stroke="#fa7d69" stroke-width="7" stroke-linecap="round"><path d="M70 82C76 58 98 60 92 76S72 82 84 92"/><path d="M92 76C96 50 122 56 114 74S96 78 104 90"/><path d="M114 74C126 56 142 74 130 86S108 84 118 98"/><path d="M84 92C70 104 88 122 98 110S92 94 104 90"/><path d="M98 110C104 126 128 122 122 108S110 98 118 98"/><path d="M70 92C62 88 66 82 70 82"/></g>
+    <g fill="#084c6f"><circle cx="99" cy="88" r="3"/><circle cx="112" cy="94" r="3"/><circle cx="106" cy="76" r="2.6"/><circle cx="91" cy="101" r="2.6"/><circle cx="122" cy="84" r="2.6"/><circle cx="66" cy="70" r="3.4"/><circle cx="73" cy="104" r="3.4"/></g>
     <!-- 間質細胞 -->
-    <g fill="#e9a3c5"><path d="M36 196l12 6 12-6-6 11 7 10-13-4-11 5 5-11z"/><path d="M96 206l9 7 12-4-7 9 5 11-11-6-10 5 4-10z"/><path d="M262 176l9 6 11-4-6 10 5 9-11-4-9 5 3-10z"/><path d="M272 246l9 5 10-5-5 9 5 9-10-4-9 4 4-9z"/></g>
+    <g fill="#5aa9c9"><path d="M36 196l12 6 12-6-6 11 7 10-13-4-11 5 5-11z"/><path d="M96 206l9 7 12-4-7 9 5 11-11-6-10 5 4-10z"/><path d="M262 176l9 6 11-4-6 10 5 9-11-4-9 5 3-10z"/><path d="M272 246l9 5 10-5-5 9 5 9-10-4-9 4 4-9z"/></g>
     <g id="pins"></g>
   </svg>
 </div></header>
 
 <style>
-#list{padding-block:22px 40px}#list .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:0}#list .links.g3{grid-template-columns:repeat(3,minmax(0,1fr))}#list .links a{justify-content:center;text-align:center;text-wrap:balance;font-size:16px;min-height:50px}#list .links.g3 a{padding-inline:4px;font-size:clamp(14px,4.1vw,16px)}
-#list section{margin-bottom:28px;scroll-margin-top:12px}
-#list h2{font-weight:900;font-size:21px;line-height:1.2;margin-bottom:8px}
+:is(#list,#clist){padding-block:22px 40px}#list{padding-top:14px}#list:has(.cal){padding-bottom:0}:is(#list,#clist) .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:0}:is(#list,#clist) .links.g3{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#list,#clist) .links a{justify-content:center;text-align:center;text-wrap:balance;font-size:16px;min-height:50px}:is(#list,#clist) .links.g3 a{padding-inline:4px;font-size:clamp(14px,4.1vw,16px)}
+:is(#list,#clist) section{margin-bottom:28px;scroll-margin-top:12px}
+:is(#list,#clist) h2{font-weight:700;font-size:23px;line-height:1.25;margin-bottom:10px;color:var(--head)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 28px;list-style:none;margin:0;padding:0;border-top:2px solid var(--pas)}
 .items li{display:flex;border-bottom:1px solid var(--line)}
 .items a{flex:1;padding:11px 0;color:var(--ink);text-decoration:none;line-height:1.35}
@@ -101,24 +105,38 @@ a.fbh-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .star svg{width:22px;fill:none;stroke:var(--mute);stroke-width:1.8}.star[aria-pressed=true] svg{fill:var(--gold);stroke:#b98f00}
 .up{display:block;margin-left:auto;border:0;background:none;color:var(--link);font-weight:700;font-size:15px;min-height:46px;padding:0 0 0 16px}
 .none{padding:24px 0;color:var(--mute)}
-footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34px;max-width:1160px}footer p{max-width:70ch}footer p+p{margin-top:8px}
+footer{background:light-dark(#084463,#05141d);color:#d3e6ef;font-size:14px}footer .wrap{padding-block:22px 34px;max-width:1160px}footer p{max-width:70ch}footer p+p{margin-top:8px}
+/* 計算機：刷手服口袋，口袋裡插著一張小抄 */
+#list .cal{margin:0;padding:26px 0 30px;background:var(--skin);box-shadow:0 0 0 100vmax var(--skin);clip-path:inset(0 -100vmax)}
+.cal h3{font-size:18px;line-height:1.3;font-weight:700;margin:18px 0 16px;color:var(--head)}.two>div+div>h3{margin-top:30px}.two>div:first-child>h3{margin-top:10px}
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.pks a{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:69px;padding:17px 4px 9px;border-radius:4px 4px 20px 20px;background:light-dark(#046a90,#07658a);color:#fff;font-family:var(--round);font-synthesis:none;font-weight:700;font-size:clamp(14.5px,4.2vw,16.5px);line-height:1.3;text-decoration:none;text-wrap:balance;word-break:keep-all}
+.pks a::before{content:"";position:absolute;bottom:100%;left:11px;right:11px;height:7px;border-radius:4px 4px 0 0;background:light-dark(#fff,#d5e4eb);transition:height .16s ease-out}.pks a:hover::before,.pks a:active::before,.pks a:focus-visible::before{height:12px}
+.pks a::after{content:"";position:absolute;top:8px;left:4px;right:4px;border-top:1.500px dashed #8cc3da}
+.pks a.hot{background:var(--gold);color:#0d2c3e}.pks a.hot::after{border-top-color:#8f6c00}.pks a.hot:focus-visible{outline-color:var(--link)}
+.all{margin-top:10px;text-align:center}.all a{display:inline-block;padding:12px 16px;font-weight:700;font-size:15px}
 </style>
 <div class="wrap" id="list"></div>
 </main>
 
+<main id="cats" hidden>
+<div class="bar"><div class="wrap"><a href="#home" aria-label="回首頁"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></a><h1 id="ctitle"></h1></div></div>
+<div class="wrap" id="clist"></div>
+</main>
+
 <main id="calc" hidden>
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--pas);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#7fb9d1 58%,#0000 0) 0 calc(100% - 4px)/12px 1.500px repeat-x,var(--h1);color:#fff}
 .bar .wrap{display:flex;align-items:center;gap:4px;min-height:58px}
 .bar a{color:#fff;text-decoration:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;flex:none}
 .bar a svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.4}
-.bar h1{flex:1;font-weight:900;font-size:19px;line-height:1.25}
+.bar h1{flex:1;font-weight:700;font-size:20px;line-height:1.25}
 .bar .star svg{stroke:#fff}
-.pt{background:var(--soft);font-size:14px}
-.pt .wrap{display:flex;gap:10px;align-items:center;min-height:46px}
+.pt{background:var(--skin);font-size:14px;line-height:1.4}
+.pt .wrap{display:flex;gap:10px;align-items:center;min-height:46px;padding-block:3px}
 .pt span{flex:1}.pt button{border:0;background:none;color:var(--link);font-weight:700;min-height:44px;flex:none}
 .duo{padding-block:14px 90px}
-.lead{color:var(--mute);font-size:15px;margin-bottom:10px;max-width:60ch}
+.lead{text-wrap:balance;color:var(--mute);font-size:15px;margin-bottom:10px;max-width:60ch}
 #form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 #form h3{grid-column:1/-1;font-size:15px;font-weight:700;margin-top:6px;border-bottom:1px solid var(--line);padding-bottom:3px}
 .f label,.f .lb{display:block;font-size:14px;line-height:1.3;margin-bottom:4px;font-weight:700}
@@ -131,7 +149,7 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .f .hint{font-size:13px;line-height:1.35;color:var(--warn);margin-top:3px}.f .auto{color:var(--ok)}
 .w2{grid-column:1/-1}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--field);border-radius:10px;min-height:46px;padding:4px 10px;font-size:15px;line-height:1.25}
+.seg button{flex:1 1 auto;border:1.5px solid var(--line);background:var(--field);border-radius:10px;min-height:48px;padding:4px 10px;font-size:15px;line-height:1.25}.seg.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg button[aria-pressed=true]{background:var(--pas);border-color:var(--pas);color:#fff;font-weight:700}
 .seg.num{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.seg.num button{padding:0;font-size:17px}.nt{font-size:14px;line-height:1.45;color:var(--mute);margin:0 0 6px}.nt span{display:inline-block;margin-right:12px}
 .ck button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--field);border-radius:10px;min-height:48px;padding:6px 12px;font-size:15.5px;line-height:1.35}
@@ -142,17 +160,17 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .btn{border:1.5px solid var(--link);background:none;color:var(--link);border-radius:10px;min-height:46px;padding:0 16px;font-weight:700}
 .btn.on{background:var(--pas);border-color:var(--pas);color:#fff}
 #out{margin-top:20px;scroll-margin-top:72px}
-.big{background:var(--gold);color:#2a1030;border-radius:14px;padding:14px 16px 16px}
+.big{background:var(--gold);color:#0d2c3e;border-radius:16px;padding:14px 16px 16px}
 .big+.big{margin-top:8px}
 .big .l{font-size:14.5px;font-weight:700;line-height:1.3}
 .big .v{font:700 44px/1.05 Barlow,"Noto Sans TC",sans-serif;margin-top:4px;overflow-wrap:anywhere}
-.big .v.txt{font:900 25px/1.25 "Noto Sans TC","PingFang TC",sans-serif}
+.big .v.txt{font:700 26px/1.25 var(--round);font-synthesis:none}
 .big .v small{font:500 16px Barlow,"Noto Sans TC",sans-serif}
 .big .n{font-size:15px;font-weight:700;margin-top:4px}
-.wait{background:var(--soft);border-radius:14px;padding:16px;color:var(--mute)}
+.wait{background:var(--soft);border-radius:16px;padding:16px;color:var(--mute)}
 .msgs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .msgs li{padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px;line-height:1.5}
-.msgs li b{margin-right:.4em}.msgs .ok b{color:var(--ok)}.msgs .warn b{color:var(--warn)}.msgs .bad b{color:var(--bad)}.msgs .bad{outline:1.5px solid var(--bad)}
+.msgs li b{margin-right:.4em}.msgs .ok b{color:var(--ok)}.msgs .warn b{color:var(--warn)}.msgs .bad b{color:var(--bad)}.msgs .bad{outline:1.5px solid var(--bad);background:light-dark(#fdeeea,#33201f)}
 .rows{margin:14px 0 0}
 .rows div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}
 .rows dt{font-size:15px;line-height:1.35}.rows dt small{display:block;color:var(--mute);font-size:13px}
@@ -160,7 +178,7 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .rows .bad{color:var(--bad)}.rows .warn{color:var(--warn)}.rows .ok{color:var(--ok)}
 .tb{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
 .tb th,.tb td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.tb th{font-size:13.5px}
-.tb td+td,.tb th+th{text-align:right}.tb .hit{background:var(--gold);color:#2a1030;font-weight:700}
+.tb td+td,.tb th+th{text-align:right}.tb .hit{background:var(--gold);color:#0d2c3e;font-weight:700}
 .heat{table-layout:fixed}.heat th+th,.heat td,.heat td+td{text-align:center}.heat td{border:2px solid var(--bg);color:#24102a}
 .heat .r1{background:#9fd8a8}.heat .r2{background:#ffe08a}.heat .r3{background:#ffb066}.heat .r4{background:#f5827d}
 .heat th[scope=row]{font-size:13px;white-space:nowrap}.heat .me{outline:4px solid var(--ink);outline-offset:-4px;font-weight:900}
@@ -169,42 +187,49 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .ab summary b{font-size:16px}.ab summary b small{font-weight:400;color:var(--mute)}.ab em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--mute)}.ab em.adj{color:var(--warn)}.ab em.x{color:var(--bad)}
 .ab summary span{grid-column:1/-1;font-size:15px}.ab span small{display:block;font-size:13.5px;color:var(--mute)}.ab i{font-style:normal;font-size:12.5px;color:var(--mute)}
 .ab .tb{margin-top:0}.ab .tb th{width:34%;font-weight:700}.ab .tb td{text-align:left}.ab .tb .hit i{color:inherit}.ab p{font-size:14.5px;margin:8px 0}.ab .s{font-size:13.5px}.ab .s a{display:inline-block;padding:5px 0}
-.src{margin-top:20px;font-size:14px;line-height:1.55}
-.src summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}
+.src{margin-top:10px;font-size:14px;line-height:1.55}
+.src summary,.map summary{font-weight:700;font-size:16px;min-height:50px;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--link);border:1.5px solid var(--line);border-radius:12px;list-style:none}.src summary::-webkit-details-marker,.map summary::-webkit-details-marker{display:none}.src summary::after,.map summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 3px 0 0;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}[open]>summary::after{transform:rotate(225deg);margin-top:5px}.src[open] summary,.map[open]>summary{margin-bottom:12px}
 .src p{overflow-wrap:anywhere}.src p+p{margin-top:8px}
 .way{list-style:none;margin:0;padding:0}
-.way li{position:relative;padding:0 0 10px 26px}.way li::before{content:"";position:absolute;left:7px;top:20px;bottom:-8px;width:3px;background:var(--pas)}.way li::after{content:"";position:absolute;left:1px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--pas)}
+/* 走過的題目畫成腎小管，濾液越往下越金黃 */
+.way li{--u:#f5c518;position:relative;padding:0 0 10px 30px}.way li:nth-child(1){--u:#fff3c0}.way li:nth-child(2){--u:#ffe88f}.way li:nth-child(3){--u:#fcdc62}.way li:nth-child(4){--u:#f8cf38}
+.way li::before{content:"";position:absolute;left:4px;top:20px;bottom:-12px;width:12px;background:linear-gradient(90deg,var(--seam) 3.500px,var(--u) 0 8.500px,var(--seam) 0)}.way li::after{content:"";box-sizing:border-box;position:absolute;left:0;top:12px;width:20px;height:20px;border-radius:50%;background:var(--u);border:4px solid var(--seam)}
+.way.fin{margin-bottom:12px}.way.fin li:last-child::before{bottom:-2px}.way.fin::after{content:"";display:block;width:12px;height:17px;margin:4px 0 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 17'%3E%3Cpath d='M6 0S0 6.500 0 11a6 6 0 0 0 12 0C12 6.500 6 0 6 0z' fill='%23f5c518'/%3E%3C/svg%3E") center/contain no-repeat}
 .way button{display:block;width:100%;text-align:left;border:0;background:var(--soft);border-radius:10px;padding:8px 12px;min-height:44px;line-height:1.35;font-size:14px;color:var(--mute)}.way b{color:var(--ink);font-size:15.5px}
-.ask{grid-column:1/-1;border:2px solid var(--pas);border-radius:14px;padding:14px;scroll-margin-top:72px}
-.ask h2{font-weight:900;font-size:21px;line-height:1.3;outline:0}.ask>p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.ask{position:relative;grid-column:1/-1;border:2.500px solid var(--seam);border-radius:18px;background:var(--bg);padding:16px 14px 14px;scroll-margin-top:72px}
+.ask h2{font-weight:700;font-size:22px;line-height:1.35;outline:0;color:var(--head)}.ask>p{font-size:14.5px;color:var(--mute);margin-top:4px}
 .ask .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}.ask .say{color:var(--ok);font-weight:700;min-height:0}
 .ask ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.ask li button{width:100%;text-align:left;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);font-size:16.5px;font-weight:700;line-height:1.35}
-.ask li button.hit{background:var(--gold);border-color:var(--gold);color:#2a1030}.ask li button.hit::after{content:"依數值判斷，點這裡繼續";display:block;font-size:13px;font-weight:400}
+.ask li button.hit{background:var(--gold);border-color:var(--gold);color:#0d2c3e}.ask li button.hit::after{content:"依數值判斷，點這裡繼續";display:block;font-size:13px;font-weight:400}
 .back2{grid-column:1/-1;display:flex;gap:8px}
 .dx{margin:12px 0 0;padding:0;list-style:none}.dx li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.45}.dx small{display:block;font-size:14px;color:var(--mute)}
-.sub{font-size:15px;font-weight:700;margin-top:18px}.do{margin:6px 0 0;padding-left:1.25em;font-size:15px}.do li{margin-top:5px}
+.sub{font-size:19px;line-height:1.35;font-weight:700;margin-top:22px;color:var(--head)}.do{margin:6px 0 0;padding-left:1.25em;font-size:15px}.do li{margin-top:5px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links a{border:1.5px solid var(--link);border-radius:10px;padding:9px 12px;text-decoration:none;font-size:14.5px;font-weight:700;line-height:1.3;min-height:44px;display:flex;align-items:center}
-.map{margin-top:18px}.map summary{font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.map{margin-top:20px}
 .cq{background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;line-height:1.35}
 .cl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px;padding:6px 0 6px 12px;margin-left:12px;border-left:3px solid var(--line);font-size:14px;line-height:1.4}.cl b{font-weight:700}
 .ca{margin-left:12px;padding:7px 0 7px 12px;border-left:3px solid var(--line);font-size:14px;color:var(--mute)}.cb{margin-left:14px}
-.cq.on{background:var(--pas);border-color:var(--pas);color:#fff}.cl.on,.ca.on{border-left-color:var(--pas);color:var(--ink);font-weight:700}.cl.on b{background:var(--gold);color:#2a1030;border-radius:6px;padding:2px 8px}
-#mini{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--gold);color:#2a1030;border:0;width:100%;min-height:52px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
+.cq.on{background:var(--pas);border-color:var(--pas);color:#fff}.cl.on,.ca.on{border-left-color:var(--pas);color:var(--ink);font-weight:700}.cl.on b{background:var(--gold);color:#0d2c3e;border-radius:6px;padding:2px 8px}
+#mini{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--gold);color:#0d2c3e;border:0;width:100%;min-height:52px;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
 #mini span{font-size:13.5px;font-weight:700;line-height:1.25}#mini b{font:700 21px/1.15 Barlow,"Noto Sans TC",sans-serif;text-align:right}
 @media(min-width:900px){.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}#out{margin-top:0;position:sticky;top:76px}#mini{display:none!important}.bar h1{font-size:23px}}
 /* 首頁流程：四組色塊 */
-#flh{white-space:nowrap}.blk{display:grid;gap:12px}
-.gp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px 10px;border-radius:14px;background:light-dark(var(--d),#2a1528)}
-.gp h3{grid-column:1/-1;margin:0;padding-left:4px;font-size:15px;line-height:1.3;font-weight:800;color:light-dark(#2a1030,var(--n))}
-.gp a{grid-column:span 2;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:7px 4px;border-radius:10px;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;word-break:keep-all;color:#2a1030;background:light-dark(#fff,var(--n))}.gp a.h{grid-column:span 3}
-.gp1{--d:#fbdce9;--n:#efbdd2}.gp2{--d:#e6dcf4;--n:#cfc0e9}.gp3{--d:#fbeab0;--n:#ead48c}.gp4{--d:#d9ece2;--n:#b8d9c7}
+#flh,#flh2{white-space:nowrap}.blk{display:grid;gap:12px}
+.gp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px 10px 10px;border-radius:18px;background:light-dark(var(--d),#112f3f)}
+.gp h3{grid-column:1/-1;margin:0 0 1px;padding-left:5px;font-size:18px;line-height:1.3;font-weight:700;color:light-dark(#084c6f,var(--n))}
+.gp a{grid-column:span 2;display:grid;justify-items:center;align-content:start;gap:3px;min-height:76px;padding:10px 3px 8px;border-radius:12px;font-family:var(--round);font-synthesis:none;font-weight:700;font-size:16px;line-height:1.25;text-align:center;text-decoration:none;word-break:keep-all;color:#0d2c3e;background:light-dark(#fff,var(--n))}
+.gp a.h{grid-column:span 3;grid-auto-flow:column;align-items:center;align-content:center;justify-content:center;gap:7px;min-height:56px;padding:6px 3px;text-align:start}
+.gp svg{width:34px;height:34px;display:block}
+.el{display:flex;align-items:center;gap:3px;font-weight:700;font-size:25px;line-height:34px;color:#084c6f}.el.s{font-size:18px;gap:2px}.gp .el.s svg{width:12px}.el sub,.el sup{font-size:.62em;line-height:0}.el sup{margin-left:-.1em}.gp .el svg{width:13px;height:20px}
+.gp1{--d:#d4e8f2;--n:#c9e2ef}.gp2{--d:#fbd9d0;--n:#f9ddd5}.gp3{--d:#fbe7a3;--n:#f6e6ae}.gp4{--d:#d3eadf;--n:#cfe8db}
+@media(min-width:900px){.blk{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gp{grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);padding:16px 14px 14px}.gp1{grid-area:1/1/3/2}.gp2{grid-area:1/2/2/3}.gp3{grid-area:3/1/4/2}.gp4{grid-area:2/2/4/3}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.two>div>h3:first-child{margin-top:8px}.wr{margin-top:18px;min-height:69px}:is(#list,#clist) h2{font-size:28px}.gp h3,.cal h3{font-size:20px}}
 /* 寫信給我 */
-.wr{display:block;width:100%;margin-top:26px;padding:10px 6px;border:0;border-radius:10px;background:var(--pas);color:#fff;font-weight:700;line-height:1.45;text-align:center;min-height:48px}
+.wr{display:block;width:100%;margin-top:30px;padding:9px 6px;border:7px solid transparent;border-radius:8px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#fa7d69 0 11px,#fff 11px 22px,#046a90 22px 33px,#fff 33px 44px) border-box;color:#084c6f;font-family:var(--round);font-synthesis:none;font-weight:700;line-height:1.5;text-align:center;min-height:48px}
 .wr span{display:inline-block}
-#mail{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);overflow:auto}
-#mail::backdrop{background:rgb(42 16 48/.55)}
-.mh{display:flex;align-items:center;justify-content:space-between;background:var(--pas);color:#fff;padding:6px 6px 6px 18px}
-.mh h2{font-size:19px;font-weight:900;outline:0;border:0;padding:0;margin:0}
+#mail{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 24px);padding:0;border:1px solid light-dark(#0000,var(--line));border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto}
+#mail::backdrop{background:rgb(5 30 45/.6)}
+.mh{display:flex;align-items:center;justify-content:space-between;background:var(--h1);color:#fff;padding:6px 6px 6px 18px}
+.mh h2{font-size:20px;font-weight:700;outline:0;border:0;padding:0;margin:0}
 .mh button{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:10px}
 #mform{padding:18px;display:grid;gap:16px}
 #mform label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}#mform label i{font-style:normal;font-weight:400;color:var(--mute);font-size:14px}
@@ -214,7 +239,7 @@ footer{background:var(--soft);font-size:14px}footer .wrap{padding-block:22px 34p
 .ma{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 .ma button,#mok button{min-height:48px;border-radius:10px;font-weight:700;border:1.5px solid var(--link);background:none;color:var(--link)}
 .ma .go{background:var(--pas);border-color:var(--pas);color:#fff}.ma .go:disabled{opacity:.6;cursor:default}
-#mok{padding:32px 22px 22px;text-align:center;display:grid;gap:8px}#mok b{font-size:21px;font-weight:900}#mok p{color:var(--mute)}#mok button{margin-top:14px}
+#mok{padding:32px 22px 22px;text-align:center;display:grid;gap:8px}#mok b{font-family:var(--round);font-synthesis:none;font-size:23px}#mok p{color:var(--mute)}#mok button{margin-top:14px}
 </style>
 <div class="bar"><div class="wrap"><a href="#home" id="back" aria-label="回目錄"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></a><h1 id="cname"></h1><button class="star" id="cstar" aria-label="加入常用"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg></button></div></div>
 <div class="pt"><div class="wrap"><span id="who"></span><button id="reset">換病人（清空）</button></div></div>
@@ -304,7 +329,7 @@ const opt=(k,o={})=>({k,opt:1,...o}),G=g=>({g});
 const CATS=[
 ['gfr','腎功能與 CKD','腎絲球'],['pa','高血壓與 PA','近腎絲球器'],['gn','腎炎與 TMA 用藥','系膜與微血管叢'],['aki','AKI 與 CRRT','近端小管'],['na','鈉與水','亨利氏環'],
 ['k','鉀、鈣、磷','遠曲小管'],['ab','酸鹼','集尿管'],['rd','透析與血漿置換','血液端'],['an','貧血、營養、CKD 用藥','間質'],
-['cv','心臟血管'],['cc','感染、呼吸與重症'],['gi','肝膽腸胃'],['vt','血栓與血液'],['en','內分泌與一般內科']];
+['cv','心臟血管'],['cc','呼吸與重症'],['gi','肝膽腸胃'],['vt','血栓與血液'],['en','內分泌與其他']];
 
 const C=[];
 /* ---------- 腎功能與 CKD ---------- */
@@ -987,7 +1012,7 @@ return{big:[{l:'第一個 24 小時自由水',v:fx(tot,0),u:'mL',n:`約 ${fx(tot
 f:'自由水缺乏 = TBW ×（Na/目標 − 1）。第一天的量 = TBW ×（Na/第一天終點 − 1）+ 額外流失。',r:['Adrogué HJ, NEJM 2000;342:1493']});
 
 C.push({id:'efwc',cat:'na',n:'無電解質水清除率與限水',d:'腎臟在排水還是留水，SIADH 該限水多少',kw:'electrolyte free water clearance furst siadh 限水',
-i:['na','una','uk',opt('uv')],
+i:[{k:'na',eg:124},{k:'una',eg:80},{k:'uk',eg:40},opt('uv')],
 c(v){const q=(v.una+v.uk)/v.na,r=[],b=[{l:'尿／血電解質比（Furst）',v:fx(q,2)}],m=[];
 if(has(v.uv)){const e=v.uv/1000*(1-q);b.unshift({l:'無電解質水清除率',v:fx(e,2),u:'L/天',n:e<0?'腎臟在留水':'腎臟在排水'})}
 m.push(q>1?['bad','比值 >1：腎臟在製造自由水，只靠限水沒有用，要加鹽、loop diuretic、尿素或 vaptan。']:q>=.5?['warn','比值 0.5–1：限水到每天 500 mL 以內。']:['ok','比值 <0.5：限水到每天 1 L 以內。']);
@@ -1516,7 +1541,7 @@ i:[{k:'tc',...n('總膽固醇','mg/dL',50,700,212)},{k:'hdl',...n('HDL-C','mg/dL
 c(v){const h=v.tc-v.hdl,s2=v.tc/.948-v.hdl/.971-(v.tg/8.56+v.tg*h/2140-v.tg**2/16100)-9.44,m=[];if(v.tg>800)m.push(['bad','TG >800，兩種公式都不能用，請直接測 LDL-C，並看 non-HDL-C。']);else if(v.tg>=400)m.push(['warn','TG ≥400 時 Friedewald 不能用，看 Sampson 或直接測。']);m.push(['info','TG 偏高、糖尿病或 CKD 時，non-HDL-C 比 LDL-C 更能反映風險，目標約為 LDL-C 目標加 30。']);
 return{big:[{l:'LDL-C（Sampson）',v:v.tg>800?'不適用':fx(s2,0),u:v.tg>800?'':'mg/dL'}],rows:[R('LDL-C（Friedewald）',v.tg>=400?'不適用':fx(h-v.tg/5,0),v.tg>=400?'':'mg/dL'),R('Non-HDL-C',fx(h,0),'mg/dL')],msgs:m}},f:'Friedewald：TC − HDL − TG/5。Sampson：TC/0.948 − HDL/0.971 − (TG/8.56 + TG×nonHDL/2140 − TG²/16100) − 9.44。',r:['Friedewald WT, Clin Chem 1972;18:499','Sampson M, JAMA Cardiol 2020;5:540']});
 
-/* ---------- 感染、呼吸與重症 ---------- */
+/* ---------- 呼吸與重症（含抗生素） ---------- */
 /* ---------- 抗感染藥腎功能劑量 ----------
 b：[下限（四捨五入後的 CrCl）, 標示, 劑量, 'x' 表示避免]；hd／pd／cr：[劑量, 來源]，沒寫來源就是該藥 FDA 仿單；ip：ISPD 2022 腹腔內 */
 const nd=x=>Math.round(x/50)*50,cbaT=[[90,360,1090],[80,340,1030],[70,300,900],[60,275,835],[50,245,740],[40,220,665],[30,195,590],[20,175,530],[10,160,485],[5,145,440],[0,130,395]];
@@ -1607,7 +1632,7 @@ if(one){const o=T(d.b[0][2]);return{...o,i:-1,st:'same',n:'來源沒有另寫'+(
 const l=d.b[d.b.length-1];return{t:m==='cr'||d.adj?`來源沒寫${m==='cr'?' CRRT ':RT[m]}劑量`:`來源沒寫${RT[m]}劑量。未透析 CrCl ${l[1]} 是：${T(l[2]).t.replace(/\n/g,'；')}`,i:-1,st:'na'}}
 const STL={same:'照常',adj:'調整',x:'避免',na:'沒寫'};
 const lightC=v=>{const a=has(v.ppr,v.tp)?r9(v.ppr/v.tp):undefined,b=has(v.pldh,v.sldh)?r9(v.pldh/v.sldh):undefined,c=has(v.pldh,v.ldhu)?r9(v.pldh/v.ldhu):undefined;return{a,b,c,yes:a>.5||b>.6||c>2/3,all:has(a,b,c)}},rval=v=>has(v.alt,v.altu,v.alp,v.alpu)?r9(v.alt/v.altu/(v.alp/v.alpu)):undefined,sec2=v=>[has(v.apr)?v.apr>1:undefined,has(v.agl)?v.agl<50:undefined,has(v.aldh,v.ldhu)?v.aldh>v.ldhu:undefined];
-C.push({id:'dxpleu',cat:'cc',n:'胸水診斷流程',short:'胸水',d:'一題一題問，最後列出可能診斷與下一步',kw:'pleural effusion flow chart algorithm 流程圖 鑑別診斷 肋膜積液 肋膜腔積液 light criteria transudate exudate 濾出液 滲出液 膿胸 empyema 乳糜胸 hydrothorax ada',i:[],start:'tap',
+C.push({id:'dxpleu',cat:'cc',n:'胸水診斷流程',short:'胸水',d:'一題一題問，最後列出可能診斷與下一步',kw:'pleural effusion flow chart algorithm 流程圖 鑑別診斷 感染 肋膜積液 肋膜腔積液 light criteria transudate exudate 濾出液 滲出液 膿胸 empyema 乳糜胸 hydrothorax ada',i:[],start:'tap',
 tree:{
 tap:{t:'要不要抽',q:'這次的胸水是哪一種？',h:'單側、發燒、胸痛、喘得和水量不成比例，都要抽。透析病人單側積液，不要只當水分過多。',a:[['兩側都有，心衰竭或水分過多很明顯，沒發燒也沒胸痛','E_wait'],['其他情況，或已經抽了','gross']]},
 gross:{t:'外觀',q:'抽出來長什麼樣？',h:'一起送 protein、LDH、glucose、細胞分類、培養（打進血瓶）、細胞學，pH 用血液氣體針筒馬上送。同一天抽血驗 protein、LDH、albumin。',a:[['膿，或很臭','E_emp'],['牛奶狀','E_chy'],['看起來就是血','E_hem'],['清澈、淡黃或淡紅','pd']]},
@@ -1648,8 +1673,8 @@ E_mal:{dx:[['惡性積液','肺癌、乳癌與淋巴瘤最多。']],nx:['留夠�
 f:'順序：要不要抽 → 外觀 → PD 病人看 glucose → 有感染先看 pH → Light\'s criteria → 利尿劑造成的假滲出液 → 濾出液找原因，滲出液看細胞與 ADA。Glucose 60 mg/dL = 3.3 mmol/L，72 mg/dL = 4.0 mmol/L。',
 r:['Roberts ME（BTS 指引）, Thorax 2023;78:1143 doi:10.1136/thorax-2023-220304','Light RW, Ann Intern Med 1972;77:507 doi:10.7326/0003-4819-77-4-507','Beaudoin S, CMAJ 2018;190:E291 doi:10.1503/cmaj.170420','Jany B, Dtsch Arztebl Int 2019;116:377 doi:10.3238/arztebl.2019.0377','Roth BJ（albumin 差）, Chest 1990;98:546 doi:10.1378/chest.98.3.546','Aggarwal AN（ADA）, PLoS One 2019;14:e0213728 doi:10.1371/journal.pone.0213728','Bakirci T（血液透析）, Transplant Proc 2007;39:889 doi:10.1016/j.transproceed.2007.02.020','Jarratt MJ（血液透析）, Chest 1995;108:470 doi:10.1378/chest.108.2.470','Kwan BC（腹膜透析）, Perit Dial Int 2010;30:534 doi:10.3747/pdi.2009.00135','Chow KM（PD 胸水）, Semin Dial 2003;16:389 doi:10.1046/j.1525-139x.2003.16080.x','Bohra N（PD 胸水 glucose）, Case Rep Nephrol 2020;2020:8811288 doi:10.1155/2020/8811288','Biggins SW（AASLD）, Hepatology 2021;74:1014 doi:10.1002/hep.31884','Xiol X, Hepatology 1990;11:365 doi:10.1002/hep.1840110306','Toubes ME（urinothorax）, J Thorac Dis 2017;9:1209 doi:10.21037/jtd.2017.04.22','Romero S（乳糜胸）, Curr Opin Pulm Med 2000;6:287 doi:10.1097/00063198-200007000-00006','Oba Y（嗜酸性球）, Respiration 2012;83:198 doi:10.1159/000327200']});
 
-C.push({id:'abx',cat:'cc',n:'抗感染藥腎功能劑量',d:`${ABX.length} 個常用藥，依 CrCl 或透析方式直接列出劑量`,kw:'抗生素 antibiotic antimicrobial renal dosing 腎功能劑量 調藥 ccr 透析劑量 抗黴菌 抗病毒 腹膜炎 腹腔內 '+ABX.map(x=>x.n+' '+x.k).join(' ').toLowerCase(),
-i:[{k:'krt',...s('腎替代治療',[['no','沒有'],['hd','血液透析'],['pd','腹膜透析'],['cr','CRRT']],'no',{def:'no',w:1})},{k:'sex',opt:1,nt:1},{k:'age',opt:1,nt:1},{k:'wt',opt:1,nt:1},{k:'scr',opt:1,nt:1},opt('ht'),opt('crcl',n('已知 CrCl，直接用','mL/min',1,200))],
+C.push({id:'abx',cat:'cc',n:'抗生素腎功能劑量',d:`${ABX.length} 個常用藥，依 CrCl 或透析方式直接列出劑量`,kw:'抗生素 抗感染藥 antibiotic antimicrobial renal dosing 腎功能劑量 調藥 ccr 透析劑量 抗黴菌 抗病毒 腹膜炎 腹腔內 '+ABX.map(x=>x.n+' '+x.k).join(' ').toLowerCase(),
+i:[{k:'krt',...s('腎替代治療',[['no','沒有'],['hd','血液透析'],['pd','腹膜透析'],['cr','CRRT']],'no',{def:'no',w:1})},{k:'sex',opt:1,nt:1},{k:'age',opt:1,nt:1},{k:'wt',opt:1,nt:1},{k:'scr',opt:1,nt:1},opt('ht'),opt('crcl',n('CrCl','mL/min',1,200))],
 need:v=>(v.krt||'no')!=='no'||has(v.crcl)||has(v.sex,v.age,v.wt,v.scr)?null:'性別、年齡、體重、Cr，或直接填 CrCl',
 c(v){const m=v.krt||'no',f=v.sex==='F',ib=has(v.ht)&&v.sex?(f?45.5:50)+.9055*(v.ht-152.4):0,ob=ib>0&&v.wt>=1.2*ib,w=ob?ib+.4*(v.wt-ib):v.wt,cr=has(v.crcl)?v.crcl:cg(v.scr,v.age,f,w),V={...v,_ib:ib,cr,_r:Math.max(0,Math.round(cr))},M=[],rows=[];
 if(m==='no'){M.push(['warn','Cr 還在變動時 CrCl 不準，AKI 先看 Kinetic eGFR。多數藥的首劑給足量，減的是維持量。']);if(ob&&!has(v.crcl)){M.push(['info',`體重超過理想體重 20%，CrCl 改用調整體重 ${fx(w,0)} kg 算。`]);rows.push(R('用實際體重算的 CrCl',fx(cg(v.scr,v.age,f,v.wt),0),'mL/min'))}}
@@ -1665,15 +1690,15 @@ return`<details class="ab" data-i="${d.i}" data-q="${h5((d.n+' '+d.k+' '+d.g+' '
 return{big:[m==='no'?{l:has(v.crcl)?'CrCl（直接輸入）':'CrCl（Cockcroft-Gault）',v:fx(cr,0),u:'mL/min',n:has(v.crcl)?'':ob?'調整體重':'實際體重'}:{l:'腎替代治療',v:RT[m],txt:1}],rows,msgs:M,html:`<div class="find abf"><input id="abq" type="search" autocomplete="off" placeholder="找藥：cefepime、mrsa、抗黴菌" aria-label="找藥"></div><p class="none" id="abn" hidden>沒有這個藥。</p>`+gs.filter(g=>g[1].length).map(([g,l])=>`<section class="abg"><h3 class="sub">${g}</h3>${l.map(card).join('')}<button type="button" class="up" data-up="abq">↑ 回到找藥</button></section>`).join('')}},
 f:'CrCl =（140 − 年齡）× 體重 ÷（72 × Cr），女性 × 0.85；四捨五入後對照仿單分段。給身高且體重 ≥ 理想體重 1.2 倍時改用調整體重。Vancomycin 每天總量 = AUC 400–600 ×（0.689 × CrCl + 3.66）× 0.06。每個藥的出處連結在各藥底下。',
 r:['FDA 核准仿單，DailyMed／openFDA，2026-12-27 查閱','NIH／CDC／IDSA 伺機性感染指引 Table 6，2025-04 更新','ISPD 腹膜炎指引 2022 doi:10.1177/08968608221080586','ASHP／IDSA vancomycin 共識 2020 doi:10.1093/ajhp/zxaa036','Polymyxin 國際共識 2019 doi:10.1002/phar.2209','ATS／CDC／IDSA 結核指引 2016 doi:10.1093/cid/ciw376','IDSA 導管相關感染指引 2009 doi:10.1086/599376','Matzke GR, Antimicrob Agents Chemother 1984;25:433 doi:10.1128/AAC.25.4.433']});
-C.push({id:'curb',cat:'cc',n:'CURB-65',d:'社區肺炎嚴重度與住院決定',kw:'pneumonia 肺炎 cap',i:['age','bun','rr','sbp','dbp',ck('c_conf','新發生的意識混亂',1)],
+C.push({id:'curb',cat:'cc',n:'CURB-65',d:'社區肺炎嚴重度與住院決定',kw:'pneumonia 肺炎 cap 感染',i:['age','bun','rr','sbp','dbp',ck('c_conf','新發生的意識混亂',1)],
 c(v){const t=(v.age>=65)+(v.bun>19)+(v.rr>=30)+(v.sbp<90||v.dbp<=60)+y(v,'c_conf'),k=t<2?0:t<3?1:2;return{big:[{l:'CURB-65',v:t+' / 5',n:['低風險，可考慮門診','中風險，考慮住院','高風險，住院並評估 ICU'][k]}],rows:[R('原始研究 30 天死亡率',['1.5','9.2','22'][k],'%')],msgs:[...(v.bun>19?[['warn','CKD 病人平常 BUN 就高，這一分可能不是肺炎造成的，要和基準值比。']]:[]),['info','分數低但缺氧、免疫低下、無法口服或沒人照顧，仍然要住院。']]}},f:'意識混亂、BUN >19 mg/dL、呼吸 ≥30、SBP <90 或 DBP ≤60、≥65 歲各 1 分。',r:['Lim WS, Thorax 2003;58:377']});
 
-C.push({id:'news2',cat:'cc',n:'NEWS2 早期警示分數',d:'病房惡化預警，含高碳酸血症病人的 SpO₂ 標準',kw:'early warning 敗血症 sepsis 惡化 快速反應',
+C.push({id:'news2',cat:'cc',n:'NEWS2 早期警示分數',d:'病房惡化預警，含高碳酸血症病人的 SpO₂ 標準',kw:'early warning 敗血症 sepsis 感染 惡化 快速反應',
 i:['rr','spo2',{k:'nsc',...s('SpO₂ 標準',[['1','一般'],['2','慢性高碳酸血症（目標 88–92%）']],'1',{def:'1',w:1})},ck('n_o2','正在用氧氣',2,1),'sbp','hr','temp',{k:'nac',...s('意識',[['0','清醒'],['3','新的混亂、叫才醒、痛才醒或沒反應']],'0',{def:'0',w:1})}],
 c(v){const o=y(v,'n_o2'),x=v.spo2,a=[['呼吸',v.rr<=8?3:v.rr<=11?1:v.rr<=20?0:v.rr<=24?2:3],['SpO₂',v.nsc==='2'?(x<=83?3:x<=85?2:x<=87?1:x<=92||!o?0:x<=94?1:x<=96?2:3):(x<=91?3:x<=93?2:x<=95?1:0)],['用氧',o?2:0],['收縮壓',v.sbp<=90?3:v.sbp<=100?2:v.sbp<=110?1:v.sbp<220?0:3],['心跳',v.hr<=40?3:v.hr<=50?1:v.hr<=90?0:v.hr<=110?1:v.hr<=130?2:3],['意識',+(v.nac||0)],['體溫',v.temp<=35?3:v.temp<=36?1:v.temp<=38?0:v.temp<=39?1:2]],t=a.reduce((p,q)=>p+q[1],0),z=a.some(q=>q[1]===3);
 return{big:[{l:'NEWS2',v:t+' / 20',n:t>=7?'高風險：立即評估，考慮 ICU':t>=5?'中風險：盡快由醫師評估':z?'單項 3 分：要由醫師評估原因':'低風險'}],rows:a.map(q=>R(q[0],q[1],'分',q[1]===3?'bad':q[1]?'warn':'')),msgs:[['info',t>=5||z?'至少每小時監測，≥7 分要連續監測；同時想有沒有敗血症。':'每 4–12 小時重評。'],['info','透析中或剛透析完血壓低，要和平常比較。']]}},f:'Royal College of Physicians 2017 版各項切點。≥5 為緊急門檻，≥7 為急救門檻。',r:['Royal College of Physicians, National Early Warning Score (NEWS) 2, 2017']});
 
-C.push({id:'sofa',cat:'cc',n:'SOFA-2 與原版 SOFA',d:'2025 新版與 Sepsis-3 用的舊版一起算',kw:'sepsis 敗血症 organ failure icu 器官衰竭 qsofa',
+C.push({id:'sofa',cat:'cc',n:'SOFA-2 與原版 SOFA',d:'2025 新版與 Sepsis-3 用的舊版一起算',kw:'sepsis 敗血症 感染 organ failure icu 器官衰竭 qsofa',
 i:['pao2','fio2',{k:'sv',...s('呼吸支持',[['0','沒有，或一般氧氣'],['1','HFNC、非侵襲或侵襲性呼吸器'],['2','ECMO']],'0',{def:'0',w:1})},'plt','bili','gcs','scr',{k:'map',...n('MAP','mmHg',20,180,66)},{k:'ne',...n('NE＋Epi 劑量','µg/kg/min',0,5,.08,{def:0})},ck('s_ov','另外用其他升壓或強心劑','',0),{k:'suo',...s('尿量',[['0','正常'],['1','<0.5 mL/kg/h 達 6–12 小時'],['2','<0.5 達 12 小時以上'],['3','<0.3 達 24 小時，或無尿 12 小時']],'0',{def:'0',w:1})},ck('s_rrt','正在透析，或達到急性透析條件','',0),ck('s_del','正在用藥治療譫妄','',0),{...opt('uv'),l:'24 小時尿量（原版 SOFA 用）'}],
 c(v){const pf=v.pao2/v.fio2*100,S=+(v.sv||0),e=v.ne||0,ov=y(v,'s_ov'),u=+(v.suo||0),g=v.gcs;
 const A=[['呼吸',S&&pf<=75||S===2?4:S&&pf<=150?3:pf<=225?2:pf<=300?1:0,S&&pf<=100?4:S&&pf<=200?3:pf<=300?2:pf<=400?1:0],
@@ -1887,6 +1912,32 @@ i:['age',ck('h_mi','心肌梗塞',1),ck('h_chf','心衰竭',1,1),ck('q_pv','周�
 c(v){const t=['h_mi','h_chf','q_pv','h_cva','q_dem','q_cop','q_ctd','q_pud'].filter(k=>y(v,k)).length+2*['q_hemi','q_ckd','q_leu','q_lym'].filter(k=>y(v,k)).length+6*y(v,'q_aids')+ +(v.qdm||0)+ +(v.qlv||0)+ +(v.qca||0),a=v.age>=80?4:v.age>=70?3:v.age>=60?2:v.age>=50?1:0,z=t+a;
 return{big:[{l:'年齡校正 Charlson',v:z+' 分',n:`共病 ${t}＋年齡 ${a}`}],rows:[R('推估 10 年存活',100*.983**ex(.9*z)<1?'<1':fx(100*.983**ex(.9*z),0),'%')],msgs:[['info','存活估計來自 1980 年代資料，現在多半低估存活，個別病人只當參考。'],['info','高齡 CKD 5 期討論透析或保守治療時，還要看衰弱程度、功能與病人自己的目標。']]}},f:'原始權重 1、2、3、6 分；50 歲起每 10 歲加 1 分（最多 4）。10 年存活 = 0.983^exp(0.9×分數)。',r:['Charlson ME, J Chronic Dis 1987;40:373','Charlson M, J Clin Epidemiol 1994;47:1245']});
 
+/* 流程裡的範例數字：要符合那張流程的情境（低血鉀就用低的 K）；「題目:欄位」只給那一題用 */
+const EG={
+dxhem:{pky:20},
+dxraa:{k:3.2,'na:aldo':8,sbp:160},
+dxhtn:{k:3.2},
+dxaki:{k:5.8,ph:7.25,scr:2.4,una:15,bun:52},
+dxtx:{scr0:1.2,scr:1.8,bkv:25000},
+dxdiur:{una:35,sbp:86,lac:3.5,hco3:31,na:134},
+dxlow:{na:122,glu:110,sosm:258,bun:14},
+dxhigh:{uv:3000},
+dxpoly:{uv:4200,uosm:180,'sol:uosm':420,'sol:una':110,'sol:uk':30,na:143,cop:2.6,cops:3.5},
+dxedema:{alb:2.4,upcr:5200},
+dxlowk:{k:2.8,mg:1.5,'ab1:hco3':17,'ab2:hco3':32,uca:4},
+dxhighk:{k:6.4},
+dxlowca:{ca:7.4,mg:1,pth:180,phos:2.6},
+dxhighca:{ca:12.6,pth:110,uca:28,scr:.9},
+dxlowp:{phos:1.6,uph:30,scr:.9,pth:140},
+dxlowmg:{mg:1.1,k:3.1,ca:7.7,scr:.9,uca:4},
+dxacid:{ph:7.24,pco2:26,hco3:11,'bhb:glu':420,'tox:glu':110,'tox:bun':18,'tox:sosm':322,k:3.1},
+dxalk:{ph:7.52,pco2:47,hco3:37,ucl:12,uca:4},
+dxidh:{ufl:3.6},
+dxane:{'im:fer':12,'im:fe':22,'im:tibc':410,'mi:mcvf':68,'mi:rbc':5.6,'inn:fe':36},
+dxpleu:{'pdg:pgl':320,'pdg:glu':130,'ldh:pgl':68,'ldh:pldh':1250,'diu:pal':1.8},
+dxlft:{alt:320,alp:130,bili:3.2,dbil:2.1}
+};
+const egOf=(id,n,k)=>{const e=EG[id]||{},v=e[n+':'+k];return v===undefined?e[k]:v};
 const fieldOf=x=>{if(typeof x==='string')return{k:x,...F[x]};if(x.g)return x;return{...(F[x.k]||SH[x.k]||{}),...x}};
 /* 只在個別計算機定義、但會被其他頁借用的欄位 */
 const SH={};for(const q of C)for(const x of q.i)if(x.k&&x.t&&!F[x.k]&&!SH[x.k])SH[x.k]=x;
@@ -1904,29 +1955,64 @@ const o=q.c(v);if(o.big.some(b=>typeof b.v==='string'&&/NaN|—/.test(b.v)))retu
 {
 const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg>';
-let S={},W={},abq='',abo=new Set(),cur=null,ret='',flds=[],mapOpen=false,fav=[],scrollY0=0;
+let S={},W={},abq='',abo=new Set(),cur=null,ret='',flds=[],mapOpen=false,fav=[],view='home',from='home',pos={};
 try{fav=JSON.parse(localStorage.getItem('neph-fav')||'[]').filter(i=>C.some(q=>q.id===i))}catch(e){}
-$('count').textContent=`共 ${C.length} 個。`;
+const NF=C.filter(q=>q.tree).length;$('count').textContent=`${NF} 個流程、${C.length-NF} 個計算機。`;
 
 /* 腎元地圖上的標籤：文字、位置、指向的構造 */
 const PIN={gfr:['腎功能',106,22,106,44],pa:['高血壓 PA',42,46,58,76],gn:['腎炎用藥',112,160,106,124],aki:['AKI・CRRT',192,24,182,50],na:['鈉與水',160,214,196,214],k:['鉀鈣磷',272,40,262,62],ab:['酸鹼',284,150,312,150],rd:['透析・置換',46,136,34,106],an:['貧血・營養・用藥',78,252,62,214]};
-$('pins').innerHTML=CATS.filter(c=>PIN[c[0]]).map(([id,nm,an])=>{const[t,x,y,a,b]=PIN[id],w=[...t].reduce((p,c)=>p+(/[ -~]/.test(c)?8.6:14),0)+18;
+$('pins').innerHTML=CATS.filter(c=>PIN[c[0]]).map(([id,nm,an])=>{const[t,x,y,a,b]=PIN[id],w=[...t].reduce((p,c)=>p+(/[ -~]/.test(c)?c===" "?4.5:9.8:14.5),0)+18;
 return`<a href="#cat-${id}" aria-label="${esc(nm)}（${an}）"><path d="M${x} ${y}L${a} ${b}" stroke="#fff" stroke-width="2"/><circle cx="${a}" cy="${b}" r="4" fill="#fff"/><rect x="${x-w/2-2}" y="${y-22}" width="${w+4}" height="44" fill="transparent"/><rect class="pill" x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="14" fill="#fff"/><text x="${x}" y="${y+5}" text-anchor="middle">${esc(t)}</text></a>`}).join('');
 
 const item=q=>`<li><a href="#${q.id}"><b>${esc(q.n)}</b><small>${esc(q.d)}</small></a><button class="star" data-fav="${q.id}" aria-pressed="${fav.includes(q.id)}" aria-label="常用：${esc(q.n)}">${STAR}</button></li>`;
+/* 流程小圖示：32×32，共用網站的鏡框藍、刷手服藍、縫線藍、腮紅、尿液金黃 */
+const ic=(()=>{const F='#084c6f',B='#4c9dbd',L='#c6e0ec',R='#f2644d',G='#f5c518',P='#ffd9cc',
+p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,s,w,x='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${x}/>`,c=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s}/>`,
+drop=(x,y,r,f)=>p(`M${x} ${y-2.1*r}c0 0 ${-r} ${1.15*r} ${-r} ${2.1*r}a${r} ${r} 0 0 0 ${2*r} 0c0 ${-.95*r} ${-r} ${-2.1*r} ${-r} ${-2.1*r}z`,f),
+kid=(f)=>p('M12.2 3.500C6.200 3.500 2.500 9 2.500 16S6.200 28.500 12.200 28.500c4.300 0 6.300-3.200 5.700-6.600-.4-2.300-2.500-3.300-2.500-5.900s2.100-3.600 2.500-5.900c.6-3.400-1.400-6.600-5.700-6.600z',f),
+up=(x,s)=>l(`M${x} 25.500V8M${x-4.700} 13L${x} 7.500l4.700 5.500`,s,3.800),dn=(x,s)=>l(`M${x} 7v17.500M${x-4.700} 19.500l4.700 5.500 4.700-5.500`,s,3.800);
+return{
+dxaki:kid(F)+l('M17.500 16c2.600 0 3.500 1.800 3.500 4.500v8',G,3)+p('M26 2.500l-6.500 9.700h4.300l-1.300 7.300 7.500-10.300h-4.500z',R),
+dxhem:drop(16,19.500,9.500,G)+c(12.500,19.500,2.900,R)+c(19.300,17.300,2.900,R)+c(17.200,24,2.900,R),
+dxprot:p('M6 5.500h20l-2 21.500a2.700 2.700 0 0 1-2.700 2.500H10.700A2.700 2.700 0 0 1 8 27z',L)+p('M6.900 15.500h18.200L24 27a2.700 2.700 0 0 1-2.700 2.500H10.700A2.700 2.700 0 0 1 8 27z',G)+[[10.300,14.800,2.900],[15.300,13.800,3.400],[20.900,14.700,3],[13,19.300,1.700],[18.600,19,1.500]].map(a=>c(...a,'#fff')).join('')+l('M5 5.500h22',F,3.400),
+dxgn:l('M16 28.500V17.500L8.500 7M16 17.500L23.500 7',F,5.200)+l('M4 12.500l4.700 6.600M28 12.500l-4.700 6.600',R,4),
+dxpoly:drop(16,13.500,5.600,G)+drop(8,25,4.200,G)+drop(24,25,4.200,G),
+dxedema:p('M8.500 2.500h11v12.300c0 2.900 1.200 4.200 4 5.100l3 1c2.300.8 3 2.200 3 4.200v2.400a2 2 0 0 1-2 2H10.200c-2.200 0-3.400-1.200-3.200-3.400.3-3.600 1.500-8.600 1.500-13.600z','#fbbfae')+drop(14,12.500,2.700,B)+drop(13.600,24.500,3.100,B)+drop(21.300,25.700,2.300,B),
+dxdiur:`<g transform="rotate(-45 14 15)"><rect x="2" y="9.500" width="24" height="11" rx="5.500" fill="${L}"/><path d="M14 9.500h6.500a5.500 5.500 0 0 1 0 11H14z" fill="${F}"/></g>`+l('M21.500 21.500l7 7M28.500 21.500l-7 7',R,3.800),
+dxhtn:c(16,16.500,12,'#fff',` stroke="${F}" stroke-width="3.4"`)+l('M19.700 9.200a8.200 8.200 0 0 1 4.300 5.400',R,3.400)+l('M16 16.500l4.200-3.600',F,3)+c(16,16.500,2.400,F)+l('M9.300 20a7.600 7.600 0 0 0 13.400 0',L,2.600),
+dxraa:up(9,R)+dn(23,F),
+dxidh:`<rect x="5" y="7" width="11" height="18" fill="${L}"/>`+l('M8 9v14M10.500 9v14M13 9v14',B,1.300)+`<rect x="3.500" y="2.500" width="14" height="6" rx="2" fill="${R}"/><rect x="3.500" y="23.500" width="14" height="6" rx="2" fill="${F}"/>`+dn(24.500,F),
+dxpdt:`<rect x="12.500" y="1.500" width="7" height="6" rx="1.500" fill="${F}"/><rect x="5.500" y="4.500" width="21" height="20.500" rx="4.500" fill="${L}"/><path d="M5.500 11.500h21v9a4.500 4.500 0 0 1-4.500 4.500H10a4.500 4.500 0 0 1-4.500-4.500z" fill="${G}"/>`+c(11,16.500,2.700,'#fff5cf')+c(15.500,19.700,3.100,'#fff5cf')+c(20.800,15.800,2.900,'#fff5cf')+l('M16 26.500v4',F,3),
+dxtx:kid(B)+l('M5.500 19.500l7.500-7.500',"#fff",2,' stroke-dasharray="2.400 3.200"')+up(24.700,R),
+dxpleu:p('M13.700 9.500v15.300c0 2.700-1.700 4.200-4.700 4.200H5.500C3.500 29 2.500 27.800 2.500 25.500 2.500 18 6 10.500 10 7.800c2.200-1.500 3.700-.7 3.700 1.700zM18.300 9.500v15.300c0 2.700 1.700 4.200 4.700 4.200h3.500c2 0 3-1.200 3-3.500 0-7.500-3.500-15-7.500-17.700-2.200-1.500-3.700-.7-3.700 1.700z','#f9ab9c')+p('M18.300 19.500c3 1.500 6.500 1.300 10.700-1 .4 2.400.5 4.700.5 7 0 2.300-1 3.500-3 3.500H23c-3 0-4.700-1.500-4.700-4.200z',B)+l('M16 3v7',F,3.200),
+dxasc:p('M8.500 2h15c.2 3.600 1 6 3 8.800 2.700 3.700 3.900 7.200 2.600 11.200-1 3.100-2.700 5.300-3.700 7.500H6.600c-1-2.200-2.700-4.400-3.700-7.500-1.300-4-.1-7.500 2.600-11.200 2-2.800 2.800-5.200 3-8.800z','#fbbfae')+p('M2.600 18.500c4.500-2 8.700 2 13.400 0s8.900 2 13.400 0c.1 1.200 0 2.300-.3 3.500-1 3.100-2.700 5.300-3.700 7.500H6.600c-1-2.200-2.700-4.400-3.700-7.500-.3-1.200-.4-2.300-.3-3.500z',B)+l('M16 11.500v2.200','#d97a66',2.600),
+dxlft:p('M2.500 13C2.500 8 6.300 5 12.500 5h11.300c3.700 0 5.900 1.400 5.900 4 0 3.400-4.200 4.900-8.200 6.900-4.600 2.300-5.700 5.700-9.400 9.100C8.200 28.500 2.500 25.500 2.500 13z','#c9573f')+l('M15 5.500c.6 3 .4 5.500-.8 8.200','#a8432e',1.800)+drop(19.500,24.300,3.600,G),
+dxane:c(11.500,11.500,8.700,R)+c(11.500,11.500,3.700,'#ffb3a5')+c(21.500,21.500,8,P)+c(21.500,21.500,3.600,'#fff'),
+dxpt:`<rect x="13" y="1.500" width="6" height="5" rx="1.500" fill="${F}"/>`+c(16,18,10.800,'#fff',` stroke="${F}" stroke-width="3.400"`)+l('M16 18v-5.500M16 18l4 2.500',R,3)
+}})();
+/* 電解質用元素符號加箭頭 */
+const el=(t,u,m='')=>`<b class="el${m}" aria-hidden="true"><span>${t}</span><svg viewBox="0 0 13 20" fill="none" stroke="${u?'#e4543d':'#1d86ae'}" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="${u?'M6.500 17V3.500M2 8l4.500-4.500L11 8':'M6.500 3v13.500M2 12l4.500 4.500L11 12'}"/></svg></b>`,HC='HCO<sub>3</sub><sup>−</sup>';
+Object.assign(ic,{dxhigh:el('Na',1),dxhighk:el('K',1),dxhighca:el('Ca',1),dxlow:el('Na',0),dxlowk:el('K',0),dxlowca:el('Ca',0),dxlowp:el('P',0),dxlowmg:el('Mg',0),dxacid:el(HC,0,' s'),dxalk:el(HC,1,' s')});
+const pic=i=>ic[i][1]==='b'?ic[i]:`<svg viewBox="0 0 32 32" aria-hidden="true">${ic[i]}</svg>`;
 /* 首頁流程分組：[流程, 按鈕文字, 一排兩格] */
-const FG=[['電解質與酸鹼',[['dxhigh','高血鈉'],['dxhighk','高血鉀'],['dxhighca','高血鈣'],['dxlow','低血鈉'],['dxlowk','低血鉀'],['dxlowca','低血鈣'],['dxlowp','低血磷',1],['dxlowmg','低血鎂',1],['dxacid','代謝性<wbr>酸中毒',1],['dxalk','代謝性<wbr>鹼中毒',1]]],
+const FG=[['電解質與酸鹼',[['dxhigh','高血鈉'],['dxhighk','高血鉀'],['dxhighca','高血鈣'],['dxlow','低血鈉'],['dxlowk','低血鉀'],['dxlowca','低血鈣'],['dxlowp','低血磷',1],['dxlowmg','低血鎂',1],['dxacid','代謝性<br>酸中毒',1],['dxalk','代謝性<br>鹼中毒',1]]],
 ['腎臟與血壓',[['dxaki','AKI 原因'],['dxhem','血尿'],['dxprot','蛋白尿'],['dxgn','腎炎<wbr>判讀'],['dxpoly','多尿'],['dxedema','水腫'],['dxdiur','利尿劑<wbr>抗性'],['dxhtn','續發性<wbr>高血壓'],['dxraa','Renin/<wbr>Aldo']]],
 ['透析與移植',[['dxidh','透析中<wbr>低血壓'],['dxpdt','PD 液<wbr>混濁'],['dxtx','移植腎<wbr> <span style="white-space:nowrap">Cr 高</span>']]],
-['一般內科',[['dxpleu','胸水'],['dxasc','腹水'],['dxlft','肝功能'],['dxane','貧血',1],['dxpt','PT/aPTT 延長',1]]]];
+['其他診斷流程',[['dxpleu','胸水'],['dxasc','腹水'],['dxlft','肝功能'],['dxane','貧血',1],['dxpt','PT/aPTT 延長',1]]]];
+/* 首頁的腎臟計算機按鈕：[分類, 按鈕文字] */
+const KN=[['gfr','腎功能'],['pa','高血壓<wbr>與 PA'],['gn','腎炎用藥'],['aki','AKI 與 CRRT'],['na','鈉與水'],['k','鉀鈣磷'],['ab','酸鹼'],['rd','透析<wbr>與置換'],['an','貧血營養<wbr>與用藥']];
+/* 分類頁：k 是分類代號，或 all（全部） */
+function cats(k){const T=(t,l,i='',u='')=>l.length?`<section${i}><h2>${t}</h2><ul class="items">${l.map(item).join('')}</ul>${u}</section>`:'',c=CATS.find(x=>x[0]===k);
+$('ctitle').textContent=c?c[1]:`全部 ${C.length} 個`;
+if(c){const l=C.filter(q=>q.cat===k);$('clist').innerHTML=T('計算機',l.filter(q=>!q.tree))+T('診斷流程',l.filter(q=>q.tree))}
+else $('clist').innerHTML=CATS.map(([id,nm])=>T(esc(nm),C.filter(q=>q.cat===id),` id="sec-${id}"`,'<button type="button" class="up" data-up>↑ 回到頁首</button>')).join('')}
 /* 標題放不下就縮小，維持一行 */
-function fit(){const h=$('flh');if(!h)return;let z=21;h.style.fontSize='';for(let i=0;i<4&&h.scrollWidth>h.clientWidth;i++){z*=h.clientWidth/h.scrollWidth*.99;h.style.fontSize=z+'px'}}
+function fit(){for(const k of['ttl','flh','flh2']){const h=$(k);if(!h)continue;let z=k==='ttl'?Math.min(44,Math.max(28,innerWidth*.08)):innerWidth<900?23:28;h.style.fontSize='';for(let i=0;i<4&&h.scrollWidth>h.clientWidth;i++){z*=h.clientWidth/h.scrollWidth*.99;h.style.fontSize=z+'px'}}}
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
 if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
-h+=`<section><h2 id="flh">記不住流程？手把手帶你做出診斷</h2><div class="blk">${FG.map(([t,L],i)=>`<div class="gp gp${i+1}"><h3>${t}</h3>${L.map(([d,x,w])=>`<a href="#${d}"${w?' class="h"':''}><span>${x}</span></a>`).join('')}</div>`).join('')}</div></section><section><h2>內科常用</h2><div class="links"><a href="#abx">抗感染藥劑量</a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}">${esc(c[1])}</a>`).join('')}</div><button type="button" class="wr" data-mail><span>若有想添加什麼流程或任何建議，</span><span>歡迎寫信✉️給我</span></button></section>`;
-h+=CATS.map(([id,nm])=>`<section id="sec-${id}"><h2>${esc(nm)}</h2><ul class="items">${C.filter(q=>q.cat===id).map(item).join('')}</ul><button type="button" class="up" data-up>↑ 回到頁首</button></section>`).join('')}
+h+=`<section><h2 id="flh">記不住流程？手把手帶你做出診斷</h2><div class="blk">${FG.map(([t,L],i)=>`<div class="gp gp${i+1}"><h3>${t}</h3>${L.map(([d,x,w])=>`<a href="#${d}"${w?' class="h"':''}>${pic(d)}<span>${x}</span></a>`).join('')}</div>`).join('')}</div></section><section class="cal"><h2 id="flh2">公式還給老師了？這裡有計算機</h2><div class="two"><div><h3>腎臟相關</h3><div class="pks">${KN.map(([c,x])=>`<a href="#cat-${c}"><span>${x}</span></a>`).join('')}</div></div><div><h3>一般內科與抗生素劑量</h3><div class="pks"><a class="hot" href="#abx"><span>抗生素<wbr>劑量</span></a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}"><span>${esc(c[1]).replace(/與/,'<wbr>與')}</span></a>`).join('')}</div><button type="button" class="wr" data-mail><span>若有想添加什麼流程或任何建議，</span><span>歡迎寫信✉️給我</span></button></div></div><p class="all"><a href="#all">看全部 ${C.length} 個</a></p></section>`}
 $('list').innerHTML=h;fit()}
 
 const val=k=>S[k]===undefined?'':S[k];
@@ -1953,7 +2039,10 @@ $('out').innerHTML=h;if(cur.id==='abx')abf(1);const b=!o.miss&&!o.err&&o.big[0];
 function abf(z){const q=$('abq');if(!q)return;if(z){q.value=abq;for(const d of document.querySelectorAll('.ab'))d.open=abo.has(d.dataset.i)}const w=abq.trim().toLowerCase().split(/\s+/);let k=0;for(const g of document.querySelectorAll('.abg')){let n=0;for(const d of g.querySelectorAll('.ab')){const on=w.every(a=>d.dataset.q.includes(a));d.hidden=!on;n+=on}g.hidden=!n;k+=n}$('abn').hidden=!!k}
 $('out').addEventListener('input',e=>{if(e.target.id==='abq'){abq=e.target.value;abf()}});
 $('out').addEventListener('toggle',e=>{const i=e.target.dataset.i;if(i)e.target.open?abo.add(i):abo.delete(i)},true);
-function form(){$('demo').hidden=!!cur.tree;if(cur.tree)return flow();flds=cur.i;$('form').innerHTML=cur.i.map(field).join('');calc()}
+/* 四個選項排不進一行、剩一個落單時，改成兩排兩個 */
+function seg(){for(const g of document.querySelectorAll('.seg:not(.num)')){const b=g.children;g.classList.remove('q');if(b.length===4&&b[3].offsetTop>b[0].offsetTop&&b[2].offsetTop===b[0].offsetTop)g.classList.add('q')}}
+addEventListener('resize',seg);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',seg);
+function form(){$('demo').hidden=!!cur.tree;if(cur.tree)return flow();flds=cur.i;$('form').innerHTML=cur.i.map(field).join('');seg();calc()}
 /* ---- 一題一題問的流程 ---- */
 const steps=()=>W[cur.id]||(W[cur.id]=[]),nums=()=>{const v={};for(const k in S)if(has(S[k])){if(!Number.isNaN(Number(S[k])))v[k]=Number(S[k]);else if(['sex','aldu','asy','renu','pst'].includes(k))v[k]=S[k]}if(S.gfrf)v.gfrf=S.gfrf;return v};
 const here=()=>{const w=steps();return w.length?cur.tree[w[w.length-1].n].a[w[w.length-1].a][1]:cur.start};
@@ -1961,32 +2050,32 @@ function chart(id){const T=cur.tree,N=T[id],w=steps(),st=w.find(x=>x.n===id),on=
 const hit=z=>st&&z.js.includes(st.a)?' on':'',lab=z=>esc(z.l.join('／')),lf=g.filter(z=>cur.end[z.to]),sb=g.filter(z=>T[z.to]&&z.to!==N.ref),rf=g.filter(z=>z.to===N.ref);
 return`<div class="cq${on?' on':''}">${esc(N.t)}</div>`+lf.map(z=>`<div class="cl${hit(z)}"><span>${lab(z)}</span><b>${esc(cur.end[z.to].dx.map(d=>d[0]).join('、'))}</b></div>`).join('')+rf.map(z=>`<div class="cl${hit(z)}"><span>${lab(z)}</span><b>接到下面的「${esc(T[z.to].t)}」</b></div>`).join('')+sb.map((z,j)=>j<sb.length-1?`<div class="ca${hit(z)}">↘ ${lab(z)}</div><div class="cb">${chart(z.to)}</div>`:`<div class="ca${hit(z)}">↓ ${lab(z)}</div>${chart(z.to)}`).join('')}
 const links=a=>a&&a.length?`<div class="links">${a.map(i=>`<a href="#${i}" data-ret="${cur.id}">${esc(C.find(q=>q.id===i).n)}</a>`).join('')}</div>`:'';
-function flow(go){const w=steps(),id=here(),N=cur.tree[id],E=cur.end[id];flds=N&&N.f?N.f.map(k=>({...fieldOf(k),opt:0,auto:0})):[];
+function flow(go){const w=steps(),id=here(),N=cur.tree[id],E=cur.end[id];flds=N&&N.f?N.f.map(k=>{const f={...fieldOf(k),opt:0,auto:0},e=egOf(cur.id,id,k);if(e!==undefined)f.eg=e;return f}):[];
 const al=w.map(x=>cur.tree[x.n].a[x.a]).filter(o=>o[2]),ab=al.length?`<ul class="msgs">${al.map(o=>`<li class="${o[3]?'warn':'bad'}"><b>${o[3]||'先處理'}</b>${esc(o[2])}</li>`).join('')}</ul>`:'';
-$('form').innerHTML=`<div class="w2">${w.length?`<ol class="way">${w.map((x,j)=>`<li><button type="button" data-back="${j}" aria-label="回到這一題：${esc(cur.tree[x.n].t)}">${esc(cur.tree[x.n].t)}<br><b>${esc(cur.tree[x.n].a[x.a][0])}</b></button></li>`).join('')}</ol>`:''}${N&&w.length?ab:''}</div>`
+$('form').innerHTML=`<div class="w2">${w.length?`<ol class="way${E?' fin':''}">${w.map((x,j)=>`<li><button type="button" data-back="${j}" aria-label="回到這一題：${esc(cur.tree[x.n].t)}">${esc(cur.tree[x.n].t)}<br><b>${esc(cur.tree[x.n].a[x.a][0])}</b></button></li>`).join('')}</ol>`:''}${N&&w.length?ab:''}</div>`
 +(N?`<div class="ask" id="ask"><h2 id="askq" tabindex="-1">${esc(N.q)}</h2><p>${esc(N.h||'')}</p>${flds.length?`<div class="in">${flds.map(f=>field({...f,w:f.fw?1:0})).join('')}</div><p class="say" id="say"></p>`:''}${links(N.go)}<ul>${N.a.map((o,j)=>`<li><button type="button" id="opt-${j}" data-ans="${j}">${esc(o[0])}</button></li>`).join('')}</ul></div>`:'')
 +(w.length?`<div class="back2"><button class="btn" type="button" id="undo">上一題</button><button class="btn" type="button" id="again">重新開始</button></div>`:'');
 $('out').innerHTML=(E?`<div class="big"><div class="l">${cur.lab||'可能診斷'}</div><div class="v txt">${esc(E.dx[0][0])}</div>${E.dx[0][1]?`<div class="n">${esc(E.dx[0][1])}</div>`:''}</div>${ab}${E.dx.length>1?`<h3 class="sub">也要想到</h3><ul class="dx">${E.dx.slice(1).map(d=>`<li><b>${esc(d[0])}</b>${d[1]?`<small>${esc(d[1])}</small>`:''}</li>`).join('')}</ul>`:''}<h3 class="sub">接下來</h3><ul class="do">${E.nx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${links(E.go)}`:`<div class="wait">答完問題，這裡會列出${cur.lab||'可能診斷'}。點走過的步驟可以回去改。</div>`)
 +`<details class="map" id="tree"${mapOpen?' open':''}><summary>看整張流程圖</summary>${chart(cur.start)}</details>`;
-$('tree').addEventListener('toggle',e=>mapOpen=e.target.open);
+$('tree').addEventListener('toggle',e=>mapOpen=e.target.open);seg();
 last=E?{flow:1,big:[{l:cur.lab||'可能診斷',v:E.dx.map(d=>d[0]).join('、')}],rows:[]}:null;mini=false;tick();$('copy').hidden=!E;$('copy').disabled=false;$('copy').style.opacity=1;tip();who();
 if(go){const e=E?$('out'):$('ask');e.scrollIntoView({block:E?'start':'nearest'});if(!E){const b=e.getBoundingClientRect();if(b.top<70||b.bottom>innerHeight)scrollBy(0,b.top-76);$('askq').focus({preventScroll:true})}}}
 function tip(){const N=cur.tree[here()];if(!N)return;hints();const v=nums(),j=N.pick?N.pick(v):-1;N.a.forEach((_,i)=>$('opt-'+i).classList.toggle('hit',i===j));if($('say'))$('say').textContent=N.say?N.say(v):''}
 function starBtn(){const p=fav.includes(cur.id);$('cstar').setAttribute('aria-pressed',p);$('cstar').setAttribute('aria-label',p?'從常用移除':'加入常用')}
 
-function route(){const h=location.hash.slice(1),q=C.find(x=>x.id===h);
-if(q){if(!cur)scrollY0=scrollY;cur=q;$('home').hidden=true;$('calc').hidden=false;$('cname').textContent=q.n;$('cdesc').textContent=q.d;
-$('src').innerHTML=`<p>${esc(q.f)}</p>`+q.r.map(x=>{const m=x.match(/doi:(\S+?)(?=（|$)/);return`<p>${m?esc(x.slice(0,m.index))+`<a href="https://doi.org/${esc(m[1])}">doi:${esc(m[1])}</a>`+esc(x.slice(m.index+m[0].length)):esc(x)}</p>`}).join('');if(q.id==='abx'){const t=$('q').value.trim().toLowerCase();if(t&&ABX.some(x=>(x.n+' '+x.k).toLowerCase().includes(t)))abq=t}if(q.tree||q.id===ret)ret='';$('back').href=ret?'#'+ret:'#home';$('back').setAttribute('aria-label',ret?'回到流程':'回目錄');$('copy').hidden=false;starBtn();form();scrollTo(0,0)}
-else{const was=cur;cur=null;ret='';$('calc').hidden=true;$('home').hidden=false;tick();if(h.startsWith('cat-')){if($('q').value){$('q').value=''}list();const e=$('sec-'+h.slice(4));if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else{list();if(was)scrollTo(0,scrollY0)}}}
+function route(){const h=location.hash.slice(1),q=C.find(x=>x.id===h);if(view)pos[view]=scrollY;
+if(q){if(view)from=view;view='';cur=q;$('home').hidden=$('cats').hidden=true;$('calc').hidden=false;$('cname').textContent=q.n;$('cdesc').textContent=q.d;
+$('src').innerHTML=`<p>${esc(q.f)}</p>`+q.r.map(x=>{const m=x.match(/doi:(\S+?)(?=（|$)/);return`<p>${m?esc(x.slice(0,m.index))+`<a href="https://doi.org/${esc(m[1])}">doi:${esc(m[1])}</a>`+esc(x.slice(m.index+m[0].length)):esc(x)}</p>`}).join('');if(q.id==='abx'){const t=$('q').value.trim().toLowerCase();if(t&&ABX.some(x=>(x.n+' '+x.k).toLowerCase().includes(t)))abq=t}if(q.tree||q.id===ret)ret='';$('back').href='#'+(ret||from);$('back').setAttribute('aria-label',ret?'回到流程':from==='home'?'回首頁':'回分類');$('copy').hidden=false;starBtn();form();scrollTo(0,0)}
+else{const k=h==='all'?h:CATS.some(c=>'cat-'+c[0]===h)?h.slice(4):'',back=!view||!k;cur=null;ret='';view=k?h:'home';$('calc').hidden=true;$('home').hidden=!!k;$('cats').hidden=!k;tick();if(k)cats(k);else list();scrollTo(0,back&&pos[view]||0)}}
 
 addEventListener('hashchange',route);
 /* 分類最下面的回頂端 */
 addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b)return;const t=b.dataset.up&&$(b.dataset.up),y=t?t.getBoundingClientRect().top+scrollY-84:0;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('q').addEventListener('input',list);$('find').addEventListener('submit',e=>{e.preventDefault();$('q').blur();const a=$('list').querySelector('a');if(a&&$('q').value.trim())location.hash=a.getAttribute('href')});
 $('qx').addEventListener('click',()=>{$('q').value='';list();$('q').focus()});
-$('pins').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 const flip=i=>{fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];try{localStorage.setItem('neph-fav',JSON.stringify(fav))}catch(e){}};
-$('list').addEventListener('click',e=>{const c=e.target.closest('a[href^="#cat-"]');if(c&&c.getAttribute('href')===location.hash){e.preventDefault();route();return}const b=e.target.closest('[data-fav]');if(b){const y=scrollY,h=$('list').offsetHeight;flip(b.dataset.fav);list();scrollTo(0,y+$('list').offsetHeight-h)}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(b){const y=scrollY,h=$('list').offsetHeight;flip(b.dataset.fav);list();scrollTo(0,y+$('list').offsetHeight-h)}});
+$('clist').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(b){flip(b.dataset.fav);b.setAttribute('aria-pressed',fav.includes(b.dataset.fav))}});
 $('cstar').addEventListener('click',()=>{flip(cur.id);starBtn()});
 const save=()=>window.claude?.hot?.snapshot(()=>({S,W}));
 $('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const x=e.target.value.trim();if(x==='')delete S[k];else S[k]=x;cur.tree?(tip(),who()):calc();save()});
