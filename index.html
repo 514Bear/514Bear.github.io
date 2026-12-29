@@ -145,6 +145,34 @@
     #tools span { margin-top: 4px; }
     #board.plain #posts { flex: 0 1 740px; }
   }
+  /* 寫信給我：最下面的信封按鈕，點下去跳出信箱 */
+  .letter { padding: 0 20px 44px; }
+  .letter button { display: block; width: 100%; max-width: 360px; margin: 0 auto; padding: 13px 6px; border: 7px solid transparent; border-radius: 8px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--blush) 0 11px, #fff 11px 22px, var(--scrub) 22px 33px, #fff 33px 44px) border-box; color: var(--frame); font: inherit; font-size: 18px; line-height: 1.5; text-align: center; cursor: pointer; }
+  .letter span, #mail label span { display: inline-block; }
+  .letter button:focus-visible, #mail button:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
+  #mail { width: 520px; max-width: calc(100% - 32px); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--fur); overflow: auto; }
+  #mail:not([open]), #mail [hidden] { display: none; }
+  #mail::backdrop { background: rgba(5, 30, 45, .6); }
+  .mail-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 18px; background: var(--scrub); color: #fff; }
+  .mail-top h2 { margin: 0; color: #fff; font-size: 21px; outline: 0; }
+  .mail-top button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+  #mail .mail-top button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  #mail-form { display: grid; gap: 16px; padding: 18px; }
+  #mail label { display: block; margin-bottom: 6px; color: var(--frame); font-size: 18px; line-height: 1.5; }
+  #mail label small { color: var(--fur); font-size: 15px; }
+  #mail textarea, #mail input[type="email"] { display: block; width: 100%; padding: 10px 13px; border: 2px solid var(--seam); border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 17px; line-height: 1.55; }
+  #mail textarea { height: 150px; resize: vertical; }
+  #mail textarea:focus, #mail input[type="email"]:focus { border-color: var(--scrub); outline: 0; }
+  #mail form p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; }
+  #mail #mail-wrong { margin: 0; color: #b93420; }
+  .mail-do { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+  .mail-do button, #mail-done button { min-height: 50px; padding: 6px 10px; border: 2px solid var(--scrub); border-radius: 10px; background: #fff; color: var(--scrub); font: inherit; font-size: 18px; cursor: pointer; }
+  .mail-do button[type="submit"] { background: var(--scrub); color: #fff; }
+  .mail-do button[type="submit"]:disabled { opacity: .6; cursor: default; }
+  #mail-done { padding: 30px 22px 22px; text-align: center; }
+  #mail-ok { margin: 0; color: var(--frame); font-size: 23px; line-height: 1.4; outline: 0; }
+  #mail-done p + p { margin: 8px 0 20px; }
+  #mail-done button { width: 100%; }
   footer { max-width: 34em; margin: 0 auto; padding: 0 24px 48px; font-size: 15px; line-height: 1.8; text-align: center; text-wrap: balance; }
   footer p { margin: 0 0 6px; word-break: keep-all; }
   #views { color: var(--frame); font-size: 18px; }
@@ -189,11 +217,41 @@
   </div>
   <p id="status">正在讀取清單…</p>
 </main>
+<div class="letter">
+  <!-- 想改按鈕上的字，改這一行（兩個 span 是兩行） -->
+  <button type="button" id="write"><span>若有想看的主題或任何建議，</span><span>歡迎寫信✉️給我</span></button>
+</div>
 <footer>
   <p id="views" hidden></p>
   <p>內容供衛教參考，不能取代看診。</p>
   <p>瀏覽次數用 GoatCounter 統計，不使用 cookie，也不儲存 IP 位址。</p>
+  <p>「寫信給<span role="img" aria-label="我">🐻</span>」的內容會透過 Web3Forms 寄出。</p>
 </footer>
+<dialog id="mail" aria-labelledby="mail-title">
+  <div class="mail-top">
+    <h2 id="mail-title" tabindex="-1" autofocus>寫信給<span role="img" aria-label="我">🐻</span></h2>
+    <button type="button" data-close aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  </div>
+  <form id="mail-form" novalidate>
+    <div>
+      <label for="mail-text"><span>想看什麼主題，</span><span>或有什麼建議？</span></label>
+      <textarea id="mail-text" maxlength="4000" aria-describedby="mail-note"></textarea>
+      <p id="mail-note">個人病情沒辦法在這裡回答，請直接看醫師。也請不要寫姓名、病歷號等個資。</p>
+    </div>
+    <div>
+      <label for="mail-from">你的 email <small>選填，方便我回覆</small></label>
+      <input id="mail-from" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="200">
+    </div>
+    <input type="checkbox" id="mail-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <p id="mail-wrong" role="alert" hidden></p>
+    <div class="mail-do"><button type="button" data-close>取消</button><button type="submit" id="mail-go">送出</button></div>
+  </form>
+  <div id="mail-done" hidden>
+    <p id="mail-ok" tabindex="-1">已送出，謝謝你</p>
+    <p>我會收到這封信。</p>
+    <button type="button" data-close>關閉</button>
+  </div>
+</dialog>
 
 <script>
 // 檔案放在哪個 GitHub 儲存庫（搬到 pages.dev 等其他網址時，靠這行找到清單）
@@ -512,6 +570,63 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
       });
     });
   }); }
+})();
+</script>
+<script>
+// 寫信給我：用 Web3Forms 寄到我的信箱。收信地址設定在 Web3Forms，不寫在網頁裡；下面這串代碼本來就會公開，不是密碼
+(function () {
+  var KEY = '43d78962-5ed6-4d70-8e23-82bdf0ad2711';
+  var el = function (id) { return document.getElementById(id); };
+  var box = el('mail'), form = el('mail-form'), done = el('mail-done');
+  var text = el('mail-text'), from = el('mail-from'), go = el('mail-go'), wrong = el('mail-wrong');
+  function say(t) { wrong.textContent = t; wrong.hidden = !t; }
+
+  el('write').addEventListener('click', function () {
+    form.hidden = false;
+    done.hidden = true;
+    say('');
+    if (box.showModal) { box.showModal(); } else { box.setAttribute('open', ''); box.scrollIntoView(); }
+  });
+  // 按 ✕、取消、關閉或點外面都會關掉，寫到一半的內容會留著
+  box.addEventListener('click', function (e) {
+    if (e.target !== box && !e.target.closest('[data-close]')) { return; }
+    if (box.close) { box.close(); } else { box.removeAttribute('open'); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (go.disabled) { return; }
+    var words = text.value.trim();
+    var mail = from.value.trim();
+    if (!words) { say('先寫一點內容再送出。'); text.focus(); return; }
+    if (mail && !/^\S+@\S+\.\S+$/.test(mail)) { say('email 好像打錯了，請再看一下。不想留也可以空著。'); from.focus(); return; }
+    var letter = { access_key: KEY, subject: '腎思熟濾首頁：有人寫信給你', from_name: '腎思熟濾首頁', message: words };
+    if (mail) { letter.email = mail; }
+    if (el('mail-bot').checked) { letter.botcheck = true; }
+    say('');
+    go.disabled = true;
+    go.textContent = '寄送中…';
+    var x = new XMLHttpRequest();
+    x.open('POST', 'https://api.web3forms.com/submit');
+    x.timeout = 20000;
+    x.setRequestHeader('Content-Type', 'application/json');
+    x.setRequestHeader('Accept', 'application/json');
+    x.onloadend = function () {
+      var reply = {};
+      try { reply = JSON.parse(x.responseText) || {}; } catch (err) {}
+      go.disabled = false;
+      go.textContent = '送出';
+      if (x.status < 200 || x.status > 299 || reply.success === false) {
+        say(x.status === 429 ? '現在寄信的人太多。內容還留著，請過一下再試。' : '沒有送出去。內容還留著，請過一下再試。');
+        return;
+      }
+      text.value = '';
+      form.hidden = true;
+      done.hidden = false;
+      el('mail-ok').focus();
+    };
+    x.send(JSON.stringify(letter));
+  });
 })();
 </script>
 <script>
