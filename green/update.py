@@ -10,6 +10,7 @@
 並拿掉「原……已刪除」「……已更正」這種內部修訂的說明。
 每則新聞另外有一頁（代號.html），LINE、Facebook 分享時才會顯示那一則的標題。
 「讀書筆記」不在資料庫裡，清單是同一個資料夾的 notes.txt，一篇一頁，內容不會被這支程式改到。
+加了 --solo 時也會更新 sitemap.xml，把這個資料夾的每一頁告訴 Google。
 """
 import datetime, glob, html, json, os, re, sys, urllib.parse
 
@@ -143,6 +144,16 @@ def solo(page, item):
         '<main class="way %s" style="--line: var(--c)">' % kind, '<i class="lane" aria-hidden="true"></i><i class="lane" aria-hidden="true"></i>', '<section>', '<ol class="stops">', li, '</ol>',
         '<a class="rest" href="./">看其他新聞</a>', '</section>', '</main>', '</div>', part('FOOT'), part('COPY'), part('COUNT'), '</body>', '</html>', ''])
 
+def sitemap(folder):
+    """網站地圖：主頁、每則新聞、每篇筆記，用各頁自己寫的標準網址"""
+    urls = [SITE]
+    for path in sorted(glob.glob(folder + '/*.html')):
+        m = re.search(r'<link rel="canonical" href="([^"]+)"', open(path, encoding='utf-8').read())
+        if m and m[1] not in urls: urls.append(m[1])
+    with open(folder + '/sitemap.xml', 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % '\n'.join('<url><loc>%s</loc></url>' % u for u in urls))
+    return len(urls)
+
 def main(news_file, post_file, day, src, dst):
     today = datetime.date.fromisoformat(day)
     items = list(filter(None, (news(r, today) for r in table(news_file))))
@@ -175,6 +186,7 @@ def main(news_file, post_file, day, src, dst):
         if '<!--單則頁面，由 update.py 產生-->' in open(old_file, encoding='utf-8').read() and os.path.basename(old_file)[:-5] not in slugs: os.remove(old_file); print('拿掉', os.path.basename(old_file))
     if '--solo' in sys.argv:
         for i in items: open('%s/%s.html' % (folder, i[5]['Slug']), 'w', encoding='utf-8').write(solo(page, i))
+        sitemap(folder)
     print('新聞 %d 則（最近三個月 %d 則）、貼文 %d 篇、筆記 %d 篇' % (len(items), len(new), len(posts), len(mine)), count)
     for p in problems: print('注意：' + p)
 

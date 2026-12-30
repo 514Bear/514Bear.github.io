@@ -1,0 +1,3 @@
+# Cloudflare Pages 的設定：舊版備份不要讓 Google 收錄
+/backup/*
+  X-Robots-Tag: noindex

@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>腎思熟濾</title>
+<title>腎思熟濾｜腎臟、高血壓、糖尿病的重點整理</title>
 <meta name="description" content="腎臟、高血壓、糖尿病的重點整理：大家常問的問題、指引更新，還有給醫護用的計算機。">
 <link rel="canonical" href="https://bearwu.pages.dev/">
+<!-- Google Search Console 用來確認網站是誰的，刪掉就會失效 -->
+<meta name="google-site-verification" content="yoTaDn5wOPlTO-Iqc9mAEdO27ZRReNo-qW3ZwGGkvfg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="腎思熟濾">
 <meta property="og:locale" content="zh_TW">
@@ -21,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<script>document.documentElement.className = 'js';</script>
 <style>
   :root {
     --skin: #fde4d5;    /* 底色，和大頭貼背景相同 */
@@ -126,6 +129,11 @@
   main { padding: 0 20px 48px; }
   #status { max-width: 360px; margin: 34px auto 0; padding: 38px 20px 42px; border: 2px dashed #7fadc4; border-radius: 5px 5px 30px 30px; text-align: center; text-wrap: balance; }
   #status:empty { display: none; }
+  /* 文章清單的文字版：給 Google 和沒開 JavaScript 的人，平常不顯示。內容由 sitemap.py 產生 */
+  .js #plain, html:not(.js) #status { display: none; }
+  #plain { max-width: 640px; margin: 30px auto 0; }
+  #plain li { margin: 0 0 12px; }
+  #plain a { color: var(--scrub); }
 
   @media (min-width: 620px) {
     :root { --lens: 216px; --rim: 13px; }
@@ -256,6 +264,32 @@
     </section>
   </div>
   <p id="status">正在讀取清單…</p>
+  <!--PLAIN-->
+  <nav id="plain" aria-label="全部文章">
+    <h2>全部文章</h2>
+    <ul>
+      <li><a href="foamy-urine">尿有泡泡，是蛋白尿嗎？</a><br>多半不是，但要驗一次才算數</li>
+      <li><a href="uacr">你的尿蛋白多少？先找 UACR</a><br>eGFR 之外，報告上還要找這個數字</li>
+      <li><a href="egfr-60s">健檢 eGFR 六十幾，要緊嗎？</a><br>先驗尿白蛋白，再和以前的報告比</li>
+      <li><a href="see-nephrologist">什麼時候該看腎臟科？</a><br>看數字，別等症狀</li>
+      <li><a href="drink-water">一天到底要喝多少水？</a><br>沒有標準答案，看尿的顏色就好</li>
+      <li><a href="low-sodium-salt">低鈉鹽，腎不好能吃嗎？</a><br>先翻背面，看有沒有「氯化鉀」</li>
+      <li><a href="high-potassium">血鉀偏高，蔬果還能吃嗎？</a><br>可以，先抓「看不見的鉀」</li>
+      <li><a href="protein">腎不好，還能吃肉嗎？</a><br>可以，用體重算一天的份量</li>
+      <li><a href="bp-medicine">降血壓藥吃久了會傷腎嗎？</a><br>長期傷腎的是高血壓本身</li>
+      <li><a href="painkillers">止痛藥到底傷不傷腎？</a><br>看成分就知道，有一類要小心</li>
+      <li><a href="sick-day">上吐下瀉那幾天，哪些藥要先停？</a><br>趁沒生病先問好，寫下來貼在藥盒上</li>
+      <li><a href="pomelo">吃藥能不能吃柚子？三心二意</a><br>有些藥要避開，錯開幾小時沒有用</li>
+      <li><a href="blood-purification">血液淨化洗血，爸媽需要嗎？</a><br>正規醫療技術，但不是拿來保養的</li>
+      <li><a href="iv-drip">營養針、美白針，證據在哪裡？</a><br>能正常吃喝的人，為什麼要打點滴</li>
+      <li><a href="resilience">「好吧…」醫療韌性不該靠人忍</a><br>平常就剛剛好，真的來個大地震，要拜託誰？</li>
+      <li><a href="green-hospital">醫院為什麼要談永續？</a><br>醫療體系的碳排，約占全球 4.4%</li>
+      <li><a href="medcalc">Nephro｜腎臟科 診斷流程 &amp; 計算機</a><br>腎臟科常用流程與計算機，電解質到抗生素劑量都有</li>
+      <li><a href="ada-2027-soc">2027 ADA 糖尿病照護標準修訂重點：血糖控制、用藥與共病更新</a></li>
+      <li><a href="kdigo-aki-2027">KDIGO 2027 AKI/AKD 指引公開審查草案：和 2012 版比，哪些地方不一樣？</a></li>
+    </ul>
+  </nav>
+  <!--/PLAIN-->
 </main>
 <div class="letter">
   <!-- 想改信封上的字，改下面這兩行（兩個 span 是兩行） -->
@@ -326,7 +360,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
   var wide = window.matchMedia('(min-width: 700px)');
   var three = window.matchMedia('(min-width: 1000px)');
   var items = [];
-  document.title = document.querySelector('h1').textContent;
+  document.title = document.querySelector('h1').textContent + document.title.replace(/^[^｜]*/, '');
   var CACHE = 'page-list-2:' + location.pathname;
 
   function get(url, done) {
