@@ -62,14 +62,21 @@
   /* 大家常問的問題 */
   #ask { max-width: 360px; margin: 30px auto 0; }
   #ask[hidden] { display: none; }
-  #ask ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
-  #ask li { margin: 2px 0 8px; padding-top: 16px; }
-  #ask li::before { top: 5px; }
-  #ask a { min-height: 0; padding: 29px 22px 16px; border-radius: 5px 5px 26px 26px; }
-  #ask a::before { top: 13px; }
-  #ask strong { font-size: 20px; }
-  #ask strong b { display: inline-block; font-weight: inherit; }
-  #ask span { margin-top: 2px; }
+  .bag { display: flex; flex-direction: column; margin-top: 12px; }
+  .bag h3 { align-self: flex-start; margin: 0 0 -14px 24px; padding: 7px 20px 20px; border-radius: 7px 7px 0 0; background: var(--scrub); color: #fff; font-size: 18px; font-weight: 400; line-height: 1.4; transition: transform .2s ease-out; }
+  .bag ul { position: relative; flex: 1; margin: 0; padding: 20px 0 9px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; list-style: none; }
+  .bag ul::before { content: ""; position: absolute; top: 13px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
+  .bag li + li { margin: 0 20px; border-top: 1px solid #d3e4ed; }
+  .bag li + li a { margin: 0 -20px; }
+  .bag a { display: block; padding: 12px 20px 11px; color: var(--fur); text-decoration: none; }
+  .bag strong { display: block; color: var(--scrub); font-size: 20px; font-weight: 400; line-height: 1.4; }
+  .bag strong b { display: inline-block; font-weight: inherit; }
+  .bag span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.6; }
+  .bag em { display: none; padding: 0 9px; border: 1px solid var(--scrub); border-radius: 99px; color: var(--scrub); font-size: 13px; font-style: normal; line-height: 1.55; white-space: nowrap; }
+  .pro .bag em { display: inline-block; }
+  .bag:hover h3, .bag:focus-within h3 { transform: translateY(-5px); }
+  .bag a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .bag a:focus-visible { outline: 3px solid var(--frame); outline-offset: -3px; border-radius: 8px; }
 
   /* 白袍口袋：每個網頁是一張插在口袋裡的紙 */
   #board { display: flex; flex-direction: column; max-width: 360px; margin: 34px auto 0; }
@@ -83,6 +90,7 @@
   .cols a { position: relative; display: block; width: 100%; min-height: 128px; padding: 34px 24px 22px; border: 2px solid var(--seam); border-radius: 5px 5px 30px 30px; background: #fff; color: var(--fur); text-decoration: none; }
   .cols a::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; border-top: 2px dashed var(--seam); }
   .cols strong { display: block; text-wrap: balance; color: var(--scrub); font-size: 21px; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; word-wrap: break-word; }
+  .cols strong b { display: inline-block; font-weight: inherit; }
   .cols span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; word-wrap: break-word; }
   .cols a:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
   .cols li:hover::before, .cols li:focus-within::before { transform: translateY(-9px); }
@@ -120,7 +128,8 @@
   /* 平板：貼文兩欄，工具在上面排成兩欄 */
   @media (min-width: 700px) {
     #board, #ask { max-width: 740px; }
-    #ask ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bag ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bag li:nth-child(2) { border-top-color: transparent; }
     #posts .cols { display: flex; }
     #posts ul { flex: 1 1 0; width: auto; min-width: 0; }
     #posts ul:first-child { margin-right: 20px; }
@@ -132,7 +141,9 @@
   @media (min-width: 1000px) {
     #board { flex-direction: row; justify-content: center; max-width: 1120px; }
     #ask { max-width: 1120px; }
-    #ask ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #ask .bags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+    .bag ul { display: block; }
+    .bag li:nth-child(2) { border-top-color: #d3e4ed; }
     #posts { display: flex; flex: 2 1 0; flex-direction: column; min-width: 0; }
     #posts .cols { flex: 1; }
     #tools, .pro #tools { display: flex; flex: 1 1 0; flex-direction: column; order: 0; min-width: 0; max-width: 360px; margin: 0 0 0 20px; }
@@ -208,7 +219,7 @@
   <div class="who" role="group" aria-label="選擇身分"><button type="button" data-who="pub" aria-pressed="true">我是民眾</button><button type="button" data-who="pro" aria-pressed="false">我是醫護</button></div>
   <section id="ask" aria-labelledby="h-ask" hidden>
     <h2 id="h-ask">大家常問的問題</h2>
-    <div class="cols"><ul></ul></div>
+    <div class="bags"></div>
   </section>
   <div id="board" hidden>
     <section id="posts" aria-labelledby="h-posts">
@@ -275,9 +286,11 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
 
 // 新增內容不用改這一頁：
 //   左邊兩欄  自動列出儲存庫裡的所有 .html，再加上 links.txt 裡的連結
-//             links.txt 行尾有「| 民眾」的，民眾版排最前面、醫護版排最後面；自己的網頁寫一行「檔名.html | 民眾」也可以
+//             每一項在民眾版和醫護版都會出現，順序照 links.txt；行尾有「| 民眾」的，民眾版移到最前面、醫護版移到最後面
+//             自己的網頁不列也會自動出現，排在同一類的最前面；想指定位置或文字，就在 links.txt 寫一行「標題 | 說明 | 檔名.html」
 //   最右一欄  只放 tools.txt 列出的東西（檔名.html，或「標題 | 說明 | 網址」），列在這裡的就不會再出現在左邊
 //   大家常問的問題  只放 questions.txt 列出的東西（標題 | 一句答案 | 檔名.html），列在這裡的也不會再出現在左邊
+//                   [看報告] 這種整行加中括號的是分類，同一類放在同一個口袋；行尾加「| 同行」的，醫護版會標「有同行版」
 (function () {
   var board = document.getElementById('board');
   var tools = document.getElementById('tools');
@@ -285,7 +298,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
   var toolList = document.querySelector('#tools ul');
   var status = document.getElementById('status');
   var ask = document.getElementById('ask');
-  var askList = ask.querySelector('ul');
+  var bags = ask.querySelector('.bags');
   var asked = {};
   var wide = window.matchMedia('(min-width: 700px)');
   var three = window.matchMedia('(min-width: 1000px)');
@@ -373,12 +386,12 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     columns[0].appendChild(li);
   }
 
-  // 左邊兩欄的排版：小口袋放第一欄、影片放第二欄；哪一欄太長，就把最後一個移到另一欄
+  // 左邊兩欄的排版：手機照順序排成一欄；寬螢幕小口袋放第一欄、影片放第二欄，哪一欄太長，就把最後一個移到另一欄
   function arrange() {
-    // 民眾版先排給民眾看的，醫護版相反；同一類照原本的順序
+    // 民眾版先排給民眾看的，醫護版相反；同一類照 links.txt 的順序
     var first = document.body.className !== 'pro';
-    var pick = function (pub, tall) { return items.filter(function (x) { return x.pub === pub && x.tall === tall; }); };
-    var line = pick(first, false).concat(pick(first, true), pick(!first, false), pick(!first, true));
+    var pick = function (pub) { return items.filter(function (x) { return x.pub === pub; }); };
+    var line = pick(first).concat(pick(!first));
     var small = line.filter(function (x) { return !x.tall; });
     var tall = line.filter(function (x) { return x.tall; });
     var left = wide.matches ? small : line;
@@ -414,6 +427,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
       var url = '';
       var file = '';
       var pub = false;
+      var peer = false;
       var words = [];
       // 影片預設用中段畫面，因為封面常印著講者姓名；行尾加「| 封面」或「| 畫面3」可以改
       var shot = 'hq2';
@@ -421,11 +435,12 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
         if (/^https?:\/\/\S+$/i.test(part)) { url = part; }
         else if (/^[^\/\s]+\.html?$/i.test(part)) { file = part; }
         else if (part === '民眾' || part === '醫護') { pub = part === '民眾'; }
+        else if (part === '同行') { peer = true; }
         else if (part === '封面') { shot = 'hqdefault'; }
         else if (/^畫面[123]$/.test(part)) { shot = 'hq' + part.charAt(2); }
         else if (part) { words.push(part); }
       });
-      if (file && !url) { return { file: file, pub: pub, title: words[0] || '', note: words[1] || '' }; }
+      if (file && !url) { return { file: file, pub: pub, peer: peer, title: words[0] || '', note: words[1] || '' }; }
       if (!url) { return null; }
       // 去掉從 Facebook 等處複製來的追蹤碼
       url = url.replace(/([?&])(fbclid|utm_\w+|si)=[^&#]*/gi, '$1').replace(/\?&+/, '?').replace(/&{2,}/g, '&').replace(/[?&]+(#|$)/, '$1');
@@ -442,6 +457,13 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     }).filter(Boolean);
   }
 
+  // 標題太長要換行時，只從逗號、問號、下引號後面換
+  function phrase(el, text) {
+    var parts = text.match(/[^，？」]+[，？」]*/g) || [];
+    el.textContent = parts.length > 1 && parts.join('') === text ? '' : text;
+    if (!el.textContent) { parts.forEach(function (t) { el.appendChild(document.createElement('b')).textContent = t; }); }
+  }
+
   function addLink(link, tool) {
     var li = document.createElement('li');
     var a = document.createElement('a');
@@ -450,7 +472,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     a.href = link.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    title.textContent = link.title;
+    phrase(title, link.title);
     note.textContent = link.note;
     if (link.id && !tool) {
       var thumb = document.createElement('div');
@@ -473,7 +495,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     var title = document.createElement('strong');
     var note = document.createElement('span');
     a.href = encodeURIComponent(name);
-    title.textContent = own[0] || fromFile(name);
+    phrase(title, own[0] || fromFile(name));
     note.textContent = own[1] || '';
     a.appendChild(title);
     a.appendChild(note);
@@ -483,7 +505,7 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     function fill(html) {
       if (!html) { return; }
       var found = read(html, name);
-      if (!own[0] && found.title) { title.textContent = found.title; }
+      if (!own[0] && found.title) { phrase(title, found.title); }
       if (!own[1]) { note.textContent = found.note; }
       arrange();
     }
@@ -500,9 +522,11 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
     columns[0].innerHTML = columns[1].innerHTML = toolList.innerHTML = '';
     items = [];
     board.hidden = false;
+    // 清單上有列、但儲存庫裡沒有的網頁不顯示；清單不完整時照樣顯示
+    var find = function (name) { return (pages || []).filter(function (p) { return p.name === name; })[0]; };
     picks.forEach(function (pick) {
       if (pick.file) {
-        var page = (pages || []).filter(function (p) { return p.name === pick.file; })[0];
+        var page = find(pick.file);
         if (pages && !page && !pages.part) { return; }
         taken[pick.file] = true;
         addPage(page || { name: pick.file }, [pick.title, pick.note], true);
@@ -511,10 +535,16 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
         addLink(pick, true);
       }
     });
-    var open = {};
-    links.forEach(function (link) { if (link.file) { open[link.file] = link.pub; } });
-    (pages || []).forEach(function (page) { if (!taken[page.name] && !asked[page.name]) { addPage(page, CUSTOM[page.name] || [], false, open[page.name]); } });
-    links.forEach(function (link) { if (link.url && !taken[key(link.url)]) { addLink(link, false); } });
+    // 沒列在 links.txt 的網頁先排，其他照 links.txt 的順序
+    var listed = {};
+    links.forEach(function (link) { if (link.file) { listed[link.file] = true; } });
+    (pages || []).forEach(function (page) { if (!taken[page.name] && !asked[page.name] && !listed[page.name]) { addPage(page, CUSTOM[page.name] || [], false, false); } });
+    links.forEach(function (link) {
+      if (link.url) { if (!taken[key(link.url)]) { addLink(link, false); } return; }
+      var page = find(link.file);
+      if (taken[link.file] || asked[link.file] || (pages && !page && !pages.part)) { return; }
+      addPage(page || { name: link.file }, CUSTOM[link.file] || [link.title, link.note], false, link.pub);
+    });
     tools.hidden = !toolList.children.length;
     board.className = tools.hidden ? 'plain' : '';
     board.hidden = !items.length && tools.hidden;
@@ -533,22 +563,35 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
 
   // 常問的問題放在自己網站上，不用等 GitHub，先顯示
   get('questions.txt?t=' + Date.now(), function (t) {
-    parseLinks(t).forEach(function (q, i) {
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = q.file || q.url;
-      a.innerHTML = '<strong></strong><span></span>';
-      // 太長要換行時，只從逗號後面或 / 的地方換
-      (q.title.match(/[^，\/]+，?/g) || []).forEach(function (t) { var b = document.createElement('b'); b.textContent = t; a.firstChild.appendChild(b); });
-      a.lastChild.textContent = q.note;
-      li.className = 'tone' + i % 3;
-      li.appendChild(a);
-      askList.appendChild(li);
-      if (q.file) { asked[q.file] = true; }
+    var list = null;
+    (t || '').replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (line) {
+      // [看報告] 開一個新口袋，標籤上寫分類
+      var name = /^\s*[\[［【](.+)[\]］】]\s*$/.exec(line);
+      if (name) { list = bag(clean(name[1])); return; }
+      parseLinks(line).forEach(function (q) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = q.file || q.url;
+        a.innerHTML = '<strong></strong><span></span>';
+        // 太長要換行時，只從逗號後面或 / 的地方換
+        (q.title.match(/[^，\/]+，?/g) || []).forEach(function (t) { var b = document.createElement('b'); b.textContent = t; a.firstChild.appendChild(b); });
+        a.lastChild.textContent = q.note;
+        if (q.peer) { a.lastChild.appendChild(document.createTextNode(' ')); a.lastChild.appendChild(document.createElement('em')).textContent = '有同行版'; }
+        li.appendChild(a);
+        (list = list || bag('')).appendChild(li);
+        if (q.file) { asked[q.file] = true; }
+      });
     });
-    ask.hidden = !askList.children.length;
+    [].slice.call(bags.children).forEach(function (b) { if (!b.querySelector('li')) { bags.removeChild(b); } });
+    ask.hidden = !bags.children.length;
     load();
   });
+  function bag(name) {
+    var box = document.createElement('section');
+    box.className = 'bag';
+    if (name) { box.appendChild(document.createElement('h3')).textContent = name; }
+    return bags.appendChild(box).appendChild(document.createElement('ul'));
+  }
 
   function load() { get('https://api.github.com/repos/' + REPO + '/contents/', function (text) {
     var names = null;
@@ -562,7 +605,8 @@ var BACKUP = ['ada-2027-soc.html', 'kdigo-aki-2027.html'];
       try { localStorage.setItem(CACHE, JSON.stringify(names)); } catch (e) {}
     } else {
       try { names = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
-      if (!names) { names = BACKUP.map(function (name) { return { name: name }; }); names.part = true; }
+      names = names || BACKUP.map(function (name) { return { name: name }; });
+      names.part = true;
     }
     // 讀 links.txt 或 tools.txt；剛更新、網址還沒生效時改讀原始檔
     function readList(name, done) {

@@ -93,6 +93,12 @@ sup a { padding: 6px 2px; text-decoration: none; }
 .urgent ul { margin-bottom: .7em; }
 .urgent ul > li::marker { color: var(--alert); }
 
+.when, .from { color: var(--fur); font-size: 16px; }
+.when { margin: 1em 0 1.3em; }
+.from { margin: 26px 0 0; }
+.lead { margin-bottom: 1.3em; color: var(--frame); font: 400 23px/1.75 var(--round); }
+blockquote { margin: 1em 0 1.4em; padding: 18px 26px; border-radius: 6px 6px 26px 26px; background: var(--mist); color: var(--frame); font: 400 21px/1.7 var(--round); }
+
 /* 圖 */
 figure { margin: 1.4em 0 1.9em; }
 figcaption { margin-top: 14px; color: var(--fur); font-size: 16px; line-height: 1.75; }
@@ -177,6 +183,63 @@ figcaption { margin-top: 14px; color: var(--fur); font-size: 16px; line-height: 
 .bands .b4 { border: 2px solid var(--seam); border-radius: 0 0 30px 30px; }
 .bands .b4 h3 { color: var(--frame); }
 
+/* 試紙和 UACR 各看得到哪一段 */
+.reach table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 16px; line-height: 1.5; text-align: center; }
+.reach tr > :first-child { width: 19%; }
+.reach th { padding: 4px 0; color: var(--frame); font: 400 17px/1.5 var(--round); }
+.reach tr + tr td { padding: 15px 4px; border-radius: 4px; background: #ffe0d5; color: #7d2313; }
+.reach tr + tr td.on { background: var(--scrub); color: #fff; }
+
+/* 尿的顏色：四個杯子 */
+.shades ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.shades li { margin: 0; padding: 16px 8px 12px; border-radius: 6px 6px 22px 22px; text-align: center; line-height: 1.5; }
+.shades .good { background: var(--mist); }
+.shades i { display: block; width: 58px; height: 64px; margin: 0 auto 10px; border: 2.5px solid #8fa9b5; border-top: 0; border-radius: 3px 3px 13px 13px; background: linear-gradient(#fff 24%, var(--c) 24%); }
+.shades b { display: block; color: var(--frame); font: 400 19px/1.5 var(--round); }
+.shades li span { display: block; font-size: 15px; }
+
+/* 最危險的組合：三個加在一起 */
+.trio ul { display: flex; gap: 38px; margin: 0; padding: 0; list-style: none; }
+.trio li { position: relative; flex: 1 1 0; margin: 0; padding: 18px 12px 16px; border-radius: 6px 6px 24px 24px; background: #ffcfc2; text-align: center; line-height: 1.5; }
+.trio li + li::before { content: "＋"; position: absolute; top: 50%; left: -32px; width: 26px; margin-top: -.5em; color: var(--alert); font: 400 26px/1 var(--round); text-align: center; }
+.trio b { display: block; font: 400 21px/1.5 var(--round); }
+.trio li span { display: block; font-size: 15px; }
+
+/* 橫條 */
+.hbar ul { margin: 0; padding: 0; list-style: none; }
+.hbar li { display: grid; grid-template-columns: 5em minmax(0, 1fr) 3.6em; align-items: center; gap: 0 12px; margin: 0; padding: 0; line-height: 2.2; }
+.hbar b { color: var(--frame); font: 400 18px/2.1 var(--round); }
+.hbar i { height: 100%; padding: 9px 0; border-left: 2px solid var(--seam); }
+.hbar i::before { content: ""; display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: 0 4px 4px 0; background: var(--scrub); }
+.hbar li span { font-size: 17px; }
+
+/* 寫給同行：摺起來的刷手服口袋 */
+.jump { margin: 0 0 22px; }
+.jump a { display: inline-block; padding: 8px 20px; border: 2px solid var(--scrub); border-radius: 99px; background: #fff; font: 400 17px/1.5 var(--round); text-decoration: none; }
+.jump a:hover { background: var(--mist); }
+.peer { margin-top: 30px; }
+.peer summary { position: relative; display: block; padding: 28px 58px 17px 26px; border-radius: 5px 5px 28px 28px; background: var(--scrub); color: #fff; cursor: pointer; list-style: none; }
+.peer summary::-webkit-details-marker { display: none; }
+.peer summary::before { content: ""; position: absolute; top: 13px; left: 0; right: 0; border-top: 2px dashed #7fb9d1; }
+.peer summary::after { content: ""; position: absolute; top: calc(50% - 1px); right: 28px; width: 11px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.peer[open] summary { border-radius: 5px 5px 0 0; }
+.peer[open] summary::after { top: calc(50% + 5px); transform: rotate(225deg); }
+.peer summary:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
+.peer summary b { display: block; font: 400 23px/1.45 var(--round); }
+.peer summary span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.6; }
+.peer summary:hover b { text-decoration: underline; text-underline-offset: 5px; }
+.peer-in { padding: 20px 28px 8px; border: 2px solid var(--scrub); border-top: 0; border-radius: 0 0 28px 28px; font-size: 17px; }
+.peer-in h3 { margin: 1.5em 0 .4em; color: var(--frame); font-size: 21px; text-wrap: balance; }
+.peer-in h3:first-child { margin-top: .2em; }
+.peer-in p b { font-weight: 700; color: var(--frame); }
+.mini { width: 100%; margin: .3em 0 1.5em; border-collapse: collapse; font-size: 16px; line-height: 1.6; }
+.mini th, .mini td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--seam); text-align: left; vertical-align: top; }
+.mini th { border-bottom: 2px solid var(--seam); color: var(--frame); font: 400 16px/1.5 var(--round); }
+.mini tr > :last-child { padding-right: 0; }
+.num tr > :not(:first-child) { width: 1%; white-space: nowrap; }
+.unit { margin-top: -1em; color: var(--fur); font-size: 15px; }
+.formula { padding: 14px 20px; border-radius: 6px 6px 20px 20px; background: var(--mist); color: var(--frame); text-wrap: balance; }
+
 /* 回診可以問、分享 */
 .ask { margin-top: 3em; padding: 22px 30px 26px; border-radius: 6px 6px 32px 32px; background: var(--mist); }
 .paper .ask h2 { margin: 0 0 .4em; font-size: 24px; }
@@ -187,7 +250,7 @@ figcaption { margin-top: 14px; color: var(--fur); font-size: 16px; line-height: 
 .share a, .share button { min-height: 48px; padding: 10px 20px; border: 2px solid var(--scrub); border-radius: 99px; background: #fff; color: var(--scrub); font: 400 17px/1.4 var(--round); text-decoration: none; }
 .share a:hover, .share button:hover { background: var(--mist); }
 
-/* 其他五題：刷手服口袋 */
+/* 接著看：刷手服口袋 */
 .others { padding-block: 44px 0; }
 .others h2 { margin: 0 0 6px; color: var(--frame); font: 400 22px/1.5 var(--round); }
 .others ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
@@ -234,6 +297,26 @@ footer p { margin: 0 0 .5em; }
   .plate .icons svg { width: 44px; height: 36px; }
   .plate .icons { gap: 4px 8px; }
   .bands section { padding-inline: 18px; }
+  blockquote { padding: 16px 20px; font-size: 20px; }
+  .lead { font-size: 20px; }
+  .reach table { font-size: 15px; }
+  .reach th { font-size: 16px; }
+  .reach tr + tr td { padding-inline: 0; }
+  .shades ol { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .shades li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; padding: 9px 14px; border-radius: 6px 6px 18px 18px; text-align: left; }
+  .shades i { grid-row: 1 / 3; width: 44px; height: 48px; margin: 0; border-radius: 3px 3px 11px 11px; }
+  .shades b { align-self: end; }
+  .trio ul { flex-direction: column; gap: 34px; }
+  .trio li + li::before { top: -30px; left: 0; width: 100%; margin: 0; }
+  .hbar li { grid-template-columns: 5em minmax(0, 1fr) 3.4em; gap: 0 10px; }
+  .hbar b { font-size: 17px; }
+  .hbar li span { font-size: 16px; }
+  .peer summary { padding-inline: 20px 48px; }
+  .peer summary::after { right: 22px; }
+  .peer-in { padding: 18px 16px 6px; }
+  .num { font-size: 15px; }
+  .num th { font-size: 14px; }
+  .num tr > * { padding-right: 9px; }
   .ask { padding: 20px 20px 24px; }
   .share span { flex-basis: 100%; }
   .others ul { grid-template-columns: minmax(0, 1fr); }
@@ -241,7 +324,7 @@ footer p { margin: 0 0 .5em; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print {
   body { background: #fff; }
-  .share, .others, .home, .act, .pick { display: none !important; }
+  .share, .others, .home, .act, .pick, .jump, .peer:not([open]) { display: none !important; }
   .masthead { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   h2, h3 { break-after: avoid; }
   figure, .rows > div, .ask { break-inside: avoid; }
@@ -273,11 +356,11 @@ footer p { margin: 0 0 .5em; }
 <figcaption>近期掛號的門檻依台灣腎臟醫學會的轉診建議和國際腎臟病指引 KDIGO 整理<span class="nb">。<sup><a href="#r2" aria-label="參考資料 2">2</a>,<a href="#r3" aria-label="參考資料 3">3</a></sup></span>每個人狀況不同，拿不定主意就先問平常看診的醫師。</figcaption>
 </figure>
 
-<h2>沒有症狀，誰要固定驗</h2>
+<h2><span class="ph">沒有症狀，</span><span class="ph">誰要固定驗</span></h2>
 <p>糖尿病、高血壓、心血管疾病和 65 歲以上的人，每年抽血看 eGFR、驗尿看 UACR<span class="nb">。<sup><a href="#r2" aria-label="參考資料 2">2</a></sup></span>沒有這些狀況的人，用政府的成人預防保健就可以：30 到 39 歲每五年一次，40 到 64 歲每三年一次，65 歲以上每年一次，都包含腎功能和尿液檢查<span class="nb">。<sup><a href="#r4" aria-label="參考資料 4">4</a></sup></span></p>
 <p>不知道自己的數字是多少，可以打開「全民健保行動快易通｜健康存摺」App 找最近一次的檢驗結果<span class="nb">。<sup><a href="#r5" aria-label="參考資料 5">5</a></sup></span></p>
 
-<h2>腎臟內科，還是泌尿科？</h2>
+<h2><span class="ph">腎臟內科，</span><span class="ph">還是泌尿科？</span></h2>
 <dl class="rows">
 <div><dt>腎臟內科</dt><dd>管腎臟「過濾」的功能。蛋白尿、腎功能下降、水腫、血鉀異常、很難控制的高血壓，看這一科。</dd></div>
 <div><dt>泌尿科</dt><dd>管泌尿道的「結構」。結石、攝護腺、頻尿漏尿、腫瘤，看這一科。</dd></div>
@@ -285,7 +368,7 @@ footer p { margin: 0 0 .5em; }
 </dl>
 <p>掛錯也沒關係，醫師會幫您轉到對的科。</p>
 
-<h2>第一次看診，帶這些</h2>
+<h2><span class="ph">第一次看診，</span><span class="ph">帶這些</span></h2>
 <ol class="steps">
 <li><b>以前的抽血和驗尿報告。</b>愈多年份愈好，醫師要看的是走勢。手機拍下來也可以。</li>
 <li><b>正在吃的每一樣東西。</b>藥袋、中藥、止痛藥、保健品全部拍照，不用自己先篩選。</li>
@@ -315,11 +398,10 @@ footer p { margin: 0 0 .5em; }
 <nav class="frame others" aria-labelledby="others">
 <h2 id="others">大家也常問</h2>
 <ul>
+<li><a href="uacr.html"><span class="ph">你的尿蛋白多少？</span><span class="ph">先找 UACR</span></a></li>
 <li><a href="foamy-urine.html"><span class="ph">尿有泡泡，</span><span class="ph">是蛋白尿嗎？</span></a></li>
 <li><a href="egfr-60s.html"><span class="ph">健檢 eGFR 六十幾，</span><span class="ph">要緊嗎？</span></a></li>
 <li><a href="bp-medicine.html"><span class="ph">降血壓藥吃久了</span><span class="ph">會傷腎嗎？</span></a></li>
-<li><a href="painkillers.html"><span class="ph">止痛藥到底</span><span class="ph">傷不傷腎？</span></a></li>
-<li><a href="protein.html"><span class="ph">腎不好，</span><span class="ph">還能吃肉嗎？</span></a></li>
 </ul>
 </nav>
 <p class="frame home"><a href="./">回到腎思熟濾首頁</a></p>
