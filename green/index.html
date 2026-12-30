@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="green.css?v=c0e3d4d1">
+<link rel="stylesheet" href="green.css?v=110e46e5">
 </head>
 <body>
 <!--WET--><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wet" viewBox="0 0 24 28"><path d="M9.2 1.5h5.6L22 26.5h-4.4L12 8 6.4 26.5H2z" fill="#c99400"/><path d="M9 1.5h6l5.6 20H3.4z" fill="#ffd02e" stroke="#8a6500" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 6.2v8" stroke="#3a2c00" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18" r="1.5" fill="#3a2c00"/></symbol></svg><!--/WET-->
@@ -40,7 +40,7 @@
   <p class="hint" id="hint">選一條線，只看那一類</p>
   <div class="lines" role="group" aria-labelledby="hint">
 <!--LINES-->
-<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>19</small></button>
+<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>24</small></button>
 <button type="button" class="hd" data-k="hd" aria-pressed="false"><i></i>洗腎室 <small>3</small></button>
 <button type="button" class="med" data-k="med" aria-pressed="false"><i></i>綠色醫療 <small>10</small></button>
 <button type="button" class="pow" data-k="pow" aria-pressed="false"><i></i>能源與政策 <small>2</small></button>
@@ -48,6 +48,7 @@
 <button type="button" class="sea" data-k="sea" aria-pressed="false"><i></i>自然碳匯 <small>2</small></button>
 <button type="button" class="loop" data-k="loop" aria-pressed="false"><i></i>循環經濟 <small>1</small></button>
 <button type="button" class="note" data-k="note" aria-pressed="false"><i></i>讀書筆記 <small>3</small></button>
+<button type="button" class="bear" data-k="bear" aria-pressed="false"><i></i>一熊之見 <small>5</small></button>
 <!--/LINES-->
   </div>
 </header>
@@ -62,7 +63,7 @@
 <!--NEW-->
 <section class="news" data-first="10" aria-labelledby="recent">
 <h2 id="recent">最近三個月</h2>
-<p class="under">12 月 31 日更新</p>
+<p class="under">12 月 30 日更新</p>
 <ol class="stops">
 <li class="med" data-k="med">
 <h3>健康永續獎與硬式滅菌盒</h3>
@@ -86,19 +87,6 @@
 <button type="button" class="rest" data-unit="則" hidden>再看</button>
 </section>
 <!--/NEW-->
-<!--POSTS-->
-<section class="mine" data-first="4" aria-labelledby="mine">
-<h2 id="mine">一熊之見</h2>
-<ol class="stops">
-<li><h3><a href="https://bearwu.pages.dev/resilience">好吧…醫療韌性與人力</a></h3><p class="meta">2026/12/29，站內文章</p><p class="one">醫院韌性不能只靠人硬撐；備援算得很細，人力卻剛剛好就好。</p></li>
-<li><h3><a href="https://facebook.com/100000113958704/posts/pfbid02soctmk72MQQyjfYWeqqQjVgbJosxtxrfjsEjEjPD96tVjjznRQS15hZYcBndAg2Cl/" target="_blank" rel="noopener noreferrer">PETALS 課程：不為今天的危機犧牲明天的韌性</a></h3><p class="meta">2026/12/12，FB 貼文</p><p class="one">氣候韌性醫療體系的調適與轉型；推薦藍陳淯《醫療永續》。</p></li>
-<li><h3><a href="https://facebook.com/100000113958704/posts/pfbid02NDbrCTbQiovRxgJHjihdYAmgXT7PueoHmjp8k1JFmCkRzmq7JkxK99kwA4d6MEGtl/" target="_blank" rel="noopener noreferrer">醫療新局・韌性未來論壇：SusQI 入門</a></h3><p class="meta">2026/12/3，FB 貼文</p><p class="one">把病照顧好，資源自然省下來；臨床品質是門檻，成果同看環境、社會、財務。</p></li>
-<li><h3><a href="https://facebook.com/100000113958704/posts/pfbid0crVYD23kNVupFX19tJLKUpQGEJnvH9F4cJFYidtqKbydxViTDTM9rbPK52S71maWl/" target="_blank" rel="noopener noreferrer">水庫水面光電會污染水源嗎？文獻整理</a></h3><p class="meta">2026/11/19，FB 貼文</p><p class="one">遮光降溫一致，生態影響分歧；重金屬實測未見明顯污染，長期監測不可少。</p></li>
-<li><h3><a href="https://bearwu.pages.dev/green-hospital">MedZero 國際研討會：從綠色病房到淨零轉型</a></h3><p class="meta">2026/9/24，站內文章</p><p class="one">全球醫療碳排約占淨排放 4.4%；永續是重新思考工作細節，不是增加工作量。</p><div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>4.4% 出自 HCWH 與 Arup 2019 年的報告，用的是 2014 年的數據。</span></div></li>
-</ol>
-<button type="button" class="rest" data-unit="篇" hidden>再看</button>
-</section>
-<!--/POSTS-->
 <!--NOTES-->
 <section class="notes" data-first="6" aria-labelledby="notes">
 <h2 id="notes">讀書筆記</h2>
@@ -110,6 +98,19 @@
 <button type="button" class="rest" data-unit="篇" hidden>再看</button>
 </section>
 <!--/NOTES-->
+<!--POSTS-->
+<section class="mine" data-first="4" aria-labelledby="mine">
+<h2 id="mine">一熊之見</h2>
+<ol class="stops">
+<li class="bear" data-k="bear"><h3><a href="https://bearwu.pages.dev/resilience">好吧…醫療韌性與人力</a></h3><p class="meta">2026/12/29，站內文章</p><p class="one">醫院韌性不能只靠人硬撐；備援算得很細，人力卻剛剛好就好。</p></li>
+<li class="bear" data-k="bear"><h3><a href="https://facebook.com/100000113958704/posts/pfbid02soctmk72MQQyjfYWeqqQjVgbJosxtxrfjsEjEjPD96tVjjznRQS15hZYcBndAg2Cl/" target="_blank" rel="noopener noreferrer">PETALS 課程：不為今天的危機犧牲明天的韌性</a></h3><p class="meta">2026/12/12，FB 貼文</p><p class="one">氣候韌性醫療體系的調適與轉型；推薦藍陳淯《醫療永續》。</p></li>
+<li class="bear" data-k="bear"><h3><a href="https://facebook.com/100000113958704/posts/pfbid02NDbrCTbQiovRxgJHjihdYAmgXT7PueoHmjp8k1JFmCkRzmq7JkxK99kwA4d6MEGtl/" target="_blank" rel="noopener noreferrer">醫療新局・韌性未來論壇：SusQI 入門</a></h3><p class="meta">2026/12/3，FB 貼文</p><p class="one">把病照顧好，資源自然省下來；臨床品質是門檻，成果同看環境、社會、財務。</p></li>
+<li class="bear" data-k="bear"><h3><a href="https://facebook.com/100000113958704/posts/pfbid0crVYD23kNVupFX19tJLKUpQGEJnvH9F4cJFYidtqKbydxViTDTM9rbPK52S71maWl/" target="_blank" rel="noopener noreferrer">水庫水面光電會污染水源嗎？文獻整理</a></h3><p class="meta">2026/11/19，FB 貼文</p><p class="one">遮光降溫一致，生態影響分歧；重金屬實測未見明顯污染，長期監測不可少。</p></li>
+<li class="bear" data-k="bear"><h3><a href="https://bearwu.pages.dev/green-hospital">MedZero 國際研討會：從綠色病房到淨零轉型</a></h3><p class="meta">2026/9/24，站內文章</p><p class="one">全球醫療碳排約占淨排放 4.4%；永續是重新思考工作細節，不是增加工作量。</p><div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>4.4% 出自 HCWH 與 Arup 2019 年的報告，用的是 2014 年的數據。</span></div></li>
+</ol>
+<button type="button" class="rest" data-unit="篇" hidden>再看</button>
+</section>
+<!--/POSTS-->
 <!--OLD-->
 <section class="news" data-first="6" aria-labelledby="earlier">
 <h2 id="earlier">更早的研究和政策</h2>

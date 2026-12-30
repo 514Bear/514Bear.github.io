@@ -109,7 +109,7 @@ def post(row):
     if row.get('Status') != '通過': return None
     site, fb = link(row.get('SiteURL', '')), link(row['PostURL'])
     if not (site or fb): problems.append('貼文「%s」沒有連結，沒有放' % row['Title'][:14]); return None
-    out = '<li><h3><a href="%s"%s>%s</a></h3>' % (html.escape(site or fb, quote=True), '' if site else ' target="_blank" rel="noopener noreferrer"', esc(row['Title']))
+    out = '<li class="bear" data-k="bear"><h3><a href="%s"%s>%s</a></h3>' % (html.escape(site or fb, quote=True), '' if site else ' target="_blank" rel="noopener noreferrer"', esc(row['Title']))
     out += '<p class="meta">%s，%s</p><p class="one">%s</p>' % (when(row['Date']), '站內文章' if site else 'FB 貼文', esc(stop(row['KeyPoint'])))
     if row.get('Limit'): out += '<div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>%s</span></div>' % esc(stop(row['Limit']))
     return row['Date'], out + '</li>'
@@ -162,9 +162,10 @@ def main(news_file, post_file, day, src, dst):
     posts = sorted(filter(None, (post(r) for r in table(post_file))), reverse=True)
     mine = notes(os.path.dirname(os.path.abspath(dst)))
     count = {k: sum(k in i[3] for i in items) for k, _ in KINDS}
-    lines = ['<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>%d</small></button>' % (len(items) + len(mine))]
+    lines = ['<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>%d</small></button>' % (len(items) + len(mine) + len(posts))]
     lines += ['<button type="button" class="%s" data-k="%s" aria-pressed="false"><i></i>%s <small>%d</small></button>' % (k, k, n, count[k]) for k, n in KINDS if count[k]]
     if mine: lines.append('<button type="button" class="note" data-k="note" aria-pressed="false"><i></i>讀書筆記 <small>%d</small></button>' % len(mine))
+    if posts: lines.append('<button type="button" class="bear" data-k="bear" aria-pressed="false"><i></i>一熊之見 <small>%d</small></button>' % len(posts))
     def shelf(name, css, title, under, group, first, unit):
         if not group: return ''
         return ('<section class="%s" data-first="%d" aria-labelledby="%s">\n<h2 id="%s">%s</h2>\n%s<ol class="stops">\n%s\n</ol>\n'

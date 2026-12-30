@@ -32,6 +32,7 @@ ul, ol { list-style: none; }
 .sea { --c: #2a7db5; --on: #fff; }
 .loop { --c: #7c58a6; --on: #fff; }
 .note { --c: #8a5a35; --on: #fff; }
+.bear { --c: #b8457a; --on: #fff; }
 .hd { --c: #b9344a; --on: #fff; }
 .all, .etc { --c: #17795a; --on: #fff; }
 
@@ -109,7 +110,7 @@ a.rest { display: flex; align-items: center; justify-content: center; font: 400 
 .rest { width: 100%; min-height: 52px; margin: 18px 0 10px; font-size: 18px; }
 .none { padding: 18px 0 26px; }
 
-/* 吳醫師寫的：線走到小熊醫師的門口 */
+/* 一熊之見：線走到小熊醫師的門口 */
 .mine { --c: #17795a; }
 .way .mine h2::before { left: calc(var(--mid) - 22px); width: 44px; height: 44px; margin-top: -4px; border: 3px solid #fff; background: center / cover var(--bear); }
 .mine h3 a, .notes h3 a, .leaf h2 a { color: var(--ink); text-decoration-color: #9fb3a6; }
