@@ -145,11 +145,16 @@
     #tools span { margin-top: 4px; }
     #board.plain #posts { flex: 0 1 740px; }
   }
-  /* 寫信給我：最下面的信封按鈕，點下去跳出信箱 */
+  /* 寫信給我：最下面的信封。點上面兩行跳出信箱，點最後一行到 FB */
   .letter { padding: 0 20px 44px; }
-  .letter button { display: block; width: 100%; max-width: 360px; margin: 0 auto; padding: 13px 6px; border: 7px solid transparent; border-radius: 8px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--blush) 0 11px, #fff 11px 22px, var(--scrub) 22px 33px, #fff 33px 44px) border-box; color: var(--frame); font: inherit; font-size: 18px; line-height: 1.5; text-align: center; cursor: pointer; }
+  .letter div { max-width: 360px; margin: 0 auto; padding: 0 6px; border: 7px solid transparent; border-radius: 8px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, var(--blush) 0 11px, #fff 11px 22px, var(--scrub) 22px 33px, #fff 33px 44px) border-box; color: var(--frame); font-size: 18px; line-height: 1.5; text-align: center; }
+  .letter button, .letter a { display: block; width: 100%; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+  .letter button { padding: 13px 0 3px; }
+  .letter a { padding: 4px 0 14px; }
+  .letter u { color: var(--scrub); text-underline-offset: 4px; }
   .letter span, #mail label span { display: inline-block; }
-  .letter button:focus-visible, #mail button:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
+  .letter button:focus-visible, .letter a:focus-visible { outline: 3px solid var(--frame); outline-offset: -3px; }
+  #mail button:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
   #mail { width: 520px; max-width: calc(100% - 32px); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--fur); overflow: auto; }
   #mail:not([open]), #mail [hidden] { display: none; }
   #mail::backdrop { background: rgba(5, 30, 45, .6); }
@@ -218,8 +223,11 @@
   <p id="status">正在讀取清單…</p>
 </main>
 <div class="letter">
-  <!-- 想改按鈕上的字，改這一行（兩個 span 是兩行） -->
-  <button type="button" id="write"><span>若有想看的主題或任何建議，</span><span>歡迎寫信✉️給我</span></button>
+  <!-- 想改信封上的字，改下面這兩行（兩個 span 是兩行） -->
+  <div>
+    <button type="button" id="write"><span>若有想看的主題或任何建議，</span><span>歡迎<u>寫信✉️給我</u>，</span></button>
+    <a href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer">也可以到 <u>FB 留言</u></a>
+  </div>
 </div>
 <footer>
   <p id="views" hidden></p>
