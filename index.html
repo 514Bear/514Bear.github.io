@@ -51,7 +51,17 @@
   .avatar:hover .out, .avatar:focus .out { background: #c8402b; }
   .avatar:focus-visible { outline: 3px solid var(--frame); outline-offset: 4px; }
 
-  .intro { margin: 24px auto 0; padding: 0 24px; max-width: 30em; font-size: 18px; text-align: center; text-wrap: balance; }
+  /* 指示牌：手機上掛在右邊鏡片下面，電腦上掛在右邊鏡腳 */
+  .ward { position: absolute; z-index: 1; top: calc(100% + var(--rim) + 13px); left: 50%; display: flex; align-items: center; gap: 6px; padding: 10px 11px 10px 9px; border-radius: 6px; background: #0d5b47; box-shadow: inset 0 0 0 2px #0d5b47, inset 0 0 0 3px rgba(255, 255, 255, .5); color: #fff; font-size: 16px; line-height: 1.45; white-space: nowrap; text-decoration: none; transform: translateX(-50%); transform-origin: 50% -26px; transition: transform .3s; }
+  .ward::before, .ward::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 27px; background: var(--frame); }
+  .ward::before { left: 25%; }
+  .ward::after { right: 25%; }
+  .ward-mark { width: 25px; height: 25px; margin: -2px 0; }
+  .ward-go { width: 15px; height: 15px; }
+  .ward:hover { transform: translateX(-50%) rotate(-2.5deg); }
+  .ward:focus-visible { outline: 3px solid var(--frame); outline-offset: 3px; }
+
+  .intro { margin: 78px auto 0; padding: 0 24px; max-width: 30em; font-size: 18px; text-align: center; text-wrap: balance; }
 
   /* 民眾、醫護切換：選到的那一組口袋排在最前面 */
   .who { display: flex; gap: 10px; max-width: 360px; margin: 22px auto 0; padding: 0; }
@@ -124,6 +134,18 @@
     h1 { font-size: 40px; }
     .avatar .out { right: -4px; bottom: 2px; width: 48px; height: 48px; padding: 12px; }
     .intro { font-size: 20px; }
+  }
+  @media (min-width: 830px) {
+    .ward { top: calc(50% + 34px); padding: 8px 11px 8px 9px; left: calc(100% + var(--rim) + min(25vw - 206px, 130px)); transform: none; transform-origin: 50% -34px; }
+    .ward::before, .ward::after { height: 28px; }
+    .ward:hover { transform: rotate(-2.5deg); }
+    .intro { margin-top: 24px; }
+  }
+  @media (min-width: 1040px) {
+    .ward { top: calc(50% + 40px); left: calc(100% + var(--rim) + min(25vw - 236px, 100px)); gap: 10px; padding: 11px 17px 11px 14px; border-radius: 8px; box-shadow: inset 0 0 0 3px #0d5b47, inset 0 0 0 4px rgba(255, 255, 255, .5); font-size: 23px; transform-origin: 50% -40px; }
+    .ward::before, .ward::after { width: 4px; height: 34px; }
+    .ward-mark { width: 38px; height: 38px; }
+    .ward-go { width: 21px; height: 21px; margin-left: 3px; }
   }
   /* 平板：貼文兩欄，工具在上面排成兩欄 */
   @media (min-width: 700px) {
@@ -208,6 +230,8 @@
     <div class="lens lens-title">
       <!-- 想改標題，改這一行就好，瀏覽器分頁上的名稱會跟著變（4 個字最剛好） -->
       <h1><span>腎思</span><span>熟濾</span></h1>
+      <!-- 掛在眼鏡上的指示牌，連到永續專頁 -->
+      <a class="ward" href="green/"><svg class="ward-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M41 6c12 0 19 11 19 25S52 58 41 58c-8 0-13-5-13-11 0-6 5-8 5-15s-5-9-5-15c0-6 5-11 13-11z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M31 32c-9 0-14 6-14 15v11"/><path fill="#a6e3b8" d="M17 46C7 46 3 38 4 27c10 0 15 8 13 19z"/></svg>腎臟與永續<svg class="ward-go" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
     </div>
     <div class="temple"></div>
   </div>

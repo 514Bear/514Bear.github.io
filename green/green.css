@@ -1,0 +1,192 @@
+/* 醫院走廊：左邊是磨石子地板和引導線，右邊是牆，牆上掛著指示牌 */
+:root {
+  color-scheme: light;
+  --wall: #fcfdfb;
+  --ink: #1f2e28;
+  --soft: #52645a;
+  --rule: #d8e2da;
+  --sign: #0d5b47;
+  --base: #aebfb3;     /* 踢腳板 */
+  --line: #17795a;     /* 地上的線 */
+  --floor: 52px;
+  --mid: 24px;         /* 線的中心 */
+  --gap: 16px;
+  --round: Huninn, "jf-openhuninn-2.0", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  --plain: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.75 var(--plain); overflow-wrap: break-word; text-autospace: normal; }
+a { color: var(--sign); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: 400 17px/1.35 var(--round); color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--sign); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* 每一條線的顏色 */
+.med { --c: #23915f; --on: #fff; }
+.pow { --c: #e3ad00; --on: #1f2e28; }
+.air { --c: #dd6c24; --on: #1f2e28; }
+.sea { --c: #2a7db5; --on: #fff; }
+.loop { --c: #7c58a6; --on: #fff; }
+.hd { --c: #b9344a; --on: #fff; }
+.all, .etc { --c: #17795a; --on: #fff; }
+
+/* 天花板、指示牌 */
+.ceiling { display: flex; align-items: center; min-height: 54px; padding: 6px 18px; border-bottom: 5px solid #c5d1c8; background: #e6ece6; }
+.back { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; color: var(--ink); font: 400 17px/1.3 var(--round); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.back img { width: 36px; height: 36px; border: 2px solid #fff; border-radius: 50%; }
+.sign { position: relative; display: flex; align-items: center; gap: 14px; margin: 36px 18px 0; padding: 17px 18px; border-radius: 9px; background: var(--sign); color: #fff; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 4.5px rgba(255, 255, 255, .55); }
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 4px; height: 36px; background: #8b9c90; }
+.sign::before { left: 17%; }
+.sign::after { right: 17%; }
+.sign svg { flex: none; }
+.sign .mark { width: 54px; height: 54px; }
+.sign .down { width: 38px; height: 38px; margin-left: auto; }
+h1, .name { font: 400 31px/1.3 var(--round); }
+h1 span, .name span { display: inline-block; }
+a.sign { margin-bottom: 26px; text-decoration: none; }
+.intro { margin: 22px 18px 0; font-size: 18px; text-wrap: pretty; }
+.hint { margin: 20px 18px 10px; color: var(--soft); font-size: 16px; }
+
+/* 樓層指引：一顆按鈕一條線 */
+.lines { display: flex; flex-wrap: wrap; gap: 8px 7px; margin: 0 18px 28px; }
+.lines button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 7px 11px 7px 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px #bccbc0; }
+.lines i { flex: none; width: 22px; height: 14px; background: var(--c); clip-path: polygon(0 28%, 54% 28%, 54% 0, 100% 50%, 54% 100%, 54% 72%, 0 72%); }
+.lines .hd i { background: linear-gradient(#b9344a 50%, #2f62a8 50%); }
+.lines small { color: var(--soft); font: 15px/1 var(--plain); }
+.lines button:hover { box-shadow: inset 0 0 0 2.5px var(--c); }
+.lines button[aria-pressed="true"] { background: var(--c); color: var(--on); box-shadow: none; }
+.lines button[aria-pressed="true"] i { background: var(--on); }
+.lines button[aria-pressed="true"] small { color: inherit; }
+
+/* 走廊：地板、踢腳板、線 */
+.way { position: relative; border-top: 5px solid var(--base); }
+.way::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--floor); border-right: 5px solid var(--base); background: #dde3db url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Crect width=%22180%22 height=%22180%22 fill=%22%23dde3db%22/%3E%3Cpath fill=%22%23f4f6f1%22 d=%22M101.4 98.6L103.4 98.6L105 102L101 103.2L98.5 101.3zM8.2 63.7L7.6 65.3L5.7 65.5L5 63.9L6.3 62.5zM188.2 63.7L187.6 65.3L185.7 65.5L185 63.9L186.3 62.5zM38.6 134.5L39.8 136.4L37.2 137.4L36.7 135.6zM166.7 29L165 31.7L161.9 31L163.2 29.1L164.9 28.1zM-9.9 79.4L-10.7 78.8L-10.2 77.1L-7.5 77.5L-7.7 79.5zM170.1 79.4L169.3 78.8L169.8 77.1L172.5 77.5L172.3 79.5zM111.4 -10.8L115.3 -5.5L108.1 -0.2L101 -4.5L105.1 -10zM111.4 169.2L115.3 174.5L108.1 179.8L101 175.5L105.1 170zM141.8 62.7L138.2 61.6L137.9 59.4L140.4 58.3L141.8 59.2zM170.8 163.8L164.9 163.8L160.7 158.4L167.8 154.9zM108.3 124.6L102 127.1L96.6 125.3L96.2 119.7L106.3 116.8zM81.6 61.6L82.6 64.3L79.8 64.5L78.2 62.8L78.4 61.4zM84.1 66.2L88.6 66.7L87.7 70.7L85.3 71.3L82.5 68.1zM147.6 149.6L140 151.9L136.2 143.5L144.8 141.6zM142.6 53.2L144.6 51.2L147.4 53.9L147.9 56L143.3 56.7zM15.5 74.8L14.5 76.3L12.6 76.1L11.4 74L13.9 73.3zM165.3 21.4L160.3 20.4L161 17L164.6 16L166.5 18.8zM75.3 90.8L82.7 87L87.4 91L88.7 98.4L75.6 100.4zM80.9 161.8L80.8 158.8L83.8 157.4L87.2 158.9L85.6 161.9zM59.9 87.3L60.8 86L63.2 87.3L62.9 88.5L61.8 89.6L59.6 88.6zM152.9 -1.3L152 2.5L146.7 2.4L145.5 0.3L148.2 -3.2L153.4 -2.6zM152.9 178.7L152 182.5L146.7 182.4L145.5 180.3L148.2 176.8L153.4 177.4zM28.7 70.8L30.4 69.9L32.2 70L32.8 72.6L31.9 73.5L29 73.2zM22.4 -3.9L27.7 -5L31.3 1.4L25.8 4.7L20.5 2.3zM22.4 176.1L27.7 175L31.3 181.4L25.8 184.7L20.5 182.3zM132.4 125.4L134.9 122.6L138.2 125.3L135.1 127.8zM84.4 47.4L84.2 44.4L87 43.5L89.4 44.5L87.8 47.5zM124.2 36.7L120.2 36.1L119.7 31.6L121.8 30.5L125.6 31.6L127.3 34.7zM69.6 15.4L72.8 14.9L74.9 15.8L74.7 19.4L70.4 19.9zM48.9 141.3L51.9 138.7L53.4 139.8L54.1 142.3L51.7 145.2L49.3 144.3zM108.6 60.5L106.7 56.1L112.9 52.6L117.1 55.2L118.1 57.5L115.6 62.4zM141.7 79.5L140.1 78L141.2 75.5L143.7 75.7L145 78.5zM38.4 47.2L39 48.7L35.3 49.4L34.3 48.6L36.4 45.6zM132.2 92.6L133 87.7L137.2 87.9L139.7 92L136.4 95.1zM94.4 49.5L92.5 47.9L93.3 45.8L96.6 45.2L95.9 48.7zM-8.2 117.6L-4.7 115.9L-2.5 118.1L-2.2 119.4L-7 120zM171.8 117.6L175.3 115.9L177.5 118.1L177.8 119.4L173 120z%22/%3E%3Cpath fill=%22%23a9b8ac%22 d=%22M74.8 -5.5L76.9 -5.6L78.8 -3.3L76.2 -2.1L74.1 -3.2zM74.8 174.5L76.9 174.4L78.8 176.7L76.2 177.9L74.1 176.8zM81.2 49.7L80.3 54.2L72.5 55.6L72 48L77.6 46.9zM14.3 44L12.7 39.2L19.7 37.3L18.8 42.8zM106.6 42.1L111.9 46.4L109.7 50.6L104.7 45zM8.9 17.8L9.1 19.4L7.1 19.2L5.6 17.6L6.5 16.1L8.2 16.3zM188.9 17.8L189.1 19.4L187.1 19.2L185.6 17.6L186.5 16.1L188.2 16.3zM57.2 147.5L59.9 149.7L58.3 153.2L53.1 151.5L52.3 147.7zM-0.3 95.8L0.2 100.8L-5 101.1L-7.2 97.8zM179.7 95.8L180.2 100.8L175 101.1L172.8 97.8zM147.7 98.6L153.4 96.9L156.3 100L153.9 103.3L149.1 101.2zM153.9 86.4L153.6 84.8L155.4 84L157.3 85.4L155.7 86.9zM170.5 88.3L173.1 88.2L173 91.7L169.4 92.5L168.1 91.1L168 87.8zM122.3 44.4L126.6 46.7L124.7 50.2L122 50.7L118.6 49.1L119.2 45.7zM0.6 37.8L4.3 36.4L6.3 40.3L2.7 41zM180.6 37.8L184.3 36.4L186.3 40.3L182.7 41zM164.8 103.3L166.4 104.1L166.9 105.7L164.9 105.9L163.5 104.4zM135.3 49.9L132 49L131.6 47.2L134.5 46L137.5 47.1zM28.4 39L25.9 39.3L23.4 36.2L24 33.6L28.2 33.4L29.9 34.3zM10.4 158.4L10.6 166.8L0.5 168.3L-3.5 163.4L-0.1 156.6zM190.4 158.4L190.6 166.8L180.5 168.3L176.5 163.4L179.9 156.6zM129.1 158.7L131.7 157.7L132.7 160.5L131.3 161.9L129.4 161.1zM69.6 158.4L63.3 152.8L67.2 149.4L75.3 146.7L76.1 153.1zM85 61.8L85.2 57.9L89.4 57.1L90.5 61L88.7 62.3zM128.8 87.9L126.2 91.5L123.1 89.3L123.2 87.5L126.5 86zM93.1 114.7L89.6 112L90.2 109.1L94.1 108.8L95.3 112.5zM36.7 3L38.4 4.2L37.7 6L35.7 6.3L35 4.3zM36.7 183L38.4 184.2L37.7 186L35.7 186.3L35 184.3z%22/%3E%3Cpath fill=%22%23c7d0c5%22 d=%22M48.3 68.6L50 66.3L53.5 67.2L55.8 68.9L53.2 72.1L49.9 72.4zM47.8 42.4L45.4 42.1L43.6 40.1L44.6 38.2L47.7 39.1zM44.1 67.8L42 67.3L43.2 65.2L45.6 66zM6 -1.1L4.6 -5.2L10.4 -9.1L13.7 -4.9L12.8 0.9zM6 178.9L4.6 174.8L10.4 170.9L13.7 175.1L12.8 180.9zM-7.9 -1.5L-10.1 -3.3L-9.2 -6.7L-4.9 -6.2L-4.6 -3.6zM-7.9 178.5L-10.1 176.7L-9.2 173.3L-4.9 173.8L-4.6 176.4zM172.1 -1.5L169.9 -3.3L170.8 -6.7L175.1 -6.2L175.4 -3.6zM172.1 178.5L169.9 176.7L170.8 173.3L175.1 173.8L175.4 176.4zM54.8 49.7L56.8 48.4L58.4 50.3L55.1 51.6zM8.4 88.5L8.3 90.8L6.2 90.7L5.3 88.9L7.4 88zM188.4 88.5L188.3 90.8L186.2 90.7L185.3 88.9L187.4 88zM70.5 30.9L68.8 36.1L63.8 34.7L66.3 30.2zM46.7 8.4L49.2 10.3L47.4 14.3L42.3 14.2L40 10L43.6 7.5zM121.3 116.7L124.5 120.5L122 122L118.4 119.2zM-5.3 5.2L-8.6 5.5L-8.9 3L-7.3 1.1L-4.5 2.7zM-5.3 185.2L-8.6 185.5L-8.9 183L-7.3 181.1L-4.5 182.7zM174.7 5.2L171.4 5.5L171.1 3L172.7 1.1L175.5 2.7zM174.7 185.2L171.4 185.5L171.1 183L172.7 181.1L175.5 182.7zM21.4 14.3L28.3 14.4L25.8 20.5L21 19zM119.2 155.9L110.2 152.5L117.6 145.4L124 151.8zM-3.1 56.9L0.4 55.3L3.9 56L1.7 59.4L-1.2 59.8zM176.9 56.9L180.4 55.3L183.9 56L181.7 59.4L178.8 59.8zM-0.8 79.9L0.9 74.7L4.6 75.1L5.4 80.8zM179.2 79.9L180.9 74.7L184.6 75.1L185.4 80.8zM95.9 168.3L94.2 170.8L90.9 167.6L92.3 165.9L96 165.7zM38.9 30.9L33.9 27.3L34.1 24.4L39.4 24.2L42.5 27zM163.3 88.5L160.5 87L161.6 83L166 83.2L166.1 87.8zM79.2 137.7L87.1 135L92.1 142.7L82 146.1zM128.1 69.2L131 69.1L132.2 72.1L129.5 72.7L128 71.8zM55.7 17L54.8 19.8L52.2 20.4L50.2 18.2L51.7 15.8L53.6 15.4zM154.4 71.4L154.4 68.6L156.7 67.1L159.9 69.5L159.1 71.5zM18.2 115.5L20.1 113.6L23.7 116.2L23.3 117.7L21.1 119L18.6 118.2zM42.6 107.2L38.8 107.9L39.1 104.8L42.4 103.3zM86.7 76.2L88.2 76L90.3 76.5L88.3 78.8L86.8 78.7z%22/%3E%3Cpath fill=%22%238ea596%22 d=%22M157.2 124.7L154 122.7L155.9 119.7L159.2 118.4L161.4 120.8L161.4 122.7zM50.2 92.3L46.6 92.1L44.9 89.6L48.4 88.1L50.6 89.5zM61.3 140.4L58.7 137.5L61.1 134.7L65.3 137.6zM140 14.4L134.2 19.2L128.8 15.8L126.7 7.9L138.1 6.5zM152 126.5L150.1 129.4L145.1 128.8L143.8 125.8L146.7 123.7zM41.7 138.3L44.2 137L44.8 138.6L44.5 140.5L42 140z%22/%3E%3Cpath fill=%22%23cba692%22 d=%22M85.9 4.4L82.4 5.5L80.1 2.3L80.4 -0.4L84.8 1.2zM85.9 184.4L82.4 185.5L80.1 182.3L80.4 179.6L84.8 181.2zM112.4 92L116.2 89L120.7 90.6L119.1 96.6L113.1 97zM149.5 17.7L157.3 20.3L151 25.5L145.5 24.1zM53.1 154.9L55.1 156.5L54.5 158.7L51.9 159.2L50.5 156.6z%22/%3E%3Cpath fill=%22%236d8378%22 d=%22M61.6 60.9L58.3 57L66.4 54.1L66.7 59.6zM30.7 118.2L29 117.9L30.5 116.2L31.7 115.7L32.9 117.4L32.7 118.3zM27 153.1L25.8 146.8L33.1 144L38.9 148.5L35 156.4z%22/%3E%3C/svg%3E"); }
+.lane { position: absolute; top: 0; bottom: 0; left: calc(var(--mid) - 7px); width: 7px; background: var(--line); transition: transform .4s, background-color .4s; }
+.lane + .lane { left: var(--mid); }
+/* 洗腎室那條線會分成兩條，像血液迴路的紅管和藍管 */
+.way.hd .lane { background: #b9344a; transform: translateX(-4px); }
+.way.hd .lane + .lane { background: #2f62a8; transform: translateX(4px); }
+.way.hd .stops > li { --c: #b9344a; }
+
+.way section { position: relative; padding: 30px var(--gap) 8px calc(var(--floor) + var(--gap)); }
+.way section[hidden] { display: none; }
+h2 { color: var(--sign); font: 400 25px/1.4 var(--round); }
+.way h2::before { content: ""; position: absolute; left: calc(var(--mid) - 18px); width: 36px; height: 36px; border-radius: 50%; background: var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 8v19M9.5 19l8.5 8.5 8.5-8.5' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); transition: background-color .4s; }
+.under { color: var(--soft); font-size: 16px; }
+
+.stops > li { position: relative; padding: 22px 0 22px; border-bottom: 1px solid var(--rule); }
+.stops > li[hidden] { display: none; }
+.stops > li::before { content: ""; position: absolute; top: 36px; left: calc(var(--mid) - var(--floor) - var(--gap)); width: calc(var(--floor) - var(--mid) + 5px); height: 6px; background: var(--c); }
+.stops > li::after { content: ""; position: absolute; top: 24px; left: calc(var(--mid) - var(--floor) - var(--gap) - 15px); width: 30px; height: 30px; border: 6px solid var(--c); border-radius: 50%; background: #fff; }
+h3, .h3 { font: 400 21px/1.45 var(--round); text-wrap: pretty; }
+.meta { margin-top: 3px; color: var(--soft); font-size: 15px; line-height: 1.6; }
+.one { margin-top: 8px; font-size: 18px; text-wrap: pretty; }
+.care { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; margin-top: 10px; font-size: 16px; line-height: 1.65; }
+.care svg { width: 24px; height: 28px; margin-top: 1px; }
+
+details { margin-top: 8px; }
+summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--sign); font: 400 17px/1.4 var(--round); cursor: pointer; list-style: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 9px; height: 9px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.more { padding: 4px 0 6px; font-size: 16px; line-height: 1.7; }
+.more ul li { position: relative; margin-bottom: 6px; padding-left: 18px; }
+.more ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.more p { margin: 10px 0; }
+.more .refs li::before { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.more .refs a { overflow-wrap: anywhere; }
+a.rest { display: flex; align-items: center; justify-content: center; font: 400 18px/1.35 var(--round); text-decoration: none; }
+.rest { min-height: 44px; margin-top: 8px; padding: 8px 18px; border: 0; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--sign); color: var(--sign); }
+.rest:hover, .share a:hover, .share button:hover { background: #eaf3ee; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 10px; margin: 18px 0 4px; }
+.share span { flex: 1 1 5em; color: var(--sign); font: 400 18px/1.5 var(--round); }
+.share a, .share button { min-height: 46px; padding: 9px 18px; border: 2px solid var(--sign); border-radius: 99px; background: #fff; color: var(--sign); font: 400 16px/1.45 var(--round); text-decoration: none; }
+.rest { width: 100%; min-height: 52px; margin: 18px 0 10px; font-size: 18px; }
+.none { padding: 18px 0 26px; }
+
+/* 吳醫師寫的：線走到小熊醫師的門口 */
+.mine { --c: #17795a; }
+.way .mine h2::before { left: calc(var(--mid) - 22px); width: 44px; height: 44px; margin-top: -4px; border: 3px solid #fff; background: center / cover url(data:image/jpeg;base64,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); }
+.mine h3 a { color: var(--ink); text-decoration-color: #9fb3a6; }
+.mine h3 a:hover { color: var(--sign); }
+
+/* 信封：和首頁同一個。電腦上在左邊欄，手機上在新聞下面 */
+.hall { display: flex; flex-direction: column; }
+.side { display: contents; }
+.way { order: 1; }
+.letter { order: 2; padding: 30px 18px 34px; border-top: 5px solid var(--base); }
+.letter div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; column-gap: 8px; max-width: 360px; margin: 0 auto; padding: 14px 13px 14px 16px; border: 7px solid transparent; border-radius: 8px; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(-45deg, #fa7d69 0 11px, #fff 11px 22px, #046a90 22px 33px, #fff 33px 44px) border-box; color: #084c6f; font: 400 18px/1.5 var(--round); text-align: left; }
+.letter button, .letter a { display: block; width: 100%; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.letter button { padding: 0 0 4px; text-align: left; }
+.letter a { padding: 3px 0 0; }
+.letter .stamp { grid-column: 2; grid-row: 1 / span 2; width: auto; padding: 0; transform: rotate(3deg); transition: transform .3s; }
+.letter .stamp:hover { transform: rotate(-3deg) scale(1.05); }
+.stamp svg { display: block; width: 72px; height: 84px; filter: drop-shadow(0 1px 2px rgba(8, 76, 111, .4)); }
+.letter u { color: #046a90; text-underline-offset: 4px; }
+.letter span, #mail label span { display: inline-block; }
+.letter button:focus-visible, .letter a:focus-visible { outline-offset: -3px; }
+#mail { width: 520px; max-width: calc(100% - 32px); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--ink); overflow: auto; }
+#mail:not([open]), #mail [hidden] { display: none; }
+#mail::backdrop { background: rgba(8, 40, 31, .6); }
+.mail-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 18px; background: var(--sign); color: #fff; }
+.mail-top h2 { color: #fff; font-size: 21px; outline: 0; }
+.mail-top button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; }
+#mail .mail-top button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+#mail-form { display: grid; gap: 16px; padding: 18px; }
+#mail label { display: block; margin-bottom: 6px; color: var(--sign); font: 400 18px/1.5 var(--round); }
+#mail label small { color: var(--soft); font-size: 15px; }
+#mail textarea, #mail input[type="email"] { display: block; width: 100%; padding: 10px 13px; border: 2px solid #bccbc0; border-radius: 10px; background: #fff; color: inherit; font: 17px/1.55 var(--plain); }
+#mail textarea { height: 150px; resize: vertical; }
+#mail textarea:focus, #mail input[type="email"]:focus { border-color: var(--sign); outline: 0; }
+#mail form p { margin-top: 6px; font-size: 15px; line-height: 1.6; }
+#mail #mail-wrong { margin: 0; color: #b3261e; }
+.mail-do { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.mail-do button, #mail-done button { min-height: 50px; padding: 6px 10px; border: 2px solid var(--sign); border-radius: 10px; background: #fff; color: var(--sign); font-size: 18px; }
+.mail-do button[type="submit"] { background: var(--sign); color: #fff; }
+.mail-do button[type="submit"]:disabled { opacity: .6; cursor: default; }
+#mail-done { padding: 30px 22px 22px; text-align: center; }
+#mail-ok { color: var(--sign); font: 400 23px/1.4 var(--round); outline: 0; }
+#mail-done p + p { margin: 8px 0 20px; }
+#mail-done button { width: 100%; }
+
+/* 頁尾 */
+footer { padding: 22px 18px 34px; border-top: 5px solid var(--base); background: #e6ece6; font-size: 16px; }
+footer p { max-width: 46em; margin-bottom: 10px; }
+
+@media (max-width: 619px) {
+  .share { gap: 8px; }
+  .share span { flex-basis: 100%; }
+  .share a, .share button { padding: 9px 12px; font-size: 15px; }
+}
+@media (min-width: 620px) {
+  :root { --floor: 86px; --mid: 41px; --gap: 32px; }
+  .sign, .intro, .hint, .lines { margin-left: 32px; margin-right: 32px; }
+  .ceiling, footer { padding-left: 32px; padding-right: 32px; }
+  .lane { left: calc(var(--mid) - 8px); }
+  .lane, .lane + .lane { width: 8px; }
+}
+@media (min-width: 980px) {
+  body { background: linear-gradient(#e6ece6 0 59px, #c5d1c8 59px 64px, var(--wall) 64px); }
+  .hall { display: grid; grid-template-columns: 392px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+  .ceiling { grid-column: 1 / -1; min-height: 64px; }
+  .side { display: block; position: sticky; top: 0; align-self: start; padding-bottom: 24px; }
+  .way, .letter { order: 0; }
+  .letter { padding: 0 32px; border-top: 0; }
+  .letter div { max-width: none; }
+  .sign { margin-top: 44px; }
+  .sign::before, .sign::after { height: 44px; }
+  .way { border-top: 0; }
+  .way section { padding-top: 40px; padding-right: 32px; }
+  footer div { max-width: 1200px; margin: 0 auto; }
+  footer { padding-left: 0; padding-right: 0; }
+  footer div { padding: 0 32px; }
+  h1, .name { font-size: 33px; }
+  h2 { font-size: 27px; }
+  h3, .h3 { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media print { .lines, .hint, .share, .rest, .letter { display: none; } }
