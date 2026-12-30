@@ -335,6 +335,9 @@ const CATS=[
 ['gfr','腎功能與 CKD','腎絲球'],['pa','高血壓與 PA','近腎絲球器'],['gn','腎炎與 TMA 用藥','系膜與微血管叢'],['aki','AKI 與 CRRT','近端小管'],['na','鈉與水','亨利氏環'],
 ['k','鉀、鈣、磷','遠曲小管'],['ab','酸鹼','集尿管'],['rd','透析與血漿置換','血液端'],['an','貧血、營養、CKD 用藥','間質'],
 ['cv','心臟血管'],['cc','呼吸與重症'],['gi','肝膽腸胃'],['vt','血栓與血液'],['en','內分泌與其他']];
+/* 除了原本的分類，也放在這些分類裡（排在原本的項目後面） */
+const CATX={rd:['dxhighp','dxepo','dxaki','dxhighk','crrt','iron','esa'],gn:['tpe','dxplt'],vt:['plasmic','dxane'],na:['dxdiur'],ab:['dka']};
+const inCat=k=>C.filter(q=>q.cat===k).concat((CATX[k]||[]).map(i=>C.find(q=>q.id===i)));
 
 const C=[];
 /* ---------- 腎功能與 CKD ---------- */
@@ -2461,13 +2464,13 @@ const KN=[['gfr','腎功能'],['pa','高血壓<wbr>與 PA'],['gn','腎炎用藥'
 /* 分類頁：k 是分類代號，或 all（全部） */
 function cats(k){const T=(t,l,i='',u='')=>l.length?`<section${i}><h2>${t}</h2><ul class="items">${l.map(item).join('')}</ul>${u}</section>`:'',c=CATS.find(x=>x[0]===k);
 $('ctitle').textContent=c?c[1]:`全部 ${C.length} 個`;
-if(c){const l=C.filter(q=>q.cat===k);$('clist').innerHTML=T('計算機',l.filter(q=>!q.tree))+T('診斷流程',l.filter(q=>q.tree))}
-else $('clist').innerHTML=CATS.map(([id,nm])=>T(esc(nm),C.filter(q=>q.cat===id),` id="sec-${id}"`,'<button type="button" class="up" data-up>↑ 回到頁首</button>')).join('')}
+if(c){const l=inCat(k);$('clist').innerHTML=T('計算機',l.filter(q=>!q.tree))+T('診斷流程',l.filter(q=>q.tree))}
+else $('clist').innerHTML=CATS.map(([id,nm])=>T(esc(nm),inCat(id),` id="sec-${id}"`,'<button type="button" class="up" data-up>↑ 回到頁首</button>')).join('')}
 /* 標題放不下就縮小，維持一行 */
 function fit(){for(const k of['ttl','flh','flh2']){const h=$(k);if(!h)continue;let z=k==='ttl'?Math.min(44,Math.max(28,innerWidth*.08)):innerWidth<900?23:28;h.style.fontSize='';for(let i=0;i<4&&h.scrollWidth>h.clientWidth;i++){z*=h.clientWidth/h.scrollWidth*.99;h.style.fontSize=z+'px'}}}
 addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 function list(){const t=$('q').value.trim().toLowerCase();$('qx').hidden=!t;let h='';
-if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.find(c=>c[0]===q.cat)[1]).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
+if(t){const w=t.split(/\s+/),nz=x=>x.replace(/[\s\/\-・、]/g,''),r=C.filter(q=>{const z=(q.n+' '+q.d+' '+q.kw+' '+q.id+' '+CATS.filter(c=>c[0]===q.cat||(CATX[c[0]]||[]).includes(q.id)).map(c=>c[1]).join(' ')).toLowerCase();return w.every(a=>z.includes(a)||nz(z).includes(nz(a)))});h=`<section><h2>找到 ${r.length} 個</h2>`+(r.length?`<ul class="items">${r.map(item).join('')}</ul>`:'<p class="none">沒有符合的。試試英文縮寫，例如 FENa、KFRE、AVS。</p>')+'</section>'}
 else{if(fav.length)h+=`<section><h2>常用</h2><ul class="items">${fav.map(i=>item(C.find(q=>q.id===i))).join('')}</ul></section>`;
 h+=`<section><h2 id="flh">記不住流程？手把手帶你做出診斷</h2><div class="blk">${FG.map(([t,L],i)=>`<div class="gp gp${i+1}"><h3>${t}</h3>${L.map(([d,x,w])=>`<a href="#${d}"${w?' class="h"':''}>${pic(d)}<span>${x}</span></a>`).join('')}</div>`).join('')}</div></section><section class="cal"><h2 id="flh2">公式還給老師了？這裡有計算機</h2><div class="two"><div><h3>腎臟相關</h3><div class="pks">${KN.map(([c,x])=>`<a href="#cat-${c}"><span>${x}</span></a>`).join('')}</div></div><div><h3>一般內科與抗生素劑量</h3><div class="pks"><a class="hot" href="#abx"><span>抗生素<wbr>劑量</span></a>${CATS.filter(c=>!PIN[c[0]]).map(c=>`<a href="#cat-${c[0]}"><span>${esc(c[1]).replace(/與/,'<wbr>與')}</span></a>`).join('')}</div><div class="wr"><button type="button" data-mail><span>若有想添加什麼流程或任何建議，</span><span>歡迎<u>寫信✉️給我</u>，</span></button><a href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer">也可以到 <u>FB 留言</u></a></div></div></div><p class="all"><a href="#all">看全部 ${C.length} 個</a></p></section>`}
 $('list').innerHTML=h;fit()}
