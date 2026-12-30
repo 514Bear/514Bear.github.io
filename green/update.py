@@ -172,7 +172,7 @@ def main(news_file, post_file, day, src, dst):
                 css, first, name, name, title, '<p class="under">%s</p>\n' % under if under else '', '\n'.join(group), unit)
     day_text = '%d 月 %d 日更新' % (today.month, today.day)
     parts = [('NEW', shelf('recent', 'news', '最近三個月', day_text, [i[4] for i in new], 10, '則')),
-             ('POSTS', shelf('mine', 'mine', '吳醫師寫的', '', [p[1] for p in posts], 4, '篇')),
+             ('POSTS', shelf('mine', 'mine', '一熊之見', '', [p[1] for p in posts], 4, '篇')),
              ('NOTES', shelf('notes', 'notes', '讀書筆記', '', mine, 6, '篇')),
              ('OLD', shelf('earlier', 'news', '更早的研究和政策', '新收的在前面', [i[4] for i in old], 6, '則'))]
     page = open(src, encoding='utf-8').read()
