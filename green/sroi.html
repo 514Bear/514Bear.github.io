@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="green.css?v=5c9fc18c">
+<link rel="stylesheet" href="green.css?v=b88981b6">
 </head>
 <!--筆記頁。清單在 notes.txt-->
 <body class="leaf">
@@ -104,6 +104,7 @@
 </ol>
 <div class="more note"><ul class="refs"><li><a href="https://www.fi-compass.eu/sites/default/files/publications/Cabinet_office_A_guide_to_Social_Return_on_Investment.pdf" target="_blank" rel="noopener">英國內閣辦公室 (2009) A guide to Social Return on Investment</a></li></ul></div>
 <div class="share"><span>分享這篇</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fbearwu.pages.dev%2Fgreen%2Fsroi" target="_blank" rel="noopener">LINE</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbearwu.pages.dev%2Fgreen%2Fsroi" target="_blank" rel="noopener">Facebook</a><button type="button" data-url="https://bearwu.pages.dev/green/sroi">複製連結</button></div>
+
 <a class="rest" href="./">回到「腎臟與永續」</a>
 </section>
 </main>
@@ -117,8 +118,10 @@
   // 一次打開或收起所有筆記；點左邊的目錄時，打開那一段
   const all = [...document.querySelectorAll('.stops details')], button = document.querySelector('.unfold');
   const label = () => { button.textContent = all.some(d => !d.open) ? '全部打開' : '全部收起來'; };
-  button.addEventListener('click', () => { const open = all.some(d => !d.open); all.forEach(d => { d.open = open; }); label(); });
-  all.forEach(d => d.addEventListener('toggle', label)); label();
+  if (button) {
+    button.addEventListener('click', () => { const open = all.some(d => !d.open); all.forEach(d => { d.open = open; }); label(); });
+    all.forEach(d => d.addEventListener('toggle', label)); label();
+  }
   const jump = () => { const li = document.getElementById(location.hash.slice(1)), d = li && li.querySelector('details'); if (d) { d.open = true; li.scrollIntoView(); } };
   addEventListener('hashchange', jump); jump();
   document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) { jump(); } }));

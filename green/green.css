@@ -113,8 +113,8 @@ a.rest { display: flex; align-items: center; justify-content: center; font: 400 
 /* 吳醫師寫的：線走到小熊醫師的門口 */
 .mine { --c: #17795a; }
 .way .mine h2::before { left: calc(var(--mid) - 22px); width: 44px; height: 44px; margin-top: -4px; border: 3px solid #fff; background: center / cover var(--bear); }
-.mine h3 a, .notes h3 a { color: var(--ink); text-decoration-color: #9fb3a6; }
-.mine h3 a:hover, .notes h3 a:hover { color: var(--sign); }
+.mine h3 a, .notes h3 a, .leaf h2 a { color: var(--ink); text-decoration-color: #9fb3a6; }
+.mine h3 a:hover, .notes h3 a:hover, .leaf h2 a:hover { color: var(--sign); }
 
 /* 筆記：一篇一頁，每一站是一位講者或一個觀念 */
 h2.h3 { color: inherit; }
@@ -131,6 +131,7 @@ h2.h3 { color: inherit; }
 .more dt { margin-top: 10px; font: 400 17px/1.5 var(--round); color: var(--sign); }
 .more .sum { margin: 12px 0; padding: 12px 16px; border-radius: 8px; background: #eef4ef; font: 400 18px/1.8 var(--round); }
 .more .sum span { display: block; }
+.more .sum span + span { margin-top: 8px; }
 .more .sum i { display: inline-block; font-style: normal; white-space: pre; }
 .t { width: 100%; margin: 14px 0 16px; border-collapse: collapse; line-height: 1.6; }
 .t caption { padding: 4px 0; color: var(--sign); font: 400 18px/1.5 var(--round); text-align: left; }
