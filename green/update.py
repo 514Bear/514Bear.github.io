@@ -55,7 +55,7 @@ def trim(b):
     b = re.sub(r'[，；]?暫?(?:不|無法)(?:直接)?換算大安森林公園[^，；。]*$', '', tidy(b))
     if b == '無': return ''
     if re.search(r'台北慈|北慈', b): problems.append('提到本院，先沒有放：' + b); return ''
-    if '座大安森林公園' in b:
+    if '大安森林公園' in b:
         b = re.split(r'\s*≈', b)[0] if '≈' in b else ''
         if not b.endswith('噸'): return ''
     return re.sub(r'（≈[\d.]+座）', '', b)
