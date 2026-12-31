@@ -27,7 +27,7 @@ def table(path):
     return [dict(zip(head, [str(c).strip() for c in r] + [''] * (len(head) - len(r)))) for r in rows[1:] if any(r)]
 
 def tidy(s):
-    s = re.sub(r'（[^（）]*(?:已刪除|已更正)[^（）]*）', '', s)
+    s = re.sub(r'（[^（）]*(?:已刪除|已更正|第\s*\d+\s*列|上站時)[^（）]*）', '', s)
     s = re.sub(r'原「[^」]*」[^。]*?(?:已刪除|已更正)(?:。|$)', '', s)
     return re.sub(r'^註：', '', s.strip())
 
@@ -36,7 +36,7 @@ def esc(s):
     s = s.replace('kgCO2e', 'kg CO2e').replace('CO2e', 'CO₂e').replace('CO2', 'CO₂').replace('N2O', 'N₂O').replace('CH4', 'CH₄')
     return s
 
-def bullets(*cells):
+def bullets(*cells, ours=False):
     """在「；」和句中的「。」切開；括號裡面的不切"""
     out = []
     for cell in cells:
@@ -48,13 +48,13 @@ def bullets(*cells):
             else:
                 part += ch
         out.append(part)
-    return [b for b in map(trim, out) if b]
+    return [b for b in (trim(x, ours) for x in out) if b]
 
-def trim(b):
-    """公園換算不放：「…3,267 噸 ≈ 8.4 座大安森林公園」只留前面的噸數，前面不是噸數就整句不放；只寫「無」或「不換算大安森林公園」的也不放。提到本院的句子也先不放"""
+def trim(b, ours=False):
+    """公園換算不放：「…3,267 噸 ≈ 8.4 座大安森林公園」只留前面的噸數，前面不是噸數就整句不放；只寫「無」或「不換算大安森林公園」的也不放。其他新聞提到本院的句子也先不放（ours：這則本來就是本院的新聞）"""
     b = re.sub(r'[，；]?暫?(?:不|無法)(?:直接)?換算大安森林公園[^，；。]*$', '', tidy(b))
     if b == '無': return ''
-    if re.search(r'台北慈|北慈', b): problems.append('提到本院，先沒有放：' + b); return ''
+    if not ours and re.search(r'台北慈|北慈', b): problems.append('提到本院，先沒有放：' + b); return ''
     if '大安森林公園' in b:
         b = re.split(r'\s*≈', b)[0] if '≈' in b else ''
         if not b.endswith('噸'): return ''
@@ -96,11 +96,12 @@ def news(row, today):
     d = row.get('SourceDate', '')
     first = datetime.date(*[int(x) for x in (d.split('-') + ['1', '1'])[:3]]) if when(d) else datetime.date(1900, 1, 1)
     fresh = len(d) >= 7 and (today - first).days <= 92
+    ours = any(re.search(r'台北慈|北慈', row[k]) for k in ('Title', 'OneLine', 'Limit', 'Summary'))
     li = ['<li class="%s" data-k="%s">' % (kind, ' '.join(keys)), '<h3>%s</h3>' % esc(tidy(row['Title']))]
     li.append('<p class="meta">%s%s</p>' % (esc(row['Category']), '，原文 ' + when(d) if when(d) else ''))
     if row.get('OneLine'): li.append('<p class="one">%s</p>' % esc(stop(row['OneLine'])))
-    if row.get('Limit'): li.append('<div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>%s</span></div>' % esc(stop(row['Limit'])))
-    li.append('<details><summary>數字和出處</summary><div class="more"><ul class="nums">%s</ul>' % ''.join('<li>%s</li>' % esc(b) for b in bullets(row['KeyMetric'], row['DaanEquivalent'])))
+    if row.get('Limit'): li.append('<div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>%s</span></div>' % esc(stop(tidy(row['Limit']))))
+    li.append('<details><summary>數字和出處</summary><div class="more"><ul class="nums">%s</ul>' % ''.join('<li>%s</li>' % esc(b) for b in bullets(row['KeyMetric'], row['DaanEquivalent'], ours=ours)))
     if tidy(row['Summary']): li.append('<p>%s</p>' % esc(tidy(row['Summary'])))
     li.append('<ul class="refs">%s</ul>' % ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (html.escape(u, quote=True), esc(n)) for n, u in src))
     li.append(share(row['Slug']) + '</div></details></li>')
