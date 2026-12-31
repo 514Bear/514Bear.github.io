@@ -33,7 +33,7 @@ def tidy(s):
 
 def esc(s):
     s = html.escape(s, quote=True)
-    s = s.replace('kgCO2e', 'kg CO2e').replace('CO2e', 'CO₂e').replace('CO2', 'CO₂').replace('N2O', 'N₂O')
+    s = s.replace('kgCO2e', 'kg CO2e').replace('CO2e', 'CO₂e').replace('CO2', 'CO₂').replace('N2O', 'N₂O').replace('CH4', 'CH₄')
     return s
 
 def bullets(*cells):
@@ -51,8 +51,9 @@ def bullets(*cells):
     return [b for b in map(trim, out) if b]
 
 def trim(b):
-    """公園換算不放：「…3,267 噸 ≈ 8.4 座大安森林公園」只留前面的噸數，前面不是噸數就整句不放。提到本院的句子也先不放"""
-    b = tidy(b)
+    """公園換算不放：「…3,267 噸 ≈ 8.4 座大安森林公園」只留前面的噸數，前面不是噸數就整句不放；只寫「無」或「不換算大安森林公園」的也不放。提到本院的句子也先不放"""
+    b = re.sub(r'[，；]?暫?(?:不|無法)(?:直接)?換算大安森林公園[^，；。]*$', '', tidy(b))
+    if b == '無': return ''
     if re.search(r'台北慈|北慈', b): problems.append('提到本院，先沒有放：' + b); return ''
     if '座大安森林公園' in b:
         b = re.split(r'\s*≈', b)[0] if '≈' in b else ''
