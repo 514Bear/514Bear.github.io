@@ -9,7 +9,7 @@
 只放 Status 是「通過」的列。數字照抄，不改；只整理標點、上下標和換行，
 並拿掉「原……已刪除」「……已更正」這種內部修訂的說明。
 每則新聞另外有一頁（代號.html），LINE、Facebook 分享時才會顯示那一則的標題。
-「讀書筆記」不在資料庫裡，清單是同一個資料夾的 notes.txt，一篇一頁，內容不會被這支程式改到。
+「讀書筆記」和「一週一籠」不在資料庫裡，清單是同一個資料夾的 notes.txt 和 stories.txt，一篇一頁，內容不會被這支程式改到。故事頁由 stories.py 產生。
 加了 --solo 時也會更新 sitemap.xml，把這個資料夾的每一頁告訴 Google。
 """
 import datetime, glob, html, json, os, re, sys, urllib.parse
@@ -116,17 +116,31 @@ def post(row):
     if row.get('Limit'): out += '<div class="care"><svg role="img" aria-label="要留意"><use href="#wet"/></svg><span>%s</span></div>' % esc(stop(row['Limit']))
     return row['Date'], out + '</li>'
 
-def notes(folder):
-    """筆記清單 notes.txt，一行一篇：標題 | 日期 | 種類 | 一句話 | 檔名.html"""
-    path, out = os.path.join(folder, 'notes.txt'), []
+def notes(folder, name='notes.txt', css='note'):
+    """筆記清單 notes.txt、故事清單 stories.txt，一行一篇：標題 | 日期 | 種類（第幾章） | 一句話 | 檔名.html"""
+    path, out = os.path.join(folder, name), []
     for line in open(path, encoding='utf-8') if os.path.exists(path) else []:
         part = [x.strip() for x in line.split('|')]
         if not line.strip() or line.startswith('#'): continue
         if len(part) != 5 or not when(part[1]) or not re.fullmatch(r'[a-z0-9-]+\.html', part[4]) or not os.path.exists(os.path.join(folder, part[4])):
-            problems.append('notes.txt 這一行欄位不對或找不到檔案，沒有放：' + line.strip()[:40]); continue
+            problems.append(name + ' 這一行欄位不對或找不到檔案，沒有放：' + line.strip()[:40]); continue
         title, day, kind, one, page = part
-        out.append((day, '<li class="note" data-k="note"><h3><a href="%s">%s</a></h3><p class="meta">%s，%s</p><p class="one">%s</p></li>' % (page, esc(title), when(day), esc(kind), esc(stop(one)))))
+        out.append((day, '<li class="%s" data-k="%s"><h3><a href="%s">%s</a></h3><p class="meta">%s</p><p class="one">%s</p></li>' % (css, css, page, esc(title), '，'.join([when(day), esc(kind)][::-1 if css == 'trap' else 1]), esc(stop(one)))))
     return [li for _, li in sorted(out, reverse=True)]
+
+def shelf(name, css, title, under, group, first, unit):
+    if not group: return ''
+    return ('<section class="%s" data-first="%d" aria-labelledby="%s">\n<h2 id="%s">%s</h2>\n%s<ol class="stops">\n%s\n</ol>\n'
+            '<button type="button" class="rest" data-unit="%s" hidden>再看</button>\n</section>') % (
+            css, first, name, name, title, '<p class="under">%s</p>\n' % under if under else '', '\n'.join(group), unit)
+
+def trap_button(n):
+    return '<button type="button" class="trap" data-k="trap" aria-pressed="false"><i></i>一週一籠 <small>%d</small></button>' % n
+
+def trap_shelf(tales):
+    page = shelf('story', 'story', '一週一籠', '阿公說籠子不能天天放', tales, 3, '篇')
+    first = re.search(r'href="([^"]+)"', tales[-1])[1] if len(tales) > 3 else ''
+    return page.replace('<ol class="stops">', '<p class="start"><a href="%s">從序幕開始看</a></p>\n<ol class="stops">' % first, 1) if first else page
 
 def solo(page, item):
     """單則頁面：從主頁拿共用的頭尾和樣式，只放這一則"""
@@ -163,20 +177,18 @@ def main(news_file, post_file, day, src, dst):
     old = sorted((i for i in items if not i[0]), key=lambda x: (x[2], x[1]), reverse=True)  # 照收錄日期，新收的在前面
     posts = sorted(filter(None, (post(r) for r in table(post_file))), reverse=True)
     mine = notes(os.path.dirname(os.path.abspath(dst)))
+    tales = notes(os.path.dirname(os.path.abspath(dst)), 'stories.txt', 'trap')                # 新的一章在前面
     count = {k: sum(k in i[3] for i in items) for k, _ in KINDS}
-    lines = ['<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>%d</small></button>' % (len(items) + len(mine) + len(posts))]
+    lines = ['<button type="button" class="all" data-k="all" aria-pressed="true"><i></i>全部 <small>%d</small></button>' % (len(items) + len(mine) + len(posts) + len(tales))]
     lines += ['<button type="button" class="%s" data-k="%s" aria-pressed="false"><i></i>%s <small>%d</small></button>' % (k, k, n, count[k]) for k, n in KINDS if count[k]]
     if mine: lines.append('<button type="button" class="note" data-k="note" aria-pressed="false"><i></i>讀書筆記 <small>%d</small></button>' % len(mine))
     if posts: lines.append('<button type="button" class="bear" data-k="bear" aria-pressed="false"><i></i>一熊之見 <small>%d</small></button>' % len(posts))
-    def shelf(name, css, title, under, group, first, unit):
-        if not group: return ''
-        return ('<section class="%s" data-first="%d" aria-labelledby="%s">\n<h2 id="%s">%s</h2>\n%s<ol class="stops">\n%s\n</ol>\n'
-                '<button type="button" class="rest" data-unit="%s" hidden>再看</button>\n</section>') % (
-                css, first, name, name, title, '<p class="under">%s</p>\n' % under if under else '', '\n'.join(group), unit)
+    if tales: lines.append(trap_button(len(tales)))
     day_text = '%d 月 %d 日更新' % (today.month, today.day)
     parts = [('NEW', shelf('recent', 'news', '最近三個月', day_text, [i[4] for i in new], 10, '則')),
              ('POSTS', shelf('mine', 'mine', '一熊之見', '', [p[1] for p in posts], 4, '篇')),
              ('NOTES', shelf('notes', 'notes', '讀書筆記', '', mine, 6, '篇')),
+             ('TALES', trap_shelf(tales)),
              ('OLD', shelf('earlier', 'news', '更早的研究和政策', '新收的在前面', [i[4] for i in old], 6, '則'))]
     page = open(src, encoding='utf-8').read()
     for mark, text in [('LINES', '\n'.join(lines))] + parts:
@@ -190,7 +202,7 @@ def main(news_file, post_file, day, src, dst):
     if '--solo' in sys.argv:
         for i in items: open('%s/%s.html' % (folder, i[5]['Slug']), 'w', encoding='utf-8').write(solo(page, i))
         sitemap(folder)
-    print('新聞 %d 則（最近三個月 %d 則）、貼文 %d 篇、筆記 %d 篇' % (len(items), len(new), len(posts), len(mine)), count)
+    print('新聞 %d 則（最近三個月 %d 則）、貼文 %d 篇、筆記 %d 篇、故事 %d 篇' % (len(items), len(new), len(posts), len(mine), len(tales)), count)
     for p in problems: print('注意：' + p)
 
 if __name__ == '__main__':
