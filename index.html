@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>台股量化選股台</title>
+<meta name="claude:search" content="台股量化選股與回測工具。用價值、成長、品質、動能、籌碼、低波動六個因子替全體上市櫃公司評分，可調權重、加篩選條件、看個股 K 線、本益比河流圖、月營收與財務體質，並把同一組權重拿去做歷史回測。黑色頁首、白底密集表格，類似 Finviz、財報狗、XQ 的選股器。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--pane:#f4f5f7;--card:#fff;--ink:#101318;--mut:#5b6472;--line:#dfe3e8;--hair:#eceff2;--acc:#0a5cff;--accbg:#e8efff;--up:#d3222a;--dn:#087f45;--warn:#9a5b00;--warnbg:#fff3d6;--bar:#0b0e13;--c1:#0a5cff;--c2:#f47230;--c3:#00b894;--grey:#9aa3af;--heat:10,92,255}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1116;--pane:#151a21;--card:#14181f;--ink:#eef1f5;--mut:#9ba5b3;--line:#2a313b;--hair:#1f252e;--acc:#6ea2ff;--accbg:#1a2a4a;--up:#ff6b6b;--dn:#2fc47f;--warn:#ffc35c;--warnbg:#3a2c0c;--bar:#000;--c1:#4d8dff;--c2:#e76624;--c3:#00a888;--grey:#76808e;--heat:77,141,255}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1116;--pane:#151a21;--card:#14181f;--ink:#eef1f5;--mut:#9ba5b3;--line:#2a313b;--hair:#1f252e;--acc:#6ea2ff;--accbg:#1a2a4a;--up:#ff6b6b;--dn:#2fc47f;--warn:#ffc35c;--warnbg:#3a2c0c;--bar:#000;--c1:#4d8dff;--c2:#e76624;--c3:#00a888;--grey:#76808e;--heat:77,141,255}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Figtree,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800}h2{font-size:24px}h3{font-size:17px}p{margin:0 0 10px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--acc)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.sm{font-size:13px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+a.fbh-link{display:block;flex:none;width:76px;height:76px;border-radius:50%}
+a.fbh-link img{display:block;width:100%;height:100%;border:2px solid #fff;border-radius:50%;object-fit:cover}
+.fbh-beside{display:flex;align-items:center;gap:18px;flex:1 1 300px}
+.top .fbh-beside h1{font-size:30px;line-height:1.3}.top .fbh-beside .meta{flex:none;margin-top:3px}
+@media(max-width:600px){.fbh-beside{gap:14px;flex-basis:100%}a.fbh-link{width:56px;height:56px}.top .fbh-beside h1{font-size:22px}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--bar);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:14px;padding-bottom:0}
+.top h1{font-size:25px;letter-spacing:.01em}
+.top .meta{color:#aeb6c2;font-size:13px;flex:1 1 200px}
+.find{position:relative;flex:0 1 270px}
+.find input{width:100%;height:42px;border:1px solid #3a424e;border-radius:6px;background:#1a1f27;color:#fff;padding:0 12px;font-size:16px}
+.find input::placeholder{color:#8f99a7}
+.sug{position:absolute;z-index:40;left:0;right:0;top:46px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
+.sug button{display:flex;gap:10px;width:100%;padding:10px 12px;border:0;background:none;text-align:left}.sug button:hover,.sug button.on{background:var(--accbg)}
+nav{display:flex;gap:4px;flex:1 0 100%;overflow-x:auto}
+nav a{flex:none;color:#c3cad4;text-decoration:none;padding:11px 16px 12px;font-weight:600;border-bottom:4px solid transparent}
+nav a.on{color:#fff;border-color:#fff}nav a:hover{color:#fff}
+#load{padding:70px 20px;text-align:center;color:var(--mut)}#load i{display:block;width:260px;height:6px;border-radius:3px;background:var(--hair);margin:16px auto;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--acc)}
+</style>
+<header class="top"><div class="wrap">
+ <div class="fbh-beside"><a class="fbh-link" href="https://www.facebook.com/tcubear/" target="_blank" rel="noopener noreferrer"><img src="data:image/jpeg;base64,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" width="76" height="76" alt="前往作者FB"></a><div><h1>台股量化選股台</h1><div class="meta" id="meta">上市與上櫃普通股</div></div></div>
+ <div class="find"><input id="find" type="search" placeholder="輸入代號或名稱" aria-label="搜尋個股" autocomplete="off"><div class="sug" id="sug" hidden></div></div>
+ <nav id="nav" aria-label="主選單"><a href="#screen">選股</a><a href="#trend">趨勢</a><a href="#backtest">回測</a><a href="#market">市場</a><a href="#watch">自選比較</a><a href="#method">說明</a></nav>
+</div></header>
+<div id="load">正在載入全市場資料<i><b id="lb"></b></i><span id="lt"></span></div>
+
+<style>
+main{display:none}main.on{display:block}
+.presets{display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px}
+.chip{flex:none;min-height:40px;padding:7px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:50px}
+.side{background:var(--pane);border-radius:10px;padding:16px}
+.side h3{margin:0 0 10px;font-size:15px}.side section+section{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.w{display:grid;grid-template-columns:54px minmax(0,1fr) 38px;gap:10px;align-items:center;min-height:34px;font-weight:600}
+.w output{text-align:right;color:var(--mut);font-weight:500}
+input[type=range]{width:100%;height:28px;accent-color:var(--acc);margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 12px;min-height:38px;font-weight:600;color:var(--mut);white-space:nowrap}.seg button.on{background:var(--ink);color:var(--bg)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 46px 74px 32px;gap:5px;margin-bottom:6px}
+.f select,.f input,.sel{height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:0 6px;font-size:14px;width:100%}
+.f button{border:0;background:none;font-size:20px;color:var(--mut);padding:0}
+.btn{min-height:42px;padding:8px 16px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-weight:600}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme=dark] .btn.p{color:#0b1020}
+.ck{display:flex;align-items:center;gap:9px;min-height:36px}.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}.rh b.n{font-size:24px;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:600;color:var(--mut);font-size:13px;text-align:right;white-space:nowrap}
+.grid th,.grid td{padding:7px 7px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+.grid thead th{background:var(--bg);border-bottom:2px solid var(--ink);color:var(--ink)}
+.grid th button{border:0;background:none;padding:4px 0;font-weight:600;font-size:13px}.grid th button.on{color:var(--acc)}
+.grid .name{text-align:left}.grid tbody tr{cursor:pointer}.grid tbody tr:hover{background:var(--pane)}
+.nm b{font-weight:700;font-size:15px}.nm span{color:var(--mut);font-size:13px;margin-right:7px}
+.star{border:0;background:none;font-size:19px;line-height:1;padding:6px 4px;color:var(--grey)}.star.on{color:#e09a00}
+.fc{display:inline-block;width:36px;padding:3px 0;border-radius:4px;text-align:center}
+.tot{display:inline-block;width:40px;padding:3px 0;border-radius:4px;text-align:center;font-weight:800;background:var(--ink);color:var(--bg)}
+.tag{display:inline-block;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;background:var(--warnbg);color:var(--warn);margin-left:5px;font-weight:700;white-space:nowrap}
+.empty{padding:50px 20px;text-align:center;color:var(--mut)}
+details.m>summary{display:none}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);gap:14px}details.m>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;background:var(--pane);border-radius:10px;font-weight:700;cursor:pointer;list-style:none}details.m[open]>summary{border-radius:10px 10px 0 0}details.m[open]>.side{border-radius:0 0 10px 10px}}
+@media(max-width:640px){.wrap{padding:0 14px}.top h1{font-size:22px}.find{flex:1 1 100%}.grid th,.grid td{padding:7px 7px}.grid .name{position:-webkit-sticky;position:sticky;left:0;background:var(--bg);z-index:1;max-width:44vw;overflow:hidden;text-overflow:ellipsis}.grid tbody tr:hover .name{background:var(--pane)}.f select,.f input,.sel{font-size:16px}}
+</style>
+<main id="v-screen"><div class="wrap">
+ <div class="presets" id="presets" aria-label="策略範本"></div>
+ <div class="cols">
+  <details class="m" id="fd" open><summary>權重與篩選條件<span class="mut sm" id="fsum"></span></summary><div class="side">
+   <section><h3>因子權重</h3><div id="weights"></div>
+    <div style="margin-top:10px"><div class="seg" id="neu"><button data-v="0">和全市場比</button><button data-v="1">和同產業比</button></div></div></section>
+   <section><h3>篩選條件</h3><div id="filters"></div><button class="btn" id="addf" style="width:100%">加一個條件</button></section>
+   <section><h3>範圍</h3>
+    <select class="sel" id="mkt" aria-label="市場"><option value="">上市＋上櫃</option><option value="市">只看上市</option><option value="櫃">只看上櫃</option></select>
+    <select class="sel" id="ind" aria-label="產業" style="margin-top:6px"></select>
+    <label class="ck" style="margin-top:6px"><input type="checkbox" id="nofin">不含金融保險</label>
+    <label class="ck"><input type="checkbox" id="noflag">排除處置與變更交易股</label></section>
+   <section style="display:flex;gap:8px"><button class="btn p" id="tobt" style="flex:1">拿這組權重回測</button><button class="btn" id="reset">重設</button></section>
+  </div></details>
+  <div>
+   <div class="rh"><span><b class="n" id="cnt">0</b> 檔符合</span><div class="scroll"><div class="seg" id="cset"></div></div><span style="flex:1"></span><button class="btn" id="copy">複製代號</button><button class="btn" id="csv">下載 CSV</button></div>
+   <div class="scroll"><table class="grid" id="tb"></table></div>
+   <div style="text-align:center;padding:16px"><button class="btn" id="more">再看 50 檔</button></div>
+  </div>
+ </div>
+</div></main>
+
+<style>
+.sg{display:inline-block;padding:3px 8px;border-radius:4px;font-weight:700;font-size:13px;color:#fff}.sg.u{background:#c81824}.sg.d{background:#00763e}
+.trc{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 14px}.trc .chip{border-radius:7px}#sgt td,#cdt td{white-space:nowrap}.trl{width:7.5em;color:var(--mut);font-weight:600}@media(max-width:640px){.trl{width:100%;margin-bottom:-4px}}
+</style>
+<main id="v-trend"><div class="wrap">
+ <div class="hd" style="padding-bottom:4px"><h2 id="trh"></h2></div><p class="mut" id="trs"></p>
+ <div class="trc"><div class="seg" id="trm"></div><div class="seg" id="trd"></div></div>
+ <div id="trq" aria-label="加上條件"></div>
+ <div class="scroll"><table class="grid" id="trt"></table></div>
+ <div class="fig" style="margin:34px 0 14px;max-width:760px"><h3 id="cdh"></h3><div class="s">把過去一年切成四段，由舊到新。✓ 代表那一段，符合條件的比不符合的好</div><div class="scroll"><table class="plain" id="cdt"></table></div><details class="dt"><summary>看詳細數字和判定標準</summary><p class="sm">數字是贏過同期全體股票平均的百分點，未扣成本。「有幫助」要同時做到：20 天和 60 天都比不符合的好 0.5 以上、四段裡至少三段較好，而且前後半年都贏過全體。「最近失效」是最近一段 20 天和 60 天都沒有比較好。</p><div class="scroll"><table class="plain" id="cdn"></table></div></details></div>
+ <div class="fig" style="margin:30px 0 14px;max-width:760px"><h3 id="sgh"></h3><div class="s">只看訊號、不加任何條件</div><details class="dt"><summary>看詳細數字</summary><p class="sm">隔天開盤買進、持有固定天數後賣出，未扣成本。差距是和同一段期間全體股票的平均比。</p><div class="scroll"><table class="plain" id="sgt"></table></div></details></div>
+ <div class="note"><h3>怎麼看這個訊號</h3><ul><li>轉多代表收盤價突破趨勢線，適合用來縮小名單，不是買進建議。</li><li>「距趨勢線」就是股價再跌多少會轉空，數字越大，訊號反轉時已經賠掉的也越多。</li><li>先開「總分 70 以上」就好。條件開越多，名單越少，也越容易只是湊巧。</li><li>樣本只有一年，而且包含急跌行情，換一種市況結果可能不同。</li></ul></div>
+</div></main>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:18px;background:var(--pane);border-radius:10px;margin:18px 0}
+.ctl label{display:block;font-size:13px;color:var(--mut);font-weight:600}.ctl label>*{margin-top:4px;color:var(--ink);min-width:104px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--ink);margin-bottom:26px}
+.kpis div{padding:12px 14px 12px 0}.kpis b{display:block;font-size:30px;font-weight:800;line-height:1.15}.kpis span{font-size:13px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 36px}.g2>*{align-self:start}
+.fig{margin-bottom:30px}.fig h3{margin-bottom:3px}.fig .s{font-size:13px;color:var(--mut);margin-bottom:8px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-bottom:4px}.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ch{position:relative;touch-action:pan-y}.ch svg{display:block;width:100%}.ch text{font-size:12px;fill:var(--mut);font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.5;padding:7px 10px;border-radius:6px;white-space:nowrap;z-index:5;top:0}
+.plain th,.plain td{padding:8px 10px 8px 0;border-bottom:1px solid var(--hair);text-align:right}.plain th:first-child,.plain td:first-child{text-align:left;white-space:nowrap}
+.dt{margin-top:10px}.dt summary{cursor:pointer;font-weight:600;color:var(--acc);padding:8px 0}.sq{display:inline-flex;gap:5px}.sq i{font-style:normal;width:22px;height:22px;line-height:22px;text-align:center;border-radius:5px;font-size:13px;font-weight:700;color:var(--mut);background:var(--pane)}.sq .y{background:var(--acc);color:var(--bg)}
+.note{background:var(--pane);border-radius:10px;padding:16px 18px;margin:6px 0 50px}.note li{margin:5px 0}.note ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.ctl label>*{min-width:0}.ctl>div{grid-column:1/-1}}
+@media(max-width:480px){.sq{gap:2px}.sq i{width:15px;height:20px;line-height:20px;font-size:11px;border-radius:4px}#cdt th,#cdt td{padding-right:8px}#cdt th:last-child,#cdt td:last-child{padding-right:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis b{font-size:25px}}
+</style>
+<main id="v-backtest"><div class="wrap">
+ <div class="ctl" id="btc"></div>
+ <h2 id="bth" style="margin-bottom:6px"></h2><p class="mut" id="bts"></p>
+ <div class="kpis" id="btk"></div>
+ <div class="fig"><h3>資產走勢</h3><div class="s">起點為 100，對數座標；策略已扣交易成本</div><div class="ch" id="bt1"></div></div>
+ <div class="fig"><h3>從高點回落的幅度</h3><div class="s">月底計算，月中的跌幅可能更深</div><div class="ch" id="bt2"></div></div>
+ <div class="fig"><div class="rh" style="margin-bottom:4px"><h3 id="mch"></h3><div class="seg" id="mcx"></div></div><div class="s">把過去的月報酬打散重排成 4,000 種可能的走勢。沒投入的部分當作現金、不計利息</div><div class="kpis" id="mck" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px"></div><div class="ch" id="mcc"></div></div>
+ <div class="g2">
+  <div class="fig"><h3>逐年報酬</h3><div class="s" id="yrs"></div><div class="scroll"><table class="plain" id="bty"></table></div></div>
+  <div class="fig"><h3>把股票按分數切成五組</h3><div class="s">各組等權持有的年化報酬，未扣成本。分數有用的話，應該由左到右遞增</div><div class="ch" id="bt3"></div></div>
+  <div class="fig"><h3>單一因子有沒有預測力</h3><div class="s">IC 是分數與下個月報酬的排名相關；長期平均 0.03 以上就算不錯</div><div class="scroll"><table class="plain" id="bti"></table></div></div>
+  <div class="fig"><h3>前後半段是否一致</h3><div class="s">只在其中一段有效的策略，很可能是湊巧</div><div class="scroll"><table class="plain" id="bth2"></table></div></div>
+ </div>
+ <div class="fig"><h3>目前持股名單</h3><div class="s" id="bpn"></div><div id="bpl" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+ <div class="note"><h3>看回測結果前要知道的事</h3><ul id="btn"></ul></div>
+</div></main>
+
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:22px 0 12px}
+.tm{position:relative;width:100%;height:560px;background:var(--pane)}.tm button{position:absolute;border:1px solid var(--bg);color:#fff;padding:0;overflow:hidden;line-height:1.15;font-weight:700;text-align:center}
+.tm span{position:absolute;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--bg);overflow:hidden;white-space:nowrap;line-height:18px;padding-left:4px}
+@media(max-width:640px){.tm{height:620px}}
+</style>
+<main id="v-market"><div class="wrap">
+ <div class="hd"><h2 id="mkh"></h2></div>
+ <div class="g2">
+  <div class="fig"><h3>加權指數</h3><div class="s">近 120 個交易日收盤</div><div class="ch" id="mk1"></div></div>
+  <div class="fig"><h3>站上均線的股票比例</h3><div class="s">比例高代表多數股票在漲，不只靠權值股撐盤</div><div class="ch" id="mk2"></div></div>
+ </div>
+ <div class="hd"><h2>產業熱力圖</h2><div class="seg" id="tmp"></div><div class="seg" id="tms"></div><span class="mut sm">紅漲綠跌，點方塊看個股</span></div>
+ <div class="tm" id="tm"></div>
+ <div class="hd"><h2>產業強弱</h2><span class="mut sm">各產業中位數，點欄位名稱排序，點產業帶入選股</span></div>
+ <div class="scroll" style="margin-bottom:50px"><table class="grid" id="mki"></table></div>
+</div></main>
+
+<main id="v-watch"><div class="wrap">
+ <div class="hd"><h2>自選比較</h2><span class="mut sm">在選股表或個股頁按星號加入。清單只存在這個瀏覽器</span></div>
+ <div class="fig" id="pf"></div>
+ <div id="wt" style="padding-bottom:50px"></div>
+</div></main>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 22px;padding:20px 0 14px}.sh h2{font-size:32px}.sh .px{font-size:32px;font-weight:800;line-height:1.1}
+.fb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:6px 0 26px;border-top:3px solid var(--ink);padding-top:12px}
+.fb b{font-size:26px;font-weight:800;display:block;line-height:1.1}.fb i{display:block;height:6px;border-radius:3px;background:var(--hair);margin-top:7px;overflow:hidden}.fb i u{display:block;height:100%;background:var(--acc)}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;margin-bottom:28px}.pc ul{list-style:none;margin:8px 0 0;padding:0}.pc li{padding:7px 0;border-bottom:1px solid var(--hair)}
+.fsc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fsc div{padding:10px 12px;border-radius:8px;background:var(--pane);font-size:14px}.fsc b{margin-right:6px}
+.ig{columns:3;column-gap:36px}.ig section{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:22px}.ig td,.ig th{padding:6px 0;border-bottom:1px solid var(--hair);font-size:14px;text-align:right}.ig td:first-child{text-align:left}
+.pb{display:inline-block;width:54px;height:6px;border-radius:3px;background:var(--hair);vertical-align:middle;overflow:hidden}.pb u{display:block;height:100%;background:var(--grey)}
+@media(max-width:1000px){.ig{columns:2}}@media(max-width:700px){.fb{grid-template-columns:repeat(3,minmax(0,1fr))}.pc,.fsc{grid-template-columns:minmax(0,1fr)}.ig{columns:1}.sh h2,.sh .px{font-size:27px}}
+</style>
+<main id="v-stock"><div class="wrap" id="sd"></div></main>
+
+<style>
+.md{max-width:980px;padding:22px 0 50px}.md h2{margin:34px 0 10px}.md h2:first-child{margin-top:0}
+</style>
+<main id="v-method"><div class="wrap"><div class="md" id="md"></div></div></main>
+
+<script src="app.js"></script>
+</body>
+</html>
